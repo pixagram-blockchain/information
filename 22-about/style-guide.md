@@ -76,7 +76,7 @@ Not this:
 |---|---|---|
 | The blockchain | the Pixa chain, or Pixa | not "the Pixagram chain" |
 | The social network and the project | Pixagram | |
-| Liquid token | PIXA | Use PXA only when naming a market pair, such as PXA/USDT. |
+| Liquid token | PIXA | In market pairs too: the pair the price feed reads is PIXA/USDT (`PIXAUSDT`). PXA appears in the app and in older documents. |
 | Staked token | Pixa Power (PXP) | Write VESTS only in API, code or exact-balance contexts. |
 | Second unit | Pixa Supra (PXS), then PXS | In one phrase: a Big Mac referenced supracoin. Never "stablecoin" or "pegged"; see [Writing about PXS](#writing-about-pxs). |
 | Fund | Decentralized Pixa Fund (DPF) | |
@@ -111,7 +111,7 @@ These appear in older posts, articles and documentation. Do not reuse them. When
 | "base64 PNG and WebP posts", "fully on-chain, no hashes" (about everything) | "Artworks are stored in the post itself as lossless WebP. Images inside blog posts are links to files hosted elsewhere; the editor uploads them to Arweave." | Blog images are links. |
 | "zero fees", "no fees" | "Most operations carry no fee. Opening an account, creating a proposal and converting PIXA to PXS each cost one." | Three operations do charge a fee. |
 | "deflationary" | issuance and burn figures | PIXA is issued in every block. |
-| "21 witnesses required", or "21 witnesses" as a current fact | "up to 21 elected, 1 required; *N* active today" | One witness is enough to run the chain, and the live count is lower than 21. |
+| "21 witnesses required", or "21 witnesses" as a current fact | "up to 21 elected, 1 required; *N* active today" | One witness is enough to run the chain, and the live count changes: 8 on 2026-10-08, 21 on 2026-11-03. |
 | "250k PXS" or "250,000 PXS" for the fund's seed | 245,098.039 PXS, or about 245,098 PXS | The seed is 25,000,000 PIXA ÷ 102, the genesis feed. |
 | "keeps 97% of revenue" (about other platforms) | leave it out unless sourced | There is no source. |
 | Steem Power, Hive Power, SBD, HBD, DHF (when meaning Pixa) | Pixa Power, PXS, DPF | Use Pixa's own names. |
@@ -124,6 +124,8 @@ PXS promises no price. Nothing defends it, and no one owes its holder anything. 
 
 **In one phrase.** Where a single phrase must say what PXS is, call it a *Big Mac referenced supracoin*, and put it after the statement that PXS promises no price. Never call PXS pegged, not even to the Big Mac.
 
+**No privileged currency or territory.** The reference is one Big Mac where each witness operates, priced in that place's own currency, and the median runs across places. Never present it as a dollar amount or as the US Big Mac. A dollar figure such as 6.22 USD may appear only as what one feed, one country or the old placeholder computed, and must say so.
+
 | Avoid | Use instead |
 |---|---|
 | "maintains", "holds", "protects" or "preserves" its value | "settles at the haircut-adjusted amount the collateral can bear" |
@@ -132,6 +134,7 @@ PXS promises no price. Nothing defends it, and no one owes its holder anything. 
 | "backed by", "reserve", "collateralised at X%" as a promise | "borne on the Atlas"; give the collateral ratio as a threshold, never as a claim |
 | "redeem", "redemption", "1 PXS = X" | "converts to PIXA at the prevailing haircut, which may be below the oracle reading" |
 | "guaranteed", "pegged", "= 1 USD / EUR", "your value is safe" | Remove them. |
+| "one Big Mac, 6.22 USD", "the US Big Mac price" as the reference | "one Big Mac, priced by each witness in its own currency" |
 
 The words that fit are oracle, atlas, supra, macro, haircut, projection and orientation. The [Glossary](../21-reference/glossary.md#design-vocabulary) defines each.
 
@@ -144,7 +147,7 @@ The words that fit are oracle, atlas, supra, macro, haircut, projection and orie
 5. Risk is moved, not removed. Say where it sits.
 6. The reference is a direction, never a destination.
 
-**Say where the design and the chain differ.** The PXS design notes describe a corridor of roughly 3× to 10× and 21 witnesses. The chain enforces different thresholds, and fewer witnesses run today (see [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). Until PIXA trades on a market, the feed uses a placeholder price for PIXA, and any PXS page must say so. [PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md#where-the-design-and-the-chain-differ) lists the differences.
+**Say where the design and the chain differ.** The PXS design notes describe a corridor of roughly 3× to 10× and 21 witnesses. The chain enforces different thresholds (see [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). While placeholder feeds still decide the median, any PXS page that quotes the median must say so, with the date it was read ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). [PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md#where-the-design-and-the-chain-differ) lists the differences.
 
 ## Tokens, rewards and money
 

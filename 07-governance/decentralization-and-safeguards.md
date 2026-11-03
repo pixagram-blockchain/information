@@ -1,22 +1,23 @@
 # Decentralization and Safeguards
 
-> **Status: Live.** Figures were read at block 979,332 on 2026-10-08, five weeks after genesis. Stake is highly concentrated today. The safeguards below limit what concentrated stake can do, but they do not spread it.
+> **Status: Live.** Figures were read at block 979,332 on 2026-10-08, five weeks after genesis, and the table's again at block 1,723,276 on 2026-11-03. Stake is highly concentrated today. The safeguards below limit what concentrated stake can do, but they do not spread it.
 
 A chain is as decentralized as the stake that elects its witnesses and funds its proposals. This page gives those figures as they stand, explains where they come from, and lists the protocol rules that limit what any holder can do. It also shows how to recompute the figures yourself, and says what is expected to change them.
 
 ## The figures on 2026-10-08
 
-| Measure | Value |
-|---|---|
-| Accounts | 100 |
-| Stake held by `pixa.rex` and `pixa.team`, which cannot vote | 72.29% |
-| Stake that can vote: outside those two accounts, and matured for 30 days | 27.71% |
-| Accounts voting for witnesses | 7, five of them with stake; none through a proxy |
-| Their share of the stake that can vote | 49.55% ¹ |
-| Share of the stake outside the allocation accounts held by its five largest holders | 93.00% |
-| Accounts whose votes on posts move rewards, with more than 2.5 Pixa Power ² | 75 |
-| Accounts voting for the one funded DPF proposal | 4 |
-| Accounts voting for the DPF's funding threshold | 3, one of them with stake |
+| Measure | 2026-10-08 | 2026-11-03 |
+|---|---|---|
+| Accounts | 100 | 224 |
+| Stake held by `pixa.rex` and `pixa.team`, which cannot vote | 72.29% | 72.01% |
+| Stake that can vote: outside those two accounts, and matured for 30 days | 27.71% | 27.00% |
+| Accounts voting for witnesses | 7, five of them with stake; none through a proxy | 23 |
+| Their share of the stake that can vote | 49.55% ¹ | 48.11% |
+| Share of the stake outside the allocation accounts held by its five largest holders | 93.00% | 89.06% |
+| Accounts whose votes on posts move rewards, with more than 2.5 Pixa Power ² | 75 | 193 |
+| Accounts voting for the one funded DPF proposal | 4 | 5 |
+| Accounts voting for the DPF's funding threshold | 3, one of them with stake | 10 |
+| Witnesses scheduled | 8 | 21 |
 
 1. Down from 85% on 2026-10-05, because the operator's working account `pixa` matured on 2026-10-05 and does not vote; it holds about 40% of the stake that can vote and is powering down ([below](#what-should-change-the-figures)).
 2. Hardfork 30 lowered the vote dust threshold from 2,500 to 2.5 Pixa Power on 2026-10-07; before it, 21 accounts cleared the line ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
@@ -29,7 +30,7 @@ The chain is five weeks old, and nearly all of its stake still comes from the ge
 - **The voters came from the team allocation.** The three largest witness voters hold 99.5% of the stake that voted for witnesses. They received it from `pixa.team` on 2026-09-04. The two voters without stake, `tine` and `eddiespino`, hold only delegated stake, which carries no governance weight.
 - **One holder has a voice it does not use.** On 2026-10-05 at 18:12 UTC, 10,884,615 VESTS finished their 30-day wait, 10,384,615 of them belonging to `pixa`, the operator's working account. `pixa` holds about 40% of the stake that can vote and casts no governance vote. Its share falls each week as it powers down, 1,153,846 VESTS at a time from 2026-10-10, to nothing by about 2026-12-05.
 
-**Who runs the witnesses.** Witnesses do not have to say who operates them. On 2026-10-08, three of the eight scheduled witnesses gave a pixagram.com address as their website, and five gave the address of the public API node each runs ([Architecture](../18-infrastructure/architecture.md#the-six-public-nodes)). One of them, `rex`, is the account the app uses to open new accounts.
+**Who runs the witnesses.** Witnesses do not have to say who operates them, and two may sign with the same key: on 2026-11-03 two witnesses that produce blocks, one elected and one taking the timeshare slot in turn, had registered the same block-signing key ([Consensus and Block Production](../11-protocol-reference/consensus-and-block-production.md#the-schedule-on-2026-11-03)). On 2026-10-08, three of the eight scheduled witnesses gave a pixagram.com address as their website, and five gave the address of the public API node each runs ([Architecture](../18-infrastructure/architecture.md#the-six-public-nodes)). One of them, `rex`, is the account the app uses to open new accounts.
 
 **What this means.** The protocol keeps the powers apart. The allocations cannot vote, the fund has no keys, and the rules change only through the witnesses. Today, though, a small group of accounts that received the team allocation stands behind each of these powers. Those accounts elect every witness, set the DPF's funding threshold and cast most of the votes that move rewards. The separation exists in the code; it does not yet exist in practice.
 
@@ -137,4 +138,4 @@ top 5 holders, outside allocations: 93.00%
   - delayed voting: [delayed_voting.cpp:7-122](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/delayed_voting.cpp#L7-L122)
   - vote expiry: [database.cpp:3580-3623](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L3580-L3623)
   - the allocation accounts' restriction: [database.cpp:2762-2810](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2810)
-- **Live chain**, read on 2026-10-08: `condenser_api.get_accounts` for all 100 accounts and `condenser_api.get_witnesses_by_vote` at block 979,332; `database_api.list_witness_votes` and `list_proposal_votes`; the account histories of `pixa.rex` and `pixa.team` (2026-10-05).
+- **Live chain**, read on 2026-10-08: `condenser_api.get_accounts` for all 100 accounts and `condenser_api.get_witnesses_by_vote` at block 979,332; `database_api.list_witness_votes` and `list_proposal_votes`; the account histories of `pixa.rex` and `pixa.team` (2026-10-05). On 2026-11-03, at block 1,723,276: the script above for all 224 accounts, `database_api.list_proposal_votes` and `condenser_api.get_witness_schedule`.

@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status: Live.** The network as run on 2026-10-08: hived 1.30.0 on the witnesses and the six public API nodes, the `pixagram-node` stack at commit `4a271e8`, the app at commit `ca1d157`. Hostnames of the operator's private services are not published here.
+> **Status: Live.** The network as run on 2026-10-08: the `pixagram-node` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions, witnesses and the price feed as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. Hostnames of the operator's private services are not published here.
 
 This page draws the whole network from a reader's browser down to the witnesses, names every program in the path and who runs it, and follows the data through them. [Chain Architecture](../09-developers/chain-architecture.md) explains the same parts from a developer's seat; [Run a Node](../10-node-operators/run-a-node.md) and [Run an API Node](../10-node-operators/run-an-api-node.md) say how to run them. This page is about how they are deployed today.
 
@@ -20,14 +20,15 @@ flowchart TB
     end
     subgraph API["Six public API nodes"]
         CADDY["Caddy: TLS, compression"] --> JUSSI["Jussi (OpenResty): routing, renames"]
-        JUSSI --> HIVED["hived 1.30.0<br/>chain API, account history"]
+        JUSSI --> HIVED["hived 1.30.1<br/>chain API, account history"]
         JUSSI --> HM["Hivemind<br/>social API"]
         HAF["HAF: hived + PostgreSQL"] --> HM
     end
     subgraph WIT["Witness nodes"]
-        W["hived 1.30.0 with the witness plugin<br/>8 scheduled"]
+        W["hived 1.30.1 with the witness plugin<br/>21 scheduled"]
         FEED["price feed program"] --> W
     end
+    FSRC["Big Mac index, PIXA order book,<br/>exchange rates (third parties)"] --> FEED
     APP --> CADDY
     APP --> ACC & SRCH & UPL & PROXY & FX
     HIVED <-->|"P2P"| W
@@ -39,7 +40,7 @@ Three tiers, with a different kind of trust in each:
 
 | Tier | Programs | Who runs them | If one fails |
 |---|---|---|---|
-| **Consensus** | The witness nodes: hived with the `witness` plugin and a block-signing key, and each witness's price-feed program | The elected witnesses, each on their own server ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) | The others keep producing; the chain continues while at least one does |
+| **Consensus** | The witness nodes: hived with the `witness` plugin and a block-signing key, and each witness's price-feed program, which reads third parties: The Economist's index, PIXA's order book and exchange-rate services | The elected witnesses, each on their own server ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) | The others keep producing; the chain continues while at least one does. If a feed source fails, the program publishes nothing and the chain keeps that witness's last feed for up to 7 days ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-the-feed-cannot-do)) |
 | **Access** | The six public API nodes: Caddy, Jussi, hived, HAF, Hivemind | The operator runs one; five witnesses run one each | Clients switch to another node; every node serves the same chain |
 | **Application services** | The static app, the account service, the search service, the upload service and image proxy; Frankfurter, a third party, for currency rates | Pixagram SA and Pixa Rex S.A.; Frankfurter by its own maintainers | Sign-up, search, blog images or currency display stop working; posting, voting and transfers do not, because they need only an API node |
 
@@ -60,11 +61,11 @@ The app ships this list and, on first start, times all six and keeps the fastest
 
 Five of the six addresses are the URLs the witnesses registered on chain (`condenser_api.get_witnesses_by_vote`, 2026-10-08).
 
-All six run the `pixagram-node` stack ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) and answered identically on 2026-10-05; on 2026-10-08 `pixarex.net` did not accept a connection from the network used for the check ([JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)). Each node is one machine with the whole stack; there is no load balancer in front of the six and no shared database between them. Their hived processes find each other and the witnesses over P2P.
+All six run the `pixagram-node` stack ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) and answered identically on 2026-10-05; on 2026-10-08 `pixarex.net` did not accept a connection from the network used for the check ([JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)). On 2026-11-03 all six answered and reported version 1.30.1 (`database_api.get_version`). Each node is one machine with the whole stack; there is no load balancer in front of the six and no shared database between them. Their hived processes find each other and the witnesses over P2P.
 
 ## The witness nodes
 
-A witness runs hived with the `witness` plugin, loads only the plugins block production needs, keeps its signing key in `config.ini`, and runs a price-feed program that publishes the PIXA price of a Big Mac every hour ([Become a Witness](../10-node-operators/become-a-witness.md); pixa.org's [node operator guide](https://pixa.org/witness.html)). On 2026-10-08, 8 witnesses were scheduled, all on 1.30.0 (`condenser_api.get_witness_schedule`, `get_witnesses_by_vote`). The live list with each witness's last block is on the [witness status page](https://pixagram.com/witness-status/), a static page that reads the public API from the browser.
+A witness runs hived with the `witness` plugin, loads only the plugins block production needs, keeps its signing key in `config.ini`, and runs a price-feed program that publishes the PIXA price of a Big Mac every hour ([Become a Witness](../10-node-operators/become-a-witness.md); pixa.org's [node operator guide](https://pixa.org/witness.html)). The program reaches out to the index, to PIXA's market, to exchange-rate services and, once at start-up, to a service that locates the server's address. On 2026-11-03, 21 witnesses were scheduled, all on 1.30.1; on 2026-10-08 there were 8, all on 1.30.0 (`condenser_api.get_witness_schedule`, `get_witnesses_by_vote`). The live list with each witness's last block is on the [witness status page](https://pixagram.com/witness-status/), a static page that reads the public API from the browser.
 
 A witness node is not an API node: it answers no public calls, and the five witnesses who also serve the public run a second, separate stack for that.
 
@@ -122,16 +123,16 @@ Recorded so that the planned pages of this section start from the facts.
 | | Hive | Pixa |
 |---|---|---|
 | Public API nodes | about 15, run by witnesses and companies, several behind load balancers | 6, one machine each |
-| Witness nodes | 20 elected plus a backup slot, with most witnesses running backup nodes | 8 scheduled on 2026-10-08, of up to 21 |
+| Witness nodes | 20 elected plus a backup slot, with most witnesses running backup nodes | 20 elected plus the timeshare slot: 21 scheduled on 2026-11-03, 8 on 2026-10-08 |
 | Social indexer | Hivemind on HAF | the same, one per API node |
 | Account creation for newcomers | front ends' own services and faucets | the operator's account service |
 | Image hosting | front ends' own services | Arweave through the operator's upload service |
 
 ## Sources
 
-- **Deployment code:** [`pixagram-node`](https://github.com/pixagram-blockchain/pixagram-node/tree/4a271e879818b194ffbef57b8efc5744151017c4) at commit `4a271e8` (`docker-compose.yml`, `jussi/nginx.conf`, `ssl-proxy/Caddyfile`); [`witness`](https://github.com/pixagram-blockchain/witness/tree/e3b88414f563e02beff7587a3722d076214652c3) at commit `e3b8841`; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed) and [`witness-status`](https://github.com/pixagram-blockchain/witness-status).
+- **Deployment code:** [`pixagram-node`](https://github.com/pixagram-blockchain/pixagram-node/tree/4a271e879818b194ffbef57b8efc5744151017c4) at commit `4a271e8` (`docker-compose.yml`, `jussi/nginx.conf`, `ssl-proxy/Caddyfile`); [`witness`](https://github.com/pixagram-blockchain/witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) at commit `704a68f`; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c) v1.3.0 and [`witness-status`](https://github.com/pixagram-blockchain/witness-status).
 - **App** at commit [`ca1d157`](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/ca1d15762b52ec08f33c69ca9afa34bb78c0df52): the node list, [`constants.js:94-137`][nodes]; the services it calls, through [Search](../14-product/search.md#sources), [Create an Account](../08-guides/create-an-account.md#sources) and [Pixel Art On Chain](../03-art-on-chain/pixel-art-on-chain.md#sources).
-- **Live network**, 2026-10-08: `condenser_api.get_witness_schedule` (8 scheduled), `get_witnesses_by_vote` (versions and URLs), `get_dynamic_global_properties` on five of the six nodes; the witness status page.
+- **Live network**, 2026-10-08: `condenser_api.get_witness_schedule` (8 scheduled), `get_witnesses_by_vote` (versions and URLs), `get_dynamic_global_properties` on five of the six nodes; the witness status page. 2026-11-03: `get_witness_schedule` (21 scheduled), `get_witnesses_by_vote`, and `database_api.get_version` on all six nodes.
 - **Hive:** [developers.hive.io](https://developers.hive.io/) node lists, read 2026-10-05.
 
 [nodes]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/constants.js#L94-L137

@@ -1,23 +1,23 @@
 # Haircut, Corridor and Settlement
 
-> **Status: Live.** PXS promises no price. The chain applies Hive's debt limits unchanged: PXS printing stops at a debt ratio of 20%, and the haircut starts above 30%. The corridor of about 3× to 10× in the PXS design notes is not in the code. On 2026-10-06, at block 917,250, neither limit was near: the collateral ratio was about 804×, measured at a placeholder price.
+> **Status: Live.** PXS promises no price. The chain applies Hive's debt limits unchanged: PXS printing stops at a debt ratio of 20%, and the haircut starts above 30%. The corridor of about 3× to 10× in the PXS design notes is not in the code. Neither limit was near on 2026-10-06, at block 917,250, when the collateral ratio was about 804×, nor on 2026-11-03, at block 1,723,044, when it was about 155×. Both were measured at a median that rested on a placeholder price.
 
 PXS promises no price. What the protocol has instead is a procedure: how a PXS converts into PIXA, and how much less it delivers when the PXS outside the treasury grows large against all PIXA. That reduction is the haircut. This page sets out the procedure in both directions, derives the haircut from the code, compares the design's corridor with the chain's thresholds, and shows how far the network stands from each.
 
 ## Three numbers decide everything
 
-| Symbol | What it is | On 2026-10-06 |
-|---|---|---|
-| *P* | All PIXA, liquid and staked, including the reward fund | 100,675,253.214 PIXA |
-| *S* | PXS outside the treasury | 2,414.312 PXS |
-| *m* | The median feed, in PIXA per PXS | 51.833 |
+| Symbol | What it is | On 2026-10-06 | On 2026-11-03 |
+|---|---|---|---|
+| *P* | All PIXA, liquid and staked, including the reward fund | 100,675,253.214 PIXA | 100,931,814.101 PIXA |
+| *S* | PXS outside the treasury | 2,414.312 PXS | 12,771.174 PXS |
+| *m* | The median feed, in PIXA per PXS | 51.833 | 51.000 |
 
 *P* is `current_supply` in `condenser_api.get_dynamic_global_properties`. *S* is `current_pxs_supply` in the same call, less the `pxs_balance` of `pixa.omnibus` from `condenser_api.get_accounts`. *m* is `market_median_history` in `condenser_api.get_feed_history`, the median before any haircut.
 
 Two ratios follow from them:
 
-- **Collateral ratio** *R* = *P* ÷ (*S* × *m*): the value of all PIXA divided by the value of the PXS outside the treasury, both at the median feed. About **804** on 2026-10-06.
-- **Debt ratio** *d* = 1 ÷ (1 + *R*): the PXS outside the treasury as a share of the combined value. **0.124%** on 2026-10-06.
+- **Collateral ratio** *R* = *P* ÷ (*S* × *m*): the value of all PIXA divided by the value of the PXS outside the treasury, both at the median feed. About **804** on 2026-10-06 and **155** on 2026-11-03.
+- **Debt ratio** *d* = 1 ÷ (1 + *R*): the PXS outside the treasury as a share of the combined value. **0.124%** on 2026-10-06 and **0.641%** on 2026-11-03.
 
 The treasury's PXS counts in neither ratio. The chain leaves it out of the debt ratio ([database.cpp:2918-2941][db-calc]) and out of the haircut ([2502-2505][db-2502]). The thresholds themselves are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed).
 
@@ -92,11 +92,11 @@ The notes present the corridor as a change to Hive's machinery: "the fixed debt 
 
 ## Where the network stands
 
-On 2026-10-06, *R* was about 804 and the debt ratio 0.124%: printing on, no haircut. Two facts qualify that distance.
+On 2026-10-06, *R* was about 804 and the debt ratio 0.124%. On 2026-11-03, with five times as much PXS outside the treasury, *R* was about 155 and the debt ratio 0.641%. Both times printing was on and no haircut applied. Two facts qualify that distance.
 
-**It is measured at a placeholder.** *R* moves in proportion to PIXA's value counted in Big Macs, and today that value comes from an agreed placeholder, not a market ([Oracle and Price Feed](oracle-and-price-feed.md#the-placeholder)). With today's supplies, printing would stop only if PIXA were worth about 200 times less, in Big Macs, than the placeholder assumes, and the haircut would start at about 345 times less.
+**It is measured at a placeholder.** *R* moves in proportion to PIXA's value counted in Big Macs. On 2026-10-06 that value came from an agreed placeholder, not a market. On 2026-11-03 most witnesses read PIXA's market, but the median still rested on the placeholder that seven of them publish ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)). With the supplies of 2026-11-03, printing would stop if PIXA were worth about 39 times less, in Big Macs, than the median assumes, and the haircut would start at about 66 times less.
 
-**Almost all PXS sits in the treasury.** `pixa.omnibus` held 249,266.219 PXS, 99.04% of all PXS, and none of it counts in the ratios. PXS paid to proposals does count while its recipients hold it. If all of the treasury's PXS were outside it, *R* would be about 7.7 at today's median: printing would stop at about 1.9 times less value in Big Macs, and the haircut would start at about 3.3 times less. The fund pays at most 1% of its balance a day, and only to proposals that stakeholders approve ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md#how-it-pays)).
+**Most PXS sits in the treasury.** `pixa.omnibus` held 249,266.219 PXS on 2026-10-06, 99.04% of all PXS, and 248,363.319 PXS on 2026-11-03, 95.11%. None of it counts in the ratios. PXS paid to proposals does count while its recipients hold it. If all of the treasury's PXS were outside it, *R* would be about 7.6 at the median of 2026-11-03: printing would stop at about 1.9 times less value in Big Macs, and the haircut would start at about 3.2 times less. The fund pays at most 1% of its balance a day, and only to proposals that stakeholders approve ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md#how-it-pays)).
 
 ## How to tell whether the haircut applies
 
@@ -105,13 +105,13 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","method":"condenser_api.get_feed_history","params":[],"id":1}'
 ```
 
-- **The two medians.** The haircut is in force when `current_median_history` differs from `market_median_history`. The second is never corrected. On 2026-10-06 both were 51.833 PIXA per PXS.
+- **The two medians.** The haircut is in force when `current_median_history` differs from `market_median_history`. The second is never corrected. Both were 51.833 PIXA per PXS on 2026-10-06, and both 51.000 on 2026-11-03.
 - **The warning.** Each hour the correction applies, the chain records a `system_warning` virtual operation. Its text uses Hive's names: "HIVE price corrected upward due to 30% HBD cutoff rule, from … to …" ([database.cpp:2517-2524][db-2517]).
 - **Printing.** `pxs_print_rate` in `condenser_api.get_dynamic_global_properties` is 10000 while printing is on and 0 while it is stopped.
 
 ## What the haircut does not do
 
-- **It does not set a market price.** PXS has no market today. On Steem in 2019, SBD traded below even its reduced conversion value ([From SBD to PXS](from-sbd-to-pxs.md#sbd-in-practice)).
+- **It does not set a market price.** PXS has no market today: the chain's own order book for PIXA against PXS held no orders on 2026-11-03. On Steem in 2019, SBD traded below even its reduced conversion value ([From SBD to PXS](from-sbd-to-pxs.md#sbd-in-practice)).
 - **It does not protect PXS holders.** It protects PIXA holders against dilution by lowering what each PXS delivers.
 - **It does not act on transfers or trades.** It changes what conversions at the median deliver, the fund's included, and the chain's own valuation of PXS.
 - **It is not a reserve.** No assets are set aside, and nothing is bought or sold.
@@ -135,7 +135,7 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   - conversions: [database_conversion.cpp:34-134][conv-34]; [hive_evaluator_transfer.cpp:523-586][tr-523]
   - the fee arithmetic: [asset.cpp:371-417][asset-371]
   - the constants: [config.hpp:199-202][cfg-199] and [365-372][cfg-365]
-- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC: `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history`, `condenser_api.get_accounts` for `pixa.omnibus`, `database_api.list_hbd_conversion_requests`.
+- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, and in another at block 1,723,044 on 2026-11-03 08:59 UTC: `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history`, `condenser_api.get_accounts` for `pixa.omnibus`, `database_api.list_hbd_conversion_requests`, and on 2026-11-03 `condenser_api.get_order_book`.
 - **Conversions:** `condenser_api.get_ops_in_block` for blocks 572,803, 673,588, 752,436 and 853,232.
 - **Hardfork dates** for Steem and Hive: the `hardfork_operation` virtual operation in each activation block ([From SBD to PXS](from-sbd-to-pxs.md#sources)).
 - **PXS design notes** (Pixagram, June 2026), §4.3, §4.4 and §4.6.

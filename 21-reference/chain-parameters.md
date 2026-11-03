@@ -1,6 +1,6 @@
 # Chain Parameters
 
-> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC). Last checked against the code and the live chain on 2026-10-08, at block 977,074.
+> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); nodes run 1.30.1, a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911.
 
 This page is the reference for every protocol number in these pages. Other pages may quote a number when it helps the reader, but they link here, and this page wins if the two disagree. When the chain changes, it is corrected here first.
 
@@ -28,7 +28,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 | Asset ids (NAI) and decimals | `@@000000021` (3) · `@@000000013` (3) · `@@000000037` (6) | same | Consensus | [asset_symbol.hpp:20-28][sym-20] |
 | Legacy symbol bytes | `STEEM` · `SBD` | **`PIXA` · `PXS`** ⁴ | Consensus | [asset_symbol.hpp:41-56][sym-41] |
 | Genesis | 2016-03-24 16:00 UTC | **2026-09-04 12:00 UTC** ⁵ | Genesis | [config.hpp:155][cfg-155] |
-| Release | 1.28.7 | **1.30.0** | Software | [config.hpp:143][cfg-143] |
+| Release | 1.28.7 | **1.30.0**; nodes run 1.30.1 ⁷ | Software | [config.hpp:143][cfg-143] |
 | Hardforks | 28 | **30** ⁶ | Consensus | `get_hardfork_properties` |
 
 1. The ASCII bytes of `pixagram`, zero-padded to 32 bytes.
@@ -37,6 +37,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 4. These are the symbol bytes in the legacy, pre-NAI wire format. Clients that hard-code Steem's bytes produce invalid signatures.
 5. A new chain: no balances were carried over from Steem or Hive. What genesis created is in [Genesis](#genesis).
 6. Hardforks 1–28 all applied at block 1; hardfork 29 at block 402,205 (2026-09-18 12:00 UTC); hardfork 30 at block 949,330 (2026-10-07 12:00 UTC). What each changed is on [Protocol Upgrades](../07-governance/protocol-upgrades.md).
+7. 1.30.1, tagged on 2026-10-15, is a maintenance release without a hardfork: it merged upstream Hive 1.28.8, and every value in its `config.hpp` is that of 1.30.0 ([`v1.30.1`][pixa-1301]). On 2026-11-03 all 21 scheduled witnesses ran it (`get_witnesses_by_vote`).
 
 ## Genesis
 
@@ -57,7 +58,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 |---|---|---|---|---|
 | Block interval | 3 s | 3 s | Consensus | [config.hpp:59][cfg-59] |
 | Witness slots per round | 21 (20 elected + 1 timeshare) | same | Consensus | [config.hpp:65][cfg-65], [230-232][cfg-230] |
-| Witnesses scheduled | 21 | 8 on 2026-10-08 | State | `get_witness_schedule` |
+| Witnesses scheduled | 21 | 21 on 2026-11-03; 8 on 2026-10-08 | State | `get_witness_schedule` |
 | Witnesses to run the chain | — | up to 21 elected, 1 required | Consensus | [config.hpp:65][cfg-65] |
 | Approval a witness needs to be scheduled | none | **1% of all VESTS**, since HF30 ¹ | Consensus | [witness_schedule.cpp:155-159][ws130-155] |
 | Irreversibility | a supermajority of scheduled witnesses | same | Consensus | [config.hpp:407][cfg-407] |
@@ -200,13 +201,13 @@ PXS promises no price. It has no peg, cannot be redeemed for money and pays no i
 
 | Parameter | Hive 1.28.7 | Pixa 1.30.0 | Kind | Source |
 |---|---|---|---|---|
-| What a feed states | HIVE per HBD (US dollar) | **PIXA per PXS (one Big Mac)** ¹ | Software | [bigmac-feed-agnostic][feed] |
+| What a feed states | HIVE per HBD (US dollar) | **PIXA per PXS (one Big Mac)** ¹ | Software | [bigmac-feed][feed] |
 | Feed sample | hourly, middle feed | same | Consensus | [config.hpp:192][cfg-192] |
 | Feeds needed for a sample | 7 | a quorum of the scheduled witnesses ² | Consensus | [database.cpp:2445-2447][db-2445] |
 | Feed lifetime | 7 days | 7 days | Consensus | [config.hpp:195][cfg-195] |
 | Median in force | last 84 samples (3.5 days) | same | Consensus | [config.hpp:194][cfg-194] |
 | Genesis median | none | **102 PIXA per PXS** | Genesis | [database_init.cpp:433-441][init-433] |
-| Live median | — | 51.833 PIXA per PXS ³ | State | `get_current_median_history_price` |
+| Live median | — | 51.000 PIXA per PXS ³ | State | `get_current_median_history_price` |
 | Interest | savings only; witness median, 10% live | **0, liquid or in savings, enforced** ⁴ | Consensus | [hive_operations.cpp:329-336][ops-329] |
 | Printing stops at debt ratio | 20% | 20% ⁵ | Consensus | [config.hpp:369-370][cfg-369] |
 | Haircut starts at debt ratio | 30% | 30% ⁶ | Consensus | [config.hpp:372][cfg-372] |
@@ -214,21 +215,21 @@ PXS promises no price. It has no peg, cannot be redeemed for money and pays no i
 | Conversion PIXA → PXS | 200% collateral, 5% fee, 3.5 days | same ⁷ | Consensus | [config.hpp:201-202][cfg-201] |
 | Savings withdrawal | 3 days | 3 days | Consensus | [config.hpp:204][cfg-204] |
 
-1. With the agnostic feed, each witness enters the price of a Big Mac where it operates. On 2026-10-05 every witness published 51.833, the value `bigmac-feed` v1.0.3 computes from the US price ([Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
+1. The feed software sets what a feed means. `bigmac-feed` v1.3.0, which the `witness` repository ships since 2026-10-30, prices one Big Mac in the local currency of the witness's country, or at a price the witness declares, and divides it by the fair value of PIXA's order book converted into that currency, so no currency is privileged ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-a-feed-states), [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
 2. The chain takes no sample in an hour when too few witnesses have a current feed; the median in force then stays as it was. `get_config` still prints `HIVE_MIN_FEEDS: 7`; the runtime check differs.
-3. On 2026-10-08. See the placeholder note below.
+3. On 2026-11-03, at block 1,722,911; 51.833 on 2026-10-08. See the note below.
 4. Witnesses cannot publish any other value ([hive_operations.hpp:432][opsh-432]).
 5. The debt ratio is the value of the PXS outside the treasury as a share of that PXS plus all PIXA. While it is under 20%, part of each author reward is paid in PXS. At or above 20%, that part is paid in PIXA ([database.cpp:2943-2964][db-2943]).
 6. Above 30%, one PXS converts to at most **3P ÷ 7S PIXA**, where P is the PIXA supply and S the PXS outside the treasury ([database.cpp:2500-2528][db-2500]).
 7. Refused if PXS would pass 20% ([hive_evaluator_transfer.cpp:579-580][tr-579]).
 
-**The live median is a placeholder, not a market reading.** As of 2026-10-08, every witness publishes 6.22 USD (a US Big Mac) ÷ 0.12 USD, and 0.12 USD is an agreed placeholder price for PIXA. PIXA does not trade on any market yet. The feed in use, `bigmac-feed` v1.0.3, always divides by the placeholder; its successor, the agnostic feed, reads market prices and uses the placeholder only when told to with `--token-price`. Once a market exists, a witness's feed reads it only after the witness runs the agnostic feed without that setting ([Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)).
+**The live median still rests on the placeholder.** On 2026-10-08 every witness published 6.22 USD (a US Big Mac) ÷ 0.12 USD, an agreed placeholder price for PIXA. PIXA has traded on one market since 2026-10-15, and on 2026-11-03 the 21 scheduled witnesses published ten different feeds, from 31.731 to 70.792 PIXA per PXS: fourteen read the market, each with its own country's Big Mac, and seven still published the placeholder values 51.833 or 51.000. The seven sat in the middle of the feeds, so the hour's sample was 51.833, and 76 of the 84 samples behind the median of 51.000 were placeholder values ([what the feeds read](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
 
 **The same thresholds as collateral ratios.** Let R be the value of all PIXA divided by the value of the PXS outside the treasury, both at the median feed. The debt ratio d and R are linked by R = 1/d − 1. This gives:
 
 - PXS printing stops at R ≤ **4×**.
 - The haircut starts at R < **2.33×**. Below that, a PXS settles for the factor **min(1, 3R ÷ 7)** of its feed value.
-- On 2026-10-08, R was about 1,145×: 100,780,034 PIXA against 1,699 PXS outside the treasury, at 51.833.
+- On 2026-10-08, R was about 1,145×: 100,780,034 PIXA against 1,699 PXS outside the treasury, at 51.833. On 2026-11-03, about 155×: 100,931,814 PIXA against 12,771 PXS, at 51.000.
 - The protocol has no upper threshold.
 
 The PXS design notes describe a corridor of "roughly 3× to 10×"; the numbers on this page are the ones the chain enforces ([the two compared](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain)).
@@ -291,7 +292,8 @@ rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","
 
 [pixa-commit]: https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443
 [hive-config]: https://github.com/openhive-network/hive/blob/1.28.7/libraries/protocol/include/hive/protocol/config.hpp
-[feed]: https://github.com/pixagram-blockchain/bigmac-feed-agnostic
+[feed]: https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c
+[pixa-1301]: https://github.com/pixagram-blockchain/pixagram/tree/7191f1848957d2378691b2cff8a84a37e4c71ad9
 [cfg-45]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L45-L47
 [cfg-53]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L53
 [cfg-59]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L59

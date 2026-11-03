@@ -53,8 +53,8 @@ The design's image is a chain of claim checks. A unit referenced to a fiat curre
 
 A PXS is not on that chain. It is a balance that the protocol converts into PIXA, which it creates for the purpose. There is no counterparty to fail and no reserve to run on. That does not make PXS independent:
 
-- **The conversion depends on the feed,** which today is a placeholder ([Oracle and Price Feed](oracle-and-price-feed.md#the-placeholder)).
-- **What the PIXA is worth depends on PIXA's market,** which does not exist yet.
+- **The conversion depends on the feed,** whose median on 2026-11-03 still rested on a placeholder price for PIXA ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
+- **What the PIXA is worth depends on PIXA's market,** which is one thin order book.
 - **Conversions dilute PIXA holders.** The haircut limits how fast ([Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md#the-haircut)).
 
 The design notes put it in one line: "Risk is relocated, not removed."

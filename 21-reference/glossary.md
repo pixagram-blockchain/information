@@ -9,7 +9,7 @@ Each term has one entry. Older names, and names inherited from Steem and Hive, p
 | You may see | These pages say |
 |---|---|
 | STEEM, HIVE | [PIXA](#pixa) |
-| PXA | [PIXA](#pixa). PXA is the ticker the price-feed software expects for PIXA market pairs; PIXA does not trade yet. |
+| PXA | [PIXA](#pixa). The app writes PIXA as PXA, and older documents use PXA as its ticker. The one market where PIXA trades lists it as PIXA, in the pair `PIXAUSDT`. |
 | Steem Power (SP), Hive Power (HP), staked PIXA | [Pixa Power (PXP)](#pixa-power-pxp) |
 | SBD, Steem Dollars, HBD, Hive Backed Dollars | [Pixa Supra (PXS)](#pixa-supra-pxs) |
 | PixaFlat, PixaSupra, "the stable token" | [Pixa Supra (PXS)](#pixa-supra-pxs) |
@@ -39,7 +39,7 @@ The part of a post's payout that goes to its author: the 60% left after the [cur
 An account named in a post to receive part of its author reward. A post can name up to 8.
 
 ### Big Mac reference
-The real-world good the PXS reference points to. It is a direction, not a price PXS promises. Each [witness](#witness) works out how many PIXA buy one Big Mac where it operates, using the local price of a Big Mac and a market price for PIXA, and publishes that figure. The chain takes the median ([feed rules](chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). PIXA does not trade on any market yet, so for now witnesses use an agreed placeholder price for PIXA.
+The real-world good the PXS reference points to. It is a direction, not a price PXS promises. Each [witness](#witness) works out how many PIXA buy one Big Mac where it operates, from the local price of a Big Mac in the local currency and the [fair value](#fair-value) of PIXA on its market, converted at the day's rate, and publishes that figure. No currency is privileged. The chain takes the median ([feed rules](chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). On 2026-11-03, seven of the 21 scheduled witnesses still divided by an agreed placeholder price for PIXA instead ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
 
 ### Block
 A batch of transactions signed by one witness. A new block arrives every 3 seconds.
@@ -100,6 +100,9 @@ Delegated Proof of Stake: a consensus method in which stakeholders elect the blo
 
 ### Dust deduction
 A fixed number of rshares that every vote loses: 50,000 since hardfork 30, so that a full-strength vote counts from 2.5 Pixa Power. Until 2026-10-07 it was Hive's 50,000,000, which on Pixa, where a VESTS is worth about one PIXA, silenced every vote below 2,500 Pixa Power ([details](chain-parameters.md#voting-and-curation)).
+
+### Fair value
+The value the price-feed software gives one PIXA from its market's order book: the average of the prices at which 1,000 PIXA could be sold into the bids and bought from the asks, held between the best bid and the best ask. Unlike the last trade, one small order cannot move it ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)).
 
 ### Genesis
 The start of the chain: block 0, 2026-09-04 12:00:00 UTC. Pixa began with a new genesis, so no balances were copied from Steem or Hive. See [Genesis allocation](system-accounts.md#genesis-allocation).
@@ -172,7 +175,7 @@ The pause the chain requires between your posts: 5 minutes between top-level pos
 Powering up turns PIXA into Pixa Power at once. Powering down turns it back into PIXA in 13 weekly instalments.
 
 ### Price feed
-A witness's published statement of how many PIXA one PXS references. Witnesses publish about once an hour; feeds older than 7 days are ignored.
+A witness's published statement of how many PIXA one PXS references: one Big Mac in the witness's country, divided by PIXA's [fair value](#fair-value) in the same currency, with `bigmac-feed` v1.3.0. Witnesses publish about once an hour; feeds older than 7 days are ignored ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md)).
 
 ### Print rate
 The share of the PXS part of author rewards that is actually paid in PXS. It is 100% while the [debt ratio](#debt-ratio) is under 20% and 0 at or above it; when it is 0, those rewards are paid in PIXA instead.

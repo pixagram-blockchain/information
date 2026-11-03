@@ -1,6 +1,6 @@
 # Tokens at a Glance
 
-> **Status: Live.** Supply figures were read at block 893,370 on 2026-10-05.
+> **Status: Live.** Supply figures were read at block 893,370 on 2026-10-05; names and symbols checked on 2026-11-03.
 
 The Pixa chain has one token, PIXA, in two forms, liquid and staked, and a second unit, PXS. This page says what each one is for, how you get it, and how it changes form.
 
@@ -40,7 +40,7 @@ All of these values, with their sources, are on [Chain Parameters](../21-referen
 
 ## Names and symbols
 
-- **PIXA** is the symbol on chain. PXA is the ticker the price-feed software expects for PIXA market pairs. PIXA does not trade on any market yet.
+- **PIXA** is the symbol on chain, and on the one market where PIXA has traded since 2026-10-15 (`PIXAUSDT`). The app writes it as PXA.
 - **Pixa Power** appears on chain and in the API as **VESTS**, with 6 decimals. On Pixa, 1 VESTS has stayed worth about 1 PIXA since genesis.
 - **PXS** is the counterpart of Hive's HBD and Steem's SBD; the [Glossary](../21-reference/glossary.md#other-names-you-may-meet) maps the older names.
 

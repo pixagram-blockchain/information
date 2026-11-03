@@ -1,6 +1,6 @@
 # The Plan Revisited
 
-> **Status: Historical.** Larimer's three-phase plan for Steem (2016-07-06), what Steem, Hive and Pixa built of it, and the claims of Pixagram's essay of 2025-12-20 checked against the chain. Last checked 2026-10-06.
+> **Status: Historical.** Larimer's three-phase plan for Steem (2016-07-06), what Steem, Hive and Pixa built of it, and the claims of Pixagram's essay of 2025-12-20 checked against the chain. Last checked 2026-10-06; the price feed on 2026-11-03.
 
 In July 2016, about three months after Steem's first block, Dan Larimer set out a plan for it in three phases: a currency, then a marketplace, then sidechains and smart contracts. In December 2025, an essay by Pixagram's co-founder argued that Pixagram completes that plan. This page sets the plan beside the record of the ten years since, then checks the essay's claims against the chain and the code. It quotes both and reports what the record shows.
 
@@ -56,10 +56,10 @@ Matias Affolter, Pixagram's co-founder and CTO, published "How Pixagram Complete
 
 **About Pixagram**
 
-| The essay | The chain on 2026-10-06 | Details |
+| The essay | The chain on 2026-10-06; the feed on 2026-11-03 | Details |
 |---|---|---|
 | PXS is "pegged to the Big Mac Index" | PXS promises no price and has no peg. It is a Big Mac referenced supracoin: conversions settle at the witnesses' median feed, reduced by a haircut when collateral is thin. | [PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md) <!-- retired-ok --> |
-| "Each witness manually selects their country's Big Mac price" | Not today. At any one time, every witness has published the same feed: since 2026-09-04 17:39 UTC, the US Big Mac price in The Economist's index divided by a placeholder price for PIXA of 0.12 USD. The agnostic feed would let each witness declare a local price. | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-has-read-since-genesis) |
+| "Each witness manually selects their country's Big Mac price" | Partly, since October 2026. Until then every witness published the same feed: the US Big Mac price in The Economist's index divided by a placeholder price for PIXA of 0.12 USD. Since `bigmac-feed` v1.2.0 (2026-10-21) the feed prices the Big Mac of the country the witness's server runs in, and since v1.3.0 (2026-10-30) in that country's own currency; a witness may also name another country or declare the price it pays. On 2026-11-03 seven of the 21 scheduled witnesses still published the placeholder. | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#where-the-big-mac-comes-from) |
 | PXS is "backed by a minimum 300% reserve of liquid PIXA tokens", with "an aspirational target of 1000%" | No reserve is held. The chain stops printing PXS when the PXS held outside the treasury reaches 20% of the combined value of that PXS and all PIXA, a collateral ratio of 4, and reduces conversions with a haircut below a ratio of 7/3. The design notes' corridor runs from about 3× to 10×. | [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain) <!-- retired-ok --> |
 | Witnesses "must maintain the PixaFlat peg" | Witnesses publish a price feed. Nothing defends a value. | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md) <!-- retired-ok --> |
 | The marketplace is "nearly realized", with fees of 10% on first sales and 2.5% on resales, paid in PIXA and burned | Buying and selling artworks in the protocol remains the plan, for 2027. No specification has been published, and the fees are proposals. | [NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#what-is-planned) |

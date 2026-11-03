@@ -1,6 +1,6 @@
 # Resilience and Cascades
 
-> **Status: Live.** The measures on this page come from the running chain, read at block 917,250 on 2026-10-06. The vocabulary comes from ecology and physics, as the PXS design notes use it.
+> **Status: Live.** The measures on this page come from the running chain, read at block 917,250 on 2026-10-06; the feeds, voters and treasury again on 2026-11-03. The vocabulary comes from ecology and physics, as the PXS design notes use it.
 
 PXS promises no price. The design notes argue that it fails gently rather than suddenly: it has no cliff to fall from and no tightly coupled web to carry a collapse. This page tests that argument with two ideas, resilience and self-organised criticality, and with the chain's own numbers.
 
@@ -47,21 +47,21 @@ The design draws a lesson from it: in a critical system you cannot prevent avala
 
 ## The couplings
 
-| Coupling | What it carries | On 2026-10-06 | What limits it |
-|---|---|---|---|
-| PXS to PIXA | Everything: PXS settles only in PIXA | total, by design | the haircut, for PIXA holders; nothing, for PXS holders |
-| The feed to outside sources | The Economist's index; for the agnostic feed, ECB rates and exchange tickers | all nine feeds use the same index and placeholder | the medians; the agnostic feed publishes nothing when a source fails |
-| The feeds to one another | Shared software and shared operators | one program; each update reached every witness then publishing within about a minute and a half | the median, only if the feeds become independent |
-| The witnesses to their voters | Elections | six voting accounts on 2026-10-05 ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)) | the 30-day delay on new stake; votes that expire after a year |
-| The debt ratio to the treasury | PXS leaving the treasury enters the ratio | 99.04% of all PXS in the treasury | at most 1% of the fund a day, and only by vote |
-| The app to its operator | The app and its account service | run by Pixa Rex S.A. ([Who Does What](../01-start-here/who-does-what.md)) | anyone can run a node or another app |
+| Coupling | What it carries | On 2026-10-06 | On 2026-11-03 | What limits it |
+|---|---|---|---|---|
+| PXS to PIXA | Everything: PXS settles only in PIXA | total, by design | same | the haircut, for PIXA holders; nothing, for PXS holders |
+| The feed to outside sources | The Economist's index, PIXA's market, exchange rates | all nine feeds use the same index and placeholder | 14 of 21 feeds read PIXA's one market, each with its own country's Big Mac; seven keep the placeholder | the medians; the feed software publishes nothing when a source fails |
+| The feeds to one another | Shared software and shared operators | one program; each update reached every witness then publishing within about a minute and a half | several programs; ten different feeds | the median, as far as the feeds are independent; every market reading reads the same order book |
+| The witnesses to their voters | Elections | six voting accounts on 2026-10-05 ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)) | 23 voting accounts | the 30-day delay on new stake; votes that expire after a year |
+| The debt ratio to the treasury | PXS leaving the treasury enters the ratio | 99.04% of all PXS in the treasury | 95.11% | at most 1% of the fund a day, and only by vote |
+| The app to its operator | The app and its account service | run by Pixa Rex S.A. ([Who Does What](../01-start-here/who-does-what.md)) | same | anyone can run a node or another app |
 
 ## Where the slope is steep
 
-- **The placeholder.** Every distance to a threshold is computed from an assumed price. If PIXA comes to trade, its first market price may differ from the placeholder by any factor, and the collateral ratio will follow by the same factor within about two days of the witnesses switching to it.
-- **The treasury's PXS.** 99.04% of all PXS sits outside the ratios. Paid out to proposals and held, all of it would bring the collateral ratio to about 7.7 at today's median, within a factor of two of the print stop at 4.
-- **The allocations.** About 67.5% of all PIXA is stake that the two allocation accounts have still to distribute ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md)). How it reaches the market will shape PIXA's market value, and through it every ratio above.
-- **Correlated failure.** One feed program, one placeholder and a small set of voters make the parts of the system fail together rather than independently.
+- **Leaving the placeholder.** Every distance to a threshold is still computed mostly from an assumed price. PIXA has traded on one market since 2026-10-15, and on 2026-11-03 the witnesses' market readings ranged from 31.731 to 70.792 PIXA per PXS against a median of 51.000. Once most scheduled witnesses read the market, the median moves to their middle feed within about two days, and the collateral ratio by the same factor ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
+- **The treasury's PXS.** 95.11% of all PXS sat outside the ratios on 2026-11-03. Paid out to proposals and held, all of it would bring the collateral ratio to about 7.6 at that day's median, within a factor of two of the print stop at 4.
+- **The allocations.** About 66.8% of all PIXA, on 2026-11-03, is stake that the two allocation accounts have still to distribute ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md)). How it reaches the market will shape PIXA's market value, and through it every ratio above.
+- **Correlated failure.** Until mid-October, one feed program, one placeholder and a small set of voters made the parts of the system fail together rather than independently. By 2026-11-03 the feeds came from several programs and countries, and 23 accounts voted for witnesses, but every market reading still reads one order book.
 
 ## The design's claim, assessed
 
@@ -71,7 +71,7 @@ The design notes say the supra is "engineered not to be un-shockable, but to be 
 |---|---|
 | No cliff: below the floor, the unit degrades continuously and reversibly | Holds for the conversion value: the haircut is linear in the collateral ratio and lifts when it recovers. It does not hold for a market price, which can gap. The print stop is a step, though a reversible one. |
 | No chain of promises for a failure to travel down | Holds: there is no issuer, no reserve and no redemption desk. |
-| Loose coupling through three separate entities | The entities are separate legal persons. On chain, the couplings that matter today are tight: one feed program, one placeholder, few voting accounts. |
+| Loose coupling through three separate entities | The entities are separate legal persons. On chain, the couplings that matter are still tight: one market for PIXA, placeholder feeds at the median, and 23 voting accounts on 2026-11-03. |
 | Failures stay gradual and local | Not yet tested: no disturbance has reached the system. Dilution is limited per hour, not in total. |
 
 ## Inherited → changed
@@ -80,7 +80,7 @@ The design notes say the supra is "engineered not to be un-shockable, but to be 
 |---|---|---|
 | Below the threshold | the haircut, continuous since Steem's hardfork 14 | same |
 | Observed under stress | Steem, 2019-11-13: conversions delivered about 70% of a dollar, and SBD closed at about 52% | nothing yet |
-| Feed sources | many witnesses reading different exchanges | one placeholder, today |
+| Feed sources | many witnesses reading different exchanges | one market for PIXA, read by most witnesses since mid-October; the median still on the placeholder on 2026-11-03 |
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # PXS at a Glance
 
-> **Status: Live.** PXS promises no price. It runs on the rules Hive applies to HBD, with interest fixed at zero and a price feed that refers to one Big Mac; while PIXA does not trade on any market, that feed is a placeholder. Figures read at block 917,250 on 2026-10-06.
+> **Status: Live.** PXS promises no price. It runs on the rules Hive applies to HBD, with interest fixed at zero and a price feed that refers to one Big Mac. The witnesses' feeds can read PIXA's market since 2026-10-16, but on 2026-11-03 the median still rested on placeholder values. Figures read at block 917,250 on 2026-10-06 and at block 1,723,044 on 2026-11-03.
 
 This page is the short version of the Pixa Supra pages: what PXS does not promise, what it is, what you can do with it, and where it stands today. The pages it links to go into each part.
 
@@ -47,35 +47,35 @@ flowchart TB
 
 The values, with their sources in the code, are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed).
 
-## PXS on 2026-10-06
+## Where PXS stands
 
-| | Value |
-|---|---|
-| PXS in existence | 251,680.531 PXS |
-| held by the treasury, `pixa.omnibus` | 249,266.219 PXS, 99.04% |
-| outside the treasury | 2,414.312 PXS: 1,367.458 in the balances of 23 accounts, and 1,046.854 in four conversions waiting to settle |
-| Median feed | 51.833 PIXA per PXS, a placeholder |
-| Collateral ratio | about 804 ([how it is computed](haircut-corridor-and-settlement.md#three-numbers-decide-everything)) |
-| Debt ratio | 0.124% |
-| PXS printing | on: `pxs_print_rate` is 10000 |
-| Haircut | not in force: the current and market medians are equal |
-| Market | no orders and no trades |
+| | 2026-10-06 | 2026-11-03 |
+|---|---|---|
+| PXS in existence | 251,680.531 PXS | 261,134.493 PXS |
+| held by the treasury, `pixa.omnibus` | 249,266.219 PXS, 99.04% | 248,363.319 PXS, 95.11% |
+| outside the treasury | 2,414.312 PXS: 1,367.458 in the balances of 23 accounts, and 1,046.854 in four conversions waiting to settle | 12,771.174 PXS, of which 24.143 in 11 conversions waiting to settle |
+| Median feed | 51.833 PIXA per PXS, a placeholder | 51.000 PIXA per PXS, resting on placeholder values ([why](oracle-and-price-feed.md#what-it-reads-today)) |
+| Collateral ratio | about 804 | about 155 ([how it is computed](haircut-corridor-and-settlement.md#three-numbers-decide-everything)) |
+| Debt ratio | 0.124% | 0.641% |
+| PXS printing | on: `pxs_print_rate` is 10000 | on |
+| Haircut | not in force: the current and market medians are equal | not in force |
+| Market on chain, PIXA against PXS | no orders and no trades | no orders and no trades |
 
-Read with `condenser_api.get_dynamic_global_properties` (`current_pxs_supply`, `pxs_print_rate`), `condenser_api.get_accounts`, `database_api.list_accounts`, `database_api.list_hbd_conversion_requests`, `condenser_api.get_feed_history`, `condenser_api.get_order_book` and `condenser_api.get_ticker`.
+Read with `condenser_api.get_dynamic_global_properties` (`current_pxs_supply`, `pxs_print_rate`), `condenser_api.get_accounts`, `database_api.list_accounts` (2026-10-06 only), `database_api.list_hbd_conversion_requests`, `condenser_api.get_feed_history`, `condenser_api.get_order_book` and `condenser_api.get_ticker`.
 
 Two facts shape these numbers:
 
-- **The median is a placeholder.** PIXA does not trade on any market yet. Every witness divides the US price of a Big Mac, 6.22 USD, by 0.12 USD, an agreed placeholder for one PIXA. The collateral ratio and the distance to every threshold are therefore computed from an assumption, not from a market ([why](oracle-and-price-feed.md#the-placeholder)).
-- **The treasury holds almost all PXS.** Its PXS counts in neither ratio. Paid out to proposals and held, it would: if all of it left the treasury, the collateral ratio would be about 7.7 at today's median ([where the network stands](haircut-corridor-and-settlement.md#where-the-network-stands)).
+- **The median still rests on the placeholder.** On 2026-10-06 every witness divided the US price of a Big Mac, 6.22 USD, by 0.12 USD, an agreed placeholder for one PIXA. PIXA has traded on one market since 2026-10-15, and by 2026-11-03 14 of the 21 scheduled witnesses read it. The other seven still publish placeholder values, and these sit in the middle of the feeds, so the median, 51.000, is still one of them. The collateral ratio and the distance to every threshold are therefore still computed mostly from an assumption, not from a market ([why](oracle-and-price-feed.md#what-it-reads-today)).
+- **The treasury holds most PXS.** Its PXS counts in neither ratio. Paid out to proposals and held, it would: if all of it left the treasury, the collateral ratio would be about 7.6 at the median of 2026-11-03 ([where the network stands](haircut-corridor-and-settlement.md#where-the-network-stands)).
 
 ## Where the design and the chain differ
 
-| | PXS design notes (June 2026) | The chain, 2026-10-06 |
+| | PXS design notes (June 2026) | The chain, 2026-11-03 |
 |---|---|---|
-| Witnesses | 21 elected | up to 21 elected, 1 required; 9 today |
+| Witnesses | 21 elected | up to 21 elected, 1 required; 21 scheduled |
 | Reference | a basket of goods, "a Big Mac, a coffee" | one Big Mac, defined in the feed software, not in consensus |
-| Inputs | "no external or commercial feed enters the loop" | the feed in use reads The Economist's index; the agnostic feed, not yet in use, adds ECB rates and an exchange ticker |
-| Market reading | witnesses report real prices | a placeholder while PIXA does not trade |
+| Inputs | "no external or commercial feed enters the loop" | the feed software reads The Economist's index, an exchange's order book and exchange-rate services |
+| Market reading | witnesses report real prices | 14 of 21 witnesses read PIXA's market; the median still rests on the placeholder the other seven publish |
 | Haircut starts | below a collateral ratio of 3 | below 7/3, about 2.33 |
 | Printing stops | not described | at a collateral ratio of 4 |
 | Upper threshold | at 10, the corridor "becomes amendable by consensus" | none; every threshold changes only by hardfork |
@@ -106,6 +106,6 @@ Two facts shape these numbers:
 ## Sources
 
 - **Rules and code references:** [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed) and [Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md#sources).
-- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, with the calls named above.
+- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, and in another at block 1,723,044 on 2026-11-03 08:59 UTC, with the calls named above. The feeds of 2026-11-03: [Oracle and Price Feed](oracle-and-price-feed.md#sources).
 - **PXS design notes** (Pixagram, June 2026), Part IV and its table of technical parameters.
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §II.1 "Assets" and §III.4 "Price Feed Consensus".

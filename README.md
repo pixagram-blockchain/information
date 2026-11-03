@@ -2,7 +2,7 @@
 
 **Proven tech. New canvas.** Pixagram is a social network for pixel art. It runs on the Pixa chain, a blockchain built from the code of Steem and Hive, and every artwork published there is written into the chain itself.
 
-> **Status: Live.** Mainnet has run since 2026-09-04 and is on hived 1.30.0 since hardfork 30 on 2026-10-07. Buying and selling artworks on chain is planned for 2027. Titles in plain text in the contents below are planned pages, not yet written.
+> **Status: Live.** Mainnet has run since 2026-09-04. Hardfork 30 has been active since 2026-10-07, and nodes run hived 1.30.1, a release without a hardfork, since 2026-10-15. Buying and selling artworks on chain is planned for 2027. Titles in plain text in the contents below are planned pages, not yet written.
 
 This repository holds Pixagram's documentation: what the network is, how to use it, how to build on it, and the figures behind it. Every page is a Markdown file that you can read here on GitHub.
 
@@ -58,7 +58,7 @@ The pages are grouped in six parts, and each folder has its own index.
 
 ### Protocol, API and security
 
-- **[Protocol reference](11-protocol-reference/README.md):** [Operations Reference](11-protocol-reference/operations-reference.md) · [Transaction Lifecycle](11-protocol-reference/transaction-lifecycle.md) · [Data Model](11-protocol-reference/data-model.md) · Consensus and Block Production
+- **[Protocol reference](11-protocol-reference/README.md):** [Operations Reference](11-protocol-reference/operations-reference.md) · [Transaction Lifecycle](11-protocol-reference/transaction-lifecycle.md) · [Data Model](11-protocol-reference/data-model.md) · [Consensus and Block Production](11-protocol-reference/consensus-and-block-production.md)
 - **[API reference](12-api-reference/README.md):** [JSON-RPC Surface](12-api-reference/json-rpc.md) · per-namespace pages
 - **[Security](13-security/README.md):** Threat Model · Key Security · Incident Response
 

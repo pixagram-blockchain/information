@@ -1,6 +1,6 @@
 # Viable System Model
 
-> **Status: Live.** The mechanisms mapped here run on mainnet. The Viable System Model is the PXS design notes' way of describing them, not part of the code. Last checked 2026-10-06.
+> **Status: Live.** The mechanisms mapped here run on mainnet. The Viable System Model is the PXS design notes' way of describing them, not part of the code. Last checked 2026-11-03.
 
 PXS promises no price. The design notes argue that it is nonetheless a coherent system, and they make the argument with Stafford Beer's Viable System Model: a description of the functions any system needs in order to keep its identity in a changing environment. This page summarises the model, sets the design's mapping against the running chain, and says where the correspondence is exact and where it is still a metaphor.
 
@@ -30,7 +30,7 @@ The model rests on Ashby's law of requisite variety: a regulator must be able to
 | 1 · Operations | The Atlas: PIXA and Pixa Power, the activity that bears the load | `current_supply`; publishing, curating and producing blocks. Buying and selling artworks is planned for 2027. | Exact for the base. The activity behind it is young. |
 | 2 · Coordination | The 13-week power-down; the block cadence and the median window damp clashing reports | 13 weekly instalments, 3-second blocks, the 84-sample median, the 3.5-day conversion delay | Exact |
 | 3 · Control | The haircut over a corridor; the audit is the chain's continuous reading of the collateral ratio | The print stop at a debt ratio of 20% and the haircut above 30%. The chain recomputes the debt ratio every block for printing and every hour for the haircut. | Exact in mechanism. The corridor is not in the code. |
-| 4 · Intelligence | The Oracle reads the real-goods environment and reports which way to lean | The witnesses' feeds. Today every feed is the same placeholder. | A channel without a signal yet |
+| 4 · Intelligence | The Oracle reads the real-goods environment and reports which way to lean | The witnesses' feeds. Since mid-October most read PIXA's market and their own countries' Big Macs; on 2026-11-03 the median still rested on the placeholder that seven publish. | A signal in the feeds, not yet in the median |
 | 5 · Policy | Binding witness consensus holds the identity: PXS measures purchasing power, not a fiat number | The Big Mac reference lives in the feed software and the documentation. The code still names the unit HBD and accepts any feed. Rules change by hardfork. | Weakest: the identity is a convention, not a rule |
 | Algedonic alert | The haircut switching on at the corridor's edge | Each hour the haircut applies, the chain records a `system_warning` operation | Exact in mechanism: the chain emits the alarm itself, though below 7/3 rather than at the design's 3 |
 
@@ -62,7 +62,7 @@ The audit channel, 3\*, is public. The chain recomputes the debt ratio in every 
 
 ### 4 · Intelligence: the Oracle
 
-System 4 looks outward and ahead. On chain, it looks outward through the witnesses' feeds, and today it sees a constant: every feed divides by the same placeholder, so the system has no reading of PIXA's market ([the placeholder](../05-pixa-supra/oracle-and-price-feed.md#the-placeholder)). Nothing on chain looks ahead. Anticipation happens off chain, in people: witnesses who change their software, and developers who propose hardforks.
+System 4 looks outward and ahead. On chain, it looks outward through the witnesses' feeds. Until mid-October it saw a constant: every feed divided by the same placeholder, so the system had no reading of PIXA's market. Since then most feeds read PIXA's one market and the Big Mac of their witness's country, so the channel carries a signal. The median, which is what the regulator acts on, still rested on placeholder values on 2026-11-03 ([what it reads today](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). Nothing on chain looks ahead. Anticipation happens off chain, in people: witnesses who change their software, and developers who propose hardforks.
 
 ### 5 · Policy
 
@@ -70,7 +70,7 @@ The design gives policy to "binding witness consensus" and names the identity it
 
 - **The identity is not encoded.** The code calls the unit HBD internally, and accepts any price a witness publishes. That the price refers to a Big Mac is a convention of the feed software and of this documentation.
 - **Changes need the witnesses.** A rule changes only by hardfork, approved by a supermajority of the scheduled witnesses ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
-- **The witnesses answer to few voters.** On 2026-10-05, six accounts, five of them with stake, had elected all nine ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
+- **The witnesses answer to few voters.** On 2026-10-05, six accounts, five of them with stake, had elected all nine. On 2026-11-03, 23 accounts had cast every witness vote, for 21 scheduled witnesses (`database_api.list_witness_votes`; [Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
 
 In Beer's terms, System 5 exists, but it is narrow, and it rests on practice rather than on rules.
 

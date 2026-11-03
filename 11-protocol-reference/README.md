@@ -7,7 +7,7 @@ What the Pixa chain accepts and what it does with it: every operation, the path 
 | [Operations Reference](operations-reference.md) | All 50 operations: purpose, authority, fields and limits, effects, resource-credit cost, and what Pixa changed from Hive; the virtual operations the chain emits |
 | [Transaction Lifecycle](transaction-lifecycle.md) | From construction to irreversibility and indexing, with the check and the error at each stage |
 | [Data Model](data-model.md) | Blocks, transactions and state objects; what is canonical, what is derived, and what only the app knows |
-| Consensus and Block Production | Planned: held until the witness set is more distributed |
+| [Consensus and Block Production](consensus-and-block-production.md) | The round of 20 elected witnesses and one timeshare, what a node checks in a block, fork choice, irreversibility and hardfork activation, with the live schedule |
 | Serialization and Wire Format | Planned; the essentials are in [Transaction Lifecycle](transaction-lifecycle.md#2-serialization) |
 | Hardfork and Version Matrix | Planned; the chronology is on [Network Timeline](../20-history-and-design/network-timeline.md) |
 

@@ -1,6 +1,6 @@
 # Protocol Upgrades
 
-> **Status: Live.** Hardfork 30 has been active since block 949,330 (2026-10-07 12:00 UTC); hardfork 29 since block 402,205 (2026-09-18). Last checked 2026-10-08.
+> **Status: Live.** Hardfork 30 has been active since block 949,330 (2026-10-07 12:00 UTC); hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.30.1, a release without a hardfork. Last checked 2026-11-03.
 
 Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29 and 30 changed, and who takes part.
 
@@ -59,6 +59,12 @@ The release compiles in the activation time, and a node applies the hardfork onl
 
 The release notes, [`doc/hf30-security-upgrade.md`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/doc/hf30-security-upgrade.md), describe the changes and the review that preceded them; this page keeps to what a user of the chain sees.
 
+## 1.30.1, a release without a hardfork
+
+Tagged on 2026-10-15 as "Bastion Anchor" (commit `7191f18`), 1.30.1 merges upstream Hive 1.28.8. It carries no hardfork, so 1.30.0 and 1.30.1 nodes run side by side, and every value in its `config.hpp` is that of 1.30.0 ([Chain Parameters](../21-reference/chain-parameters.md#network-identity)). A node moves to it with a pull and a one-off replay ([Run a Node](../10-node-operators/run-a-node.md#upgrade-to-a-new-hived-version)). On 2026-11-03 all 21 scheduled witnesses and the six public API nodes ran it (`condenser_api.get_witnesses_by_vote`, `database_api.get_version`).
+
+## Hardforks 1 to 28
+
 Hardforks 1 to 28 are Hive's, with Pixa's own settings built in, such as its issuance split and reward curves, and all of them applied at block 1. [Chain Parameters](../21-reference/chain-parameters.md) lists every value that differs from Hive.
 
 ## Who takes part
@@ -73,7 +79,7 @@ Hardforks 1 to 28 are Hive's, with Pixa's own settings built in, such as its iss
 
 **The last resort is a fork.** If part of the community rejects a change, it can keep running the old rules as a separate chain. Hive did this from Steem in 2020 ([From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md#the-2020-split)).
 
-**Today, few people take this decision.** The 8 witnesses were elected by the votes of seven accounts, five of them with stake ([Decentralization and Safeguards](decentralization-and-safeguards.md)).
+**Few people take this decision.** On 2026-11-03, 23 accounts had cast every witness vote for the 21 scheduled witnesses; on 2026-10-08, seven accounts, five of them with stake, had elected the 8 then scheduled (`database_api.list_witness_votes`; [Decentralization and Safeguards](decentralization-and-safeguards.md)).
 
 ## Check the state yourself
 
@@ -100,4 +106,5 @@ rpc condenser_api.get_witness_schedule '[]'        # hardfork_required_witnesses
   - activation: [database_hardfork.cpp:117-147](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_hardfork.cpp#L117-L147)
   - hardfork 29: [database_hardfork.cpp:525-561](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_hardfork.cpp#L525-L561) and [1_29.hf](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hardfork.d/1_29.hf)
 - **Code**, at tag [`v1.30.0`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177): [1_30.hf](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/hardfork.d/1_30.hf), the constants in [config.hpp:255-282](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/include/hive/protocol/config.hpp#L255-L282), and [`doc/hf30-security-upgrade.md`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/doc/hf30-security-upgrade.md).
+- **Code**, at tag [`v1.30.1`](https://github.com/pixagram-blockchain/pixagram/tree/7191f1848957d2378691b2cff8a84a37e4c71ad9): [config.hpp](https://github.com/pixagram-blockchain/pixagram/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/libraries/protocol/include/hive/protocol/config.hpp), compared with `v1.30.0`; the upgrade notes in the `witness` repository's [README](https://github.com/pixagram-blockchain/witness/blob/fd14ef42a27d793577f52b02e963b0e7182da19d/README.md#upgrading-to-1301) at commit `fd14ef4`.
 - **Live chain**: `condenser_api.get_block_header` for blocks 342,000, 402,205 and 949,330; `condenser_api.get_ops_in_block` for block 402,315, the first author reward; `block_api.get_block_range` over blocks 900,000 to 949,330 for the witnesses' `hardfork_version_vote` extensions.

@@ -25,7 +25,7 @@ rate(h) = max( 9.78% − 0.01 percentage points × floor(h / 250,000) , 0.95% )
 | Recipient | Nominal share | Paid as | On 2026-10-08 |
 |---|---|---|---|
 | Reward fund, for authors and curators | 70% | PIXA, paid out by votes on posts | about 18,900 PIXA a day |
-| Witnesses | 15% | Pixa Power, to the producer of each block | about 4,060 PIXA a day, about 507 each for 8 witnesses |
+| Witnesses | 15% | Pixa Power, to the producer of each block | about 4,060 PIXA a day, about 507 each for 8 witnesses; on 2026-11-03, with a full schedule of 21, about 163 for each elected witness and 817 for the timeshare slot ([why](../07-governance/witnesses-and-dpos.md#how-witnesses-are-paid)) |
 | Decentralized Pixa Fund | 15% | PXS, to `pixa.omnibus` | about 78 PXS a day |
 | Holders of Pixa Power | 0% | — | nothing |
 

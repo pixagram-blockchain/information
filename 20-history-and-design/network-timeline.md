@@ -1,6 +1,6 @@
 # Network Timeline
 
-> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-10-08.
+> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-11-03.
 
 Every dated fact about the Pixa network in one place: what happened, when, and where the date comes from. Each entry is a block timestamp, a commit, a release or a document, so it can be checked. Events that are only planned are on the [Roadmap](../01-start-here/roadmap.md); the Steem and Hive history that leads up to genesis is on [From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md).
 
@@ -51,21 +51,36 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-10-07 12:42 | | Tag `v1.30.0`, commit `746118e`, merges the branch and records block 949,330 | [`pixagram` repository](https://github.com/pixagram-blockchain/pixagram/releases/tag/v1.30.0) |
 | 2026-10-08 | | 8 witnesses scheduled, all on 1.30.0; 6 public API nodes | `condenser_api.get_witness_schedule`, `get_witnesses_by_vote` |
 
+## 2026-10 and 2026-11: a market for PIXA, and the feed reads it
+
+| Date and time | Block | Event | Source |
+|---|---|---|---|
+| 2026-10-15 12:55 | | Tag `v1.30.1`, "Bastion Anchor", commit `7191f18`: a maintenance release that merges upstream Hive 1.28.8, with no hardfork | [`pixagram` repository](https://github.com/pixagram-blockchain/pixagram/releases/tag/v1.30.1) |
+| 2026-10-15 14:57 | | The `witness` repository moves to 1.30.1 | [`witness` commit `fd14ef4`](https://github.com/pixagram-blockchain/witness/commit/fd14ef42a27d793577f52b02e963b0e7182da19d) |
+| 2026-10-15 | | The first trades in PIXA on a market: the PIXA/USDT pair on Coinstore, the market the price feed reads | Coinstore's daily candles, `/api/v1/market/kline/PIXAUSDT` |
+| 2026-10-16 07:09 | | `bigmac-feed` v1.1.0 values PIXA at the pair's last trade, and uses the 0.12 USD placeholder only while the pair has not traded | [`bigmac-feed` commit `b39f3d7`](https://github.com/pixagram-blockchain/bigmac-feed/commit/b39f3d74a564c2a1aba9b776ce48d249b905c570) |
+| 2026-10-21 19:04 | | `bigmac-feed` v1.2.0 prices the Big Mac of the country the server runs in, converted to dollars at the survey's rate | [`bigmac-feed` commit `7b03d87`](https://github.com/pixagram-blockchain/bigmac-feed/commit/7b03d87b3b0885d5d9482d8781e5cd7f688396d3) |
+| 2026-10-27 21:21:21 | 1,536,297 | The schedule holds 21 witnesses for the first time: 20 elected and the timeshare slot. From this block an elected witness's block pays 21/25 of the nominal share, 0.118999 VESTS | [Consensus and Block Production](../11-protocol-reference/consensus-and-block-production.md#how-a-round-is-paid) |
+| 2026-10-30 11:02 | | `bigmac-feed` v1.3.0: the order book's fair value instead of the last trade, and the Big Mac in its local currency, so no currency is privileged | [`bigmac-feed` commit `11f8ad1`](https://github.com/pixagram-blockchain/bigmac-feed/commit/11f8ad1a4546440416c405f5afcd23e51434ae7c) |
+| 2026-10-30 11:55 | | The `witness` repository moves to `pixarex/bigmac-feed:v1.3.0` and drops the 0.12 USD placeholder | [`witness` commit `704a68f`](https://github.com/pixagram-blockchain/witness/commit/704a68f8225ba768226dea3495095e9b9cc0bd1c) |
+| 2026-11-02 16:21 to 2026-11-03 08:27 | | Six witnesses move from the placeholder or the last trade to readings of the order book | `feed_publish` in `condenser_api.get_account_history` |
+| 2026-11-03 08:52 | 1,722,911 | 21 witnesses scheduled, all on 1.30.1. Their feeds take ten values, from 31.731 to 70.792 PIXA per PXS; seven are still the placeholder, and the median, 51.000, rests on placeholder values | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
+
 ## Figures over time
 
 Values a reader may want to compare with today's. Each is the value at the date given; the live value is one call away ([Chain Parameters](../21-reference/chain-parameters.md#reading-live-values)).
 
-| Figure | 2026-09-04 | 2026-10-05 | 2026-10-08 | Call |
-|---|---|---|---|---|
-| Median feed, PIXA per PXS | 102.000, then 51.000 | 51.833 | 51.833 | `get_current_median_history_price` |
-| Scheduled witnesses | 1 (`initminer`) | 9 | 8 | `get_witness_schedule` |
-| Witness pay per block | | 0.329 PIXA | 0.141 PIXA | `producer_reward` operations |
-| Vote dust deduction | 50,000,000 rshares | 50,000,000 | 50,000 | code |
-| Smallest full vote that counts | 2,500 Pixa Power | 2,500 | 2.5 | code |
-| Reward fund balance | 0 | 481,746.405 PIXA | 517,193.258 PIXA | `get_reward_fund` |
-| Accounts | 9, three of them with balances | 83 | 100 | `get_account_count` |
-| PIXA supply | 100,000,000 | | 100,778,228.955 | `get_dynamic_global_properties` |
-| PXS supply | 245,098.039 | | 250,870.204 | `get_dynamic_global_properties` |
+| Figure | 2026-09-04 | 2026-10-05 | 2026-10-08 | 2026-11-03 | Call |
+|---|---|---|---|---|---|
+| Median feed, PIXA per PXS | 102.000, then 51.000 | 51.833 | 51.833 | 51.000 | `get_current_median_history_price` |
+| Scheduled witnesses | 1 (`initminer`) | 9 | 8 | 21 | `get_witness_schedule` |
+| Witness pay per block | | 0.329 PIXA | 0.141 PIXA | 0.119 PIXA elected, 0.596 timeshare | `producer_reward` operations |
+| Vote dust deduction | 50,000,000 rshares | 50,000,000 | 50,000 | 50,000 | code |
+| Smallest full vote that counts | 2,500 Pixa Power | 2,500 | 2.5 | 2.5 | code |
+| Reward fund balance | 0 | 481,746.405 PIXA | 517,193.258 PIXA | 506,129.928 PIXA | `get_reward_fund` |
+| Accounts | 9, three of them with balances | 83 | 100 | 224 | `get_account_count` |
+| PIXA supply | 100,000,000 | | 100,778,228.955 | 100,931,814.101 | `get_dynamic_global_properties` |
+| PXS supply | 245,098.039 | | 250,870.204 | 261,134.493 | `get_dynamic_global_properties` |
 
 ## How to date something yourself
 
@@ -82,7 +97,8 @@ A transaction's block is in its account history (`condenser_api.get_account_hist
 
 ## Sources
 
-- **Chain:** `condenser_api.get_block_header` for blocks 1, 342,000, 402,205, 864,000, 905,693 and 949,330; `block_api.get_block_range` over blocks 900,000 to 949,330 for the `hardfork_version_vote` extensions; `database_api.list_proposals`; `condenser_api.get_witness_schedule` and `get_witnesses_by_vote` on 2026-10-05 and 2026-10-08; `get_dynamic_global_properties` and `get_reward_fund` on 2026-10-08.
-- **Repositories:** [`pixagram`](https://github.com/pixagram-blockchain/pixagram) commit dates for `48f75a2`, `eb4574a`, `d986a23`, `8e50002` and `746118e`; [`pixagram-ui-dev`](https://github.com/pixagram-blockchain/pixagram-ui-dev) commit `ca1d157`; [`dpixa`](https://github.com/pixagram-blockchain/dpixa) commit `fddb47d`; [`paph-js`](https://github.com/pixagram-blockchain/paph-js) CHANGELOG.
+- **Chain:** `condenser_api.get_block_header` for blocks 1, 342,000, 402,205, 864,000, 905,693 and 949,330; `block_api.get_block_range` over blocks 900,000 to 949,330 for the `hardfork_version_vote` extensions; `database_api.list_proposals`; `condenser_api.get_witness_schedule` and `get_witnesses_by_vote` on 2026-10-05, 2026-10-08 and 2026-11-03; `get_dynamic_global_properties` and `get_reward_fund` on 2026-10-08 and 2026-11-03; `feed_publish` operations from `condenser_api.get_account_history` for 2026-11-01 to 2026-11-03.
+- **Repositories:** [`pixagram`](https://github.com/pixagram-blockchain/pixagram) commit dates for `48f75a2`, `eb4574a`, `d986a23`, `8e50002`, `746118e` and `7191f18`, and the `v1.30.1` tag; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed) and [`witness`](https://github.com/pixagram-blockchain/witness) commit dates, in UTC; [`pixagram-ui-dev`](https://github.com/pixagram-blockchain/pixagram-ui-dev) commit `ca1d157`; [`dpixa`](https://github.com/pixagram-blockchain/dpixa) commit `fddb47d`; [`paph-js`](https://github.com/pixagram-blockchain/paph-js) CHANGELOG.
+- **Market:** Coinstore's public daily candles for `PIXAUSDT`, read on 2026-11-03.
 - **Documents:** pixa.org's node operator guide, version 1.0 of 2026-09-05; the essays listed on [Essays](essays.md).
 - The other pages cited in each row hold the detail and their own sources.

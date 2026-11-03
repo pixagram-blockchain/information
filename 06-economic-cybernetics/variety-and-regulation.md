@@ -1,6 +1,6 @@
 # Variety and Regulation
 
-> **Status: Live.** The rules discussed here run on mainnet. The vocabulary is W. Ross Ashby's, as the PXS design notes use it. Last checked 2026-10-06.
+> **Status: Live.** The rules discussed here run on mainnet. The vocabulary is W. Ross Ashby's, as the PXS design notes use it. Last checked 2026-11-03.
 
 PXS promises no price. The design notes defend that choice with a law from cybernetics: only variety can absorb variety. This page explains the law, lists the disturbances PXS faces and the responses the chain has to them, and shows where the variety the law demands actually comes from.
 
@@ -24,15 +24,15 @@ A designer has three ways to satisfy the law:
 
 ## The disturbances
 
-| Disturbance | How it reaches PXS | On 2026-10-06 |
-|---|---|---|
-| PIXA's market value moves | through the feeds into the median, and so into the collateral ratio | no market; every feed uses the placeholder |
-| The price of a Big Mac moves | through each witness's input; The Economist publishes its index twice a year | 6.22 USD, the July 2026 US price, in every feed |
-| Exchange rates move | through the agnostic feed's conversion between currencies | the agnostic feed is not in use |
-| A witness errs or misbehaves | through its feed | all nine feeds equal |
-| Holders convert | each conversion creates PIXA or PXS | four conversions pending, 1,046.854 PXS in all |
-| The fund pays out | PXS leaving the treasury enters the debt ratio | one funded proposal, on 2026-10-05 |
-| The allocations are distributed | stake reaching the market changes the supply of PIXA for sale | about 67.5% of all PIXA still in the allocation accounts |
+| Disturbance | How it reaches PXS | On 2026-10-06 | On 2026-11-03 |
+|---|---|---|---|
+| PIXA's market value moves | through the feeds into the median, and so into the collateral ratio | no market; every feed uses the placeholder | one market; 14 of 21 feeds read it, but the median still rests on the placeholder |
+| The price of a Big Mac moves | through each witness's input; The Economist publishes its index twice a year | 6.22 USD, the July 2026 US price, in every feed | each witness's own country, in its own currency, from the July 2026 survey or a price it declares |
+| Exchange rates move | through the feed software's conversion between currencies | not read | read by the witnesses whose Big Mac is not priced in dollars |
+| A witness errs or misbehaves | through its feed | all nine feeds equal | 21 feeds, ten different values |
+| Holders convert | each conversion creates PIXA or PXS | four conversions pending, 1,046.854 PXS in all | 11 conversions pending, 24.143 PXS in all |
+| The fund pays out | PXS leaving the treasury enters the debt ratio | one funded proposal, on 2026-10-05 | one funded proposal, 110 PXS a day |
+| The allocations are distributed | stake reaching the market changes the supply of PIXA for sale | about 67.5% of all PIXA still in the allocation accounts | about 66.8% |
 
 ## The chain's responses
 
@@ -53,11 +53,11 @@ An attenuator reduces the variety that reaches a regulator. The chain and the fe
 |---|---|---|
 | The median across witnesses | one wrong or dishonest feed: alone, it can shift the sample at most to a neighbouring feed, and not at all while the others agree | nothing, if the feeds are independent; if they are not, it filters nothing |
 | The median over 84 hours | changes lasting less than about 42 hours | real changes reach conversions about 42 hours late |
-| The median across market pairings, in the agnostic feed | one bad trade on a thin market | needs more than one market |
-| The ±50% limit per publish, in the agnostic feed | a single absurd reading | a large real move takes several hours to pass through each witness |
+| The median across markets, in the feed software | one bad reading on one market | needs more than one market; PIXA has one |
+| The order book's fair value, in `bigmac-feed` v1.3.0 | prices printed by single small orders, and orders far from the market | a real move of the book passes straight through; a book wider than 25% stops the feed |
 | The 3.5-day conversion delay | conversions timed on news | the converter carries the price risk for 3.5 days |
 
-**Attenuation needs independence.** A median across nine feeds filters errors only if the feeds can err independently. On 2026-10-06 the nine feeds were one computation made nine times: the same index, the same placeholder and the same software, and each update reached every witness then publishing within about a minute and a half ([feed history](../05-pixa-supra/oracle-and-price-feed.md#what-it-has-read-since-genesis)). The agnostic feed is designed to restore independence: each witness reports the Big Mac it observes, in its own currency, from markets of its choice.
+**Attenuation needs independence.** A median across feeds filters errors only if the feeds can err independently. On 2026-10-06 the nine feeds were one computation made nine times: the same index, the same placeholder and the same software, and each update reached every witness then publishing within about a minute and a half ([feed history](../05-pixa-supra/oracle-and-price-feed.md#what-it-has-read-since-genesis)). Since mid-October the feeds have diverged: on 2026-11-03 the 21 feeds took ten values, because each witness prices the Big Mac of its own country in its own currency, and because witnesses read the market with different software ([what it reads today](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). The independence has a limit: every reading of PIXA comes from the same order book, so the median across witnesses filters a wrong Big Mac or a broken program, but not a book that has really moved.
 
 ## Feedback orders
 
@@ -85,7 +85,7 @@ The chain bears this out. It never trades and never touches a balance to steer a
 
 ## What has been tested
 
-- **The sensor has passed no variety.** Since genesis the feed has changed twice, each time by a software update ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-has-read-since-genesis)).
+- **The sensor has only begun to pass variety.** Until mid-October the feed changed only with software updates. Since then individual feeds follow PIXA's market and their own countries' Big Macs, but on 2026-11-03 the median still rested on placeholder values ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
 - **The regulator has never acted.** Printing has been on since genesis, and no haircut has applied.
 - **So no disturbance has tested the system yet.** How it behaves under stress is known from its code and from the record of SBD and HBD, which ran the same machinery ([From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md)), not from its own history.
 
@@ -95,7 +95,7 @@ The chain bears this out. It never trades and never touches a balance to steer a
 |---|---|---|
 | Essential variable | in the 2016 whitepaper, the debt token's price near one US dollar; in the code, the debt ratio | the collateral ratio; no target price |
 | Responses | interest set by witnesses, print limits, the haircut | print stop and haircut; no interest |
-| Independence of the feeds | each witness reads exchanges of its choice | one placeholder today; the agnostic feed is designed for independent readings |
+| Independence of the feeds | each witness reads exchanges of its choice | each witness's own Big Mac and currency; one market for PIXA, which 14 of 21 witnesses read on 2026-11-03 |
 
 ## Sources
 
@@ -103,4 +103,4 @@ The chain bears this out. It never trades and never touches a balance to steer a
 - Stafford Beer, *Brain of the Firm* (Allen Lane, 1972) and *The Heart of Enterprise* (Wiley, 1979).
 - **PXS design notes** (Pixagram, June 2026), §3.2, §5.2 and §5.5.
 - **Rules and code:** [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#sources) and [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#sources).
-- **Live values,** read on 2026-10-06: `condenser_api.get_feed_history`, `database_api.list_hbd_conversion_requests`, `condenser_api.get_accounts`.
+- **Live values,** read on 2026-10-06 and 2026-11-03: `condenser_api.get_feed_history`, `condenser_api.get_witnesses_by_vote`, `database_api.list_hbd_conversion_requests`, `database_api.list_proposals`, `condenser_api.get_accounts`.

@@ -1,6 +1,6 @@
 # Become a Witness
 
-> **Status: Live.** 8 witnesses on 2026-10-08; up to 21 elected, 1 required. For the `witness` repository at commit `e3b8841`, `pixadock/pixagram:1.30.0`, `pixadock/bigmac-feed:v1.0.3` and the agnostic feed at commit `96b9d4a`. Commands were run on 2026-10-05, except those that need a registered witness.
+> **Status: Live.** 21 witnesses scheduled on 2026-11-03; up to 21 elected, 1 required. For the `witness` repository at commit `704a68f`, with `pixadock/pixagram:1.30.1` and `pixarex/bigmac-feed:v1.3.0`. Steps 1 to 4 were run on 2026-10-05 with 1.30.0, which 1.30.1 replaced on 2026-10-15 without a hardfork; the feed's dry runs on 2026-11-03. Commands that need a registered witness were not run.
 
 A witness runs a node that produces blocks in turn, publishes a price feed every hour and asks stakeholders for their votes. What witnesses decide, how they are elected and how they are paid is on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md). This page is the procedure: keys, node, registration, price feed and upkeep. pixa.org's [node operator guide](https://pixa.org/witness.html) walks through the same setup, together with an API node, from renting the server onward; this page pins the versions and gives the expected output of each step.
 
@@ -34,7 +34,7 @@ A witness runs a node that produces blocks in turn, publishes a price feed every
 Generate it offline, with the wallet inside the node image. Nothing is sent anywhere.
 
 ```bash
-docker run --rm -it --entrypoint /home/hived/bin/cli_wallet pixadock/pixagram:1.30.0 -o
+docker run --rm -it --entrypoint /home/hived/bin/cli_wallet pixadock/pixagram:1.30.1 -o
 ```
 
 At the `new >>>` prompt, type:
@@ -63,7 +63,7 @@ cd witness
 grep 'image: pixadock/pixagram' docker-compose.yml
 ```
 
-Expected output: the line `image: pixadock/pixagram:1.30.0`, indented. The repository pins every image version; this page describes its commit `e3b8841`.
+Expected output: the line `image: pixadock/pixagram:1.30.1`, indented. The repository pins every image version; this page describes its commit `704a68f`.
 
 **Fill in `pixagram/config.ini`.** Near the end, two lines ship commented out, because hived stops with `unable to parse private key` when `private-key =` is present but empty. Open the file with `nano pixagram/config.ini`, remove the `#` from both lines and fill them in:
 
@@ -221,117 +221,104 @@ Your votes for the fee and the block size count through the median of the schedu
 
 ## 5. Publish the price feed
 
-**PXS promises no price.** Its feed is each witness's statement of how many PIXA one Big Mac costs. The chain takes the median of the witnesses' feeds once an hour, conversions use the median of the last 84 samples, and a feed older than 7 days stops counting ([the rules](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). Until PIXA trades on a market, every feed uses the agreed placeholder price of 0.12 USD for PIXA.
+**PXS promises no price.** Its feed is each witness's statement of how many PIXA one Big Mac costs. The chain takes the middle feed of the scheduled witnesses once an hour, conversions use the median of the last 84 samples, and a feed older than 7 days stops counting ([the rules](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). How the feed is computed, and why, is on [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md).
 
-### Today: `bigmac-feed` v1.0.3
+The `bigmac-feed` service in the repository runs `bigmac-feed` v1.3.0. Every hour it:
 
-The `bigmac-feed` service in the repository reads the US price of a Big Mac from The Economist's index and divides it by `--token-price`, the placeholder. It broadcasts through your own node over Docker's internal network, which is why `config.ini` loads `database_api`, `condenser_api` and `network_broadcast_api`.
+1. prices one Big Mac in the local currency of the country your server runs in, from The Economist's index, or uses the country or the price you set;
+2. values PIXA at the fair value of the PIXA/USDT order book on Coinstore, not at its last trade;
+3. converts that value into the Big Mac's currency at the day's rate, when the two differ;
+4. publishes `1.000 PXS = <Big Mac ÷ PIXA> PIXA` through your own node, over Docker's internal network, which is why `config.ini` loads `database_api`, `condenser_api` and `network_broadcast_api`.
 
-**Check the version first.** On 2026-10-05 the repository pins v1.0.2, which reads the January 2026 edition of the index and publishes 51.000 PIXA per PXS. Every live witness publishes 51.833, the value v1.0.3 computes from the July 2026 edition. On the witness server, in the `witness` directory:
+It needs no placeholder price. If the market gives no fair value, it publishes nothing that hour, and the chain keeps your previous feed.
+
+### Check the version
+
+In the `witness` directory:
 
 ```bash
 grep 'bigmac-feed:' docker-compose.yml
+ls docker-compose.override.yml
 ```
 
-If it prints `v1.0.2`, pin v1.0.3 in `docker-compose.override.yml`, which `git pull` leaves alone:
+Expected output: the line `image: pixarex/bigmac-feed:v1.3.0`, indented, then `ls: cannot access 'docker-compose.override.yml': No such file or directory`. Until 2026-10-30 the repository pinned v1.0.2 with a fixed 0.12 USD price for PIXA.
 
-```yaml
-services:
-  bigmac-feed:
-    image: pixadock/bigmac-feed:v1.0.3
-```
+- **An older version** means an older copy of the repository: update it as in [step 2](#2-set-up-the-node), with `git pull`.
+- **An override file** may hold a feed pinned by an earlier version of this page, `pixadock/bigmac-feed:v1.0.3` or `bigmac-feed-agnostic:local`, and it overrides the repository. Delete its `bigmac-feed` section, or the whole file if that is all it holds.
 
-Then start the feed:
+### Try it without a key
 
 ```bash
-docker compose up -d bigmac-feed
-docker compose logs -f bigmac-feed
+docker run --rm pixarex/bigmac-feed:v1.3.0 --dry-run --once --witness=your-account
 ```
 
-Expected output, once an hour:
+A dry run computes everything, broadcasts nothing and needs no key. Expected output from a server in the United States on 2026-11-03. Each line starts with the date and time, and the numbers follow the order book and the day's exchange rate:
 
 ```text
-Big Mac = $6.22 (as of 2026-07-01) → 1 PXS = 51.833 PIXA
-Feed published by your-account: 1.000 PXS = 51.833 PIXA
+Big Mac country: USA (detected from public IP)
+Big Mac Feed — witnesses=your-account rpc=https://api.pixagram.com markets=[coinstore PIXAUSDT] impact-size=1000 PIXA max-spread=25% interval=1h0m0s dry-run=true
+Big Mac in United States = 6.22 USD (as of 2026-07-01) | PIXA = 0.138513 USDT [coinstore PIXAUSDT: bid 0.1349 / ask 0.142, 1000-PIXA impact 0.13402 / 0.143006] → 1 PXS = 44.906 PIXA
+Dry run: would publish 1.000 PXS = 44.906 PIXA for your-account
 ```
 
-### Next: the agnostic feed
+Read the third line before going further: it names the Big Mac your feed will use and the market it read.
 
-The [agnostic feed](https://github.com/pixagram-blockchain/bigmac-feed-agnostic) succeeds `bigmac-feed`. It keeps the same feed orientation and signing, and changes where the inputs come from:
+### Choose your Big Mac
 
-| | `bigmac-feed` v1.0.3 | Agnostic feed |
+The detected country is your server's, which may not be yours: a server rented abroad reports the Big Mac of its data centre's country. Two settings change that:
+
+| Setting | Effect | Example |
 |---|---|---|
-| Big Mac price | The US price, from a pinned edition of the index | The price you observe, in your currency (`bigmac.json`); or any country's, from the latest edition of the index |
-| PIXA price | Always `--token-price` | Market pairings (default `coinstore:PXAUSDT`), the median if several; `--token-price` only as a declared placeholder |
-| Different currencies | — | Converted with the ECB reference rate, through Frankfurter |
-| Protection | — | Moves at most ±50% per publish towards the target (`--max-change`); publishes nothing if any input is missing or absurd |
-| Trial run | — | `--dry-run` computes everything and broadcasts nothing |
+| `--country=CH` | The local price of that country in the latest survey of the index. Two- or three-letter ISO codes; the euro area is `EUZ`, and any member country maps to it. A country missing from the survey makes the feed publish nothing. | Switzerland: 7.30 CHF |
+| `--bigmac-price="7.30 CHF"` | A price you observe yourself, with its currency. It overrides `--country`. Nobody can check it on chain, so say on your witness page where it comes from. | 7.30 CHF |
 
-No published image exists on 2026-10-05. Build it next to the `witness` directory, then return to it:
+Try a setting before you keep it:
 
 ```bash
-cd ..
-git clone https://github.com/pixagram-blockchain/bigmac-feed-agnostic.git
-git -C bigmac-feed-agnostic checkout -q 96b9d4a      # the version this page describes
-docker build -t bigmac-feed-agnostic:local bigmac-feed-agnostic
-cd witness
+docker run --rm pixarex/bigmac-feed:v1.3.0 --dry-run --once --witness=your-account --bigmac-price="7.30 CHF"
 ```
 
-**Try it without a key.** With no `bigmac.json`, it uses the US price from the index:
-
-```bash
-docker run --rm bigmac-feed-agnostic:local --dry-run --once --witness your-account --token-price 0.12
-```
-
-Expected output, after a warning that a placeholder is configured:
+Expected output on 2026-11-03, after the first two lines:
 
 ```text
-Big Mac = 6.22 USD [The Economist index, United States, edition 2026-07-01] | PXA = 0.12 USD [fixed placeholder] → 1 PXS = 51.833 PIXA
-DRY RUN — your-account would publish: 1.000 PXS = 51.833 PIXA
+Big Mac = 7.3 CHF (--bigmac-price) | PIXA = 0.138513 USDT [coinstore PIXAUSDT: bid 0.1349 / ask 0.142, 1000-PIXA impact 0.13402 / 0.143006] = 0.113529 CHF | FX USD→CHF 0.81963 (ECB 2026-11-02) → 1 PXS = 64.301 PIXA
+Dry run: would publish 1.000 PXS = 64.301 PIXA for your-account
 ```
 
-The dry run reads your current feed from the chain to apply the ±50% limit. For an account that is not yet a witness, the second line reads `ERROR: your-account: read current feed: witness "your-account" not found on chain` instead; add `--max-change 0` to try it before registering.
-
-**Declare the Big Mac you observe.** Create `bigmac.json` in the `witness` directory; the feed reads it again before every publish, so later edits need no restart.
-
-```bash
-cat > bigmac.json <<'EOF'
-{ "currency": "CHF", "price": "7.30 CHF" }
-EOF
-docker run --rm -v "$PWD/bigmac.json:/data/bigmac.json:ro" bigmac-feed-agnostic:local \
-  --dry-run --once --witness your-account --token-price 0.12
-```
-
-Expected output on 2026-10-05; the exchange rate changes daily:
-
-```text
-Big Mac = 7.3 CHF [bigmac.json] | PXA = 0.12 USD [fixed placeholder] = 0.0997248 CHF | FX USD→CHF 0.83104 (ECB 2026-10-05) → 1 PXS = 73.201 PIXA
-DRY RUN — your-account would publish: 1.000 PXS = 73.201 PIXA
-```
-
-Each witness's feed then reflects its own Big Mac, and the chain's median combines them. Create `bigmac.json` before you mount it: if the file is missing, Docker creates a directory in its place and the feed publishes nothing.
-
-**Switch the stack to it.** Replace `docker-compose.override.yml` with:
+To keep it, create `docker-compose.override.yml` in the `witness` directory; `git pull` leaves that file alone. Compose replaces the whole `command` list, so repeat the repository's three lines before yours:
 
 ```yaml
 services:
   bigmac-feed:
-    image: bigmac-feed-agnostic:local
     command:
       - --witness=${WITNESS_ACCOUNT}
       - --rpc=http://pixagram:7777
-      - --token-price=0.12
       - --interval=1h
-    volumes:
-      - ./bigmac.json:/data/bigmac.json:ro
+      - --country=CH
 ```
+
+### Start it
 
 ```bash
 docker compose up -d bigmac-feed
 docker compose logs -f bigmac-feed
 ```
 
-**When PIXA trades,** remove the `--token-price=0.12` line and run `docker compose up -d bigmac-feed`; `docker compose restart` would keep the old command. The feed then reads the default pairing. While the pairing is not listed, it logs `coinstore PXAUSDT: symbol not listed` and publishes nothing; the chain keeps your previous feed.
+After any change to its settings, run `docker compose up -d bigmac-feed` again; `docker compose restart` keeps the old command. Expected output, once an hour, with your Big Mac and that hour's numbers:
+
+```text
+Big Mac in United States = 6.22 USD (as of 2026-07-01) | PIXA = 0.138513 USDT [coinstore PIXAUSDT: …] → 1 PXS = 44.906 PIXA
+Feed published by your-account: 1.000 PXS = 44.906 PIXA
+```
+
+Until your registration in step 4 is in a block, every publish fails with an error from the node. When the feed publishes nothing, it says why:
+
+| Log line | Meaning | What to do |
+|---|---|---|
+| `WARNING: no fair value: coinstore PIXAUSDT: spread … is wider than --max-spread 25.0%, no fair value` | The book is too thin to read | Nothing. The chain keeps your previous feed for up to 7 days. |
+| `ERROR: no PIXA fair value from any of the 1 market(s); nothing published, the chain keeps the previous feed` | No market gave a fair value this hour | The same. If it lasts for days, raise it with the other witnesses before you set `--token-price`. |
+| `ERROR: fx USD→…: …` | No exchange rate for your Big Mac's currency, and no saved rate younger than 96 hours | Check the server's outgoing connections. |
+| `ERROR: … is not in the latest Big Mac survey` | The country set with `--country` is not in the index | Choose another country, or declare a price. |
 
 ## Keep it healthy
 
@@ -359,7 +346,7 @@ docker compose logs -f bigmac-feed
 ## Before you announce
 
 - [ ] `get_witness_by_account` shows your signing key and URL, and once you are scheduled, your missed count stays flat.
-- [ ] Your feed is published, less than an hour old, and matches the other witnesses' reference.
+- [ ] Your feed is published, less than an hour old, and its log line names the Big Mac and the market you expect.
 - [ ] `config.ini` and `.env` are `chmod 600`, backed up, and in no git commit.
 - [ ] `timedatectl` reports a synchronized clock, and the offset is under 50 ms.
 - [ ] Your witness URL says who runs the node, where, and how to reach you.
@@ -369,10 +356,10 @@ Then ask for votes: tell stakeholders why you run a witness and what you run bes
 
 ## Sources
 
-- **Repository** [`pixagram-blockchain/witness`](https://github.com/pixagram-blockchain/witness/tree/e3b88414f563e02beff7587a3722d076214652c3) at commit `e3b8841`: [`README.md`](https://github.com/pixagram-blockchain/witness/blob/e3b88414f563e02beff7587a3722d076214652c3/README.md) (keys, clock incident, verification), [`docker-compose.yml`](https://github.com/pixagram-blockchain/witness/blob/e3b88414f563e02beff7587a3722d076214652c3/docker-compose.yml), [`pixagram/config.ini`](https://github.com/pixagram-blockchain/witness/blob/e3b88414f563e02beff7587a3722d076214652c3/pixagram/config.ini).
-- **Feeds:** [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed/tree/c88c43c8b3b8e08ff472fe523b33277b9940ffb2) v1.0.3 at commit `c88c43c` ([`main.go`](https://github.com/pixagram-blockchain/bigmac-feed/blob/c88c43c8b3b8e08ff472fe523b33277b9940ffb2/main.go)); [`bigmac-feed-agnostic`](https://github.com/pixagram-blockchain/bigmac-feed-agnostic/tree/96b9d4a1f1a203d1fedbf603e7769f005c77cfba) at commit `96b9d4a` ([README](https://github.com/pixagram-blockchain/bigmac-feed-agnostic/blob/96b9d4a1f1a203d1fedbf603e7769f005c77cfba/README.md)). Both feed images' log lines were captured on 2026-10-05 without a node; the agnostic feed's dry runs reached `api.pixagram.com` read-only.
+- **Repository** [`pixagram-blockchain/witness`](https://github.com/pixagram-blockchain/witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) at commit `704a68f`, 2026-10-30: [`README.md`](https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/README.md) (keys, clock incident, verification, the 1.30.1 upgrade), [`docker-compose.yml`](https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/docker-compose.yml), [`pixagram/config.ini`](https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/pixagram/config.ini). Since commit `e3b8841`, which the first version of this page described, only the image versions, the feed's settings and the README changed.
+- **Feed:** [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c) v1.3.0 at commit `11f8ad1`, 2026-10-30: [README](https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/README.md) and [`main.go`](https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/main.go) for the settings and log lines, [`chain.go:280-290`](https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/chain.go#L280-L290) for the line logged after each publish. The dry runs above were made on 2026-11-03 between 08:49 and 08:58 UTC with the program built from that commit, which its README calls v1.3.0, and reached `api.pixagram.com`, Coinstore and the exchange-rate services read-only. Docker Hub refused anonymous pulls from the test machine that day, so the image itself was not run. The superseded [`bigmac-feed-agnostic`](https://github.com/pixagram-blockchain/bigmac-feed-agnostic/tree/96b9d4a1f1a203d1fedbf603e7769f005c77cfba) is at commit `96b9d4a`.
 - **Registration:** the `witness_update` above, signed by dpixa, matched the public node's serialization (`condenser_api.get_transaction_hex`) on 2026-10-05. Validation of the properties: [`hive_operations.cpp:312-336`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hive_operations.cpp#L312-L336) at commit `48f75a2`.
 - **Log lines:** [`witness_plugin.cpp:342`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/witness/witness_plugin.cpp#L342), [427](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/witness/witness_plugin.cpp#L427) and [625](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/witness/witness_plugin.cpp#L625).
-- **Live values,** 2026-10-05: `condenser_api.get_witnesses_by_vote` and `condenser_api.get_chain_properties`.
+- **Live values,** 2026-10-05: `condenser_api.get_witnesses_by_vote` and `condenser_api.get_chain_properties`; the number of scheduled witnesses, `condenser_api.get_witness_schedule` at block 1,722,911 on 2026-11-03.
 - **Monitoring:** [`witness-status`](https://github.com/pixagram-blockchain/witness-status/tree/a376149c1c04e97d1b2391d4394699c6dc8c202c) at commit `a376149`.
 - **The same procedure on the developer site:** pixa.org, [Run a Pixagram node](https://pixa.org/witness.html), node operator guide version 1.0, 2026-09-05.

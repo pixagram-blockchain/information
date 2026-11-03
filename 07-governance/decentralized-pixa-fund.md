@@ -71,7 +71,7 @@ The fund cannot be spent any other way. No person, company or foundation holds i
 ## What to keep in mind
 
 - **Few voters.** On 2026-10-05, four accounts voted for the funded proposal, and a single account set the threshold ([Decentralization and Safeguards](decentralization-and-safeguards.md)).
-- **The fund pays in PXS.** PXS promises no price. A recipient who converts PXS receives PIXA at the median feed in force 3.5 days later, less any haircut. Today that feed is a placeholder ([Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)). PXS paid out of the fund also counts in the debt ratio, which the fund's own PXS does not ([why it matters](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands)).
+- **The fund pays in PXS.** PXS promises no price. A recipient who converts PXS receives PIXA at the median feed in force 3.5 days later, less any haircut. On 2026-11-03 that median still rested on a placeholder price for PIXA ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today), [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)). PXS paid out of the fund also counts in the debt ratio, which the fund's own PXS does not ([why it matters](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands)).
 - **A proposal is a public promise, not a contract.** The chain pays a proposal while it ranks above the threshold. It does not check that the work is done. Stakeholders can withdraw their votes at any hour.
 
 ## Inherited → changed

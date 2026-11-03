@@ -1,6 +1,6 @@
 # Wallet Basics
 
-> **Status: Live.** PIXA does not trade on any market yet, so the wallet values it at a fixed placeholder price, and PXS promises no price. Described from the app's code of 2026-10-04. Last checked 2026-10-06.
+> **Status: Live.** PXS promises no price, and the wallet values PIXA at a fixed placeholder price: it does not read the market where PIXA has traded since 2026-10-15. Described from the app's code of 2026-10-04, and its prices from the code of 2026-11-01. Last checked 2026-11-03.
 
 The wallet holds your three balances: PIXA, Pixa Power and PXS ([Tokens at a Glance](../04-tokens-and-economy/tokens-at-a-glance.md)). This guide covers sending tokens, staking, savings, conversions and rewards. Every action here except claiming rewards needs your active key ([Keys and Recovery](keys-and-recovery.md)). None can be undone once it is in a block, though you can stop a power-down, a savings withdrawal, a delegation or a recurring transfer.
 
@@ -18,7 +18,7 @@ On your profile, click the wallet icon: in the sidebar on a computer, or in the 
 
 The app writes PIXA as PXA and Pixa Power as PXP.
 
-**About the amounts in your currency.** PIXA does not trade on any market yet. The wallet values PIXA and Pixa Power at a fixed placeholder of 0.12 USD, and PXS through the witnesses' feed, which uses the same placeholder ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). The rate to your currency comes from Frankfurter, and you choose the currency in Settings. These amounts are not prices anyone has paid.
+**About the amounts in your currency.** The wallet does not read PIXA's market. It values PIXA and Pixa Power at a fixed placeholder of 0.12 USD, and one PXS at that placeholder times the witnesses' median feed ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). The rate to your currency comes from Frankfurter, and you choose the currency in Settings. These amounts are not prices anyone has paid.
 
 ## Send tokens
 
@@ -56,7 +56,7 @@ Savings earn no interest on Pixa. They protect you instead: someone who steals y
 
 ## Convert between PIXA and PXS
 
-PXS promises no price. A conversion settles at the witnesses' median feed, reduced by a haircut when collateral is thin, and today that feed uses a placeholder price for PIXA ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)). **You cannot cancel a conversion** once it is sent.
+PXS promises no price. A conversion settles at the witnesses' median feed, reduced by a haircut when collateral is thin, and on 2026-11-03 that median still rested on a placeholder price for PIXA ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)). **You cannot cancel a conversion** once it is sent.
 
 - **PIXA to PXS.** On the Pixa tab, click **Swap**. The PIXA you convert is locked as collateral, and PXS arrives at once: half the collateral converted at the feed, less a 5% fee. 3.5 days later, the chain takes what the PXS cost at the market median then, plus the fee, and returns the rest of the collateral. If the median has more than doubled by then, meaning PIXA has lost more than half its value against a Big Mac, the chain keeps all the collateral. The chain refuses this conversion while PXS printing is stopped ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pixa-into-pxs)).
 - **PXS to PIXA.** On the Supra tab, click **Swap**. The PXS leaves your balance at once, and the PIXA arrives 3.5 days later, at the median feed of that moment. There is no fee ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)).
@@ -85,7 +85,7 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 
 - **The wallet and its tabs:** [`PixaWalletDialog.js`][wallet]; the addresses, [`Profile.js:293-313`][profile] and [`constants.js:30`][const-30].
 - **Actions:** sending, [`PixaWalletSendDialog.js`][send]; delegating, [`PixaWalletDelegateDialog.js`][delegate]; savings, [`PixaWalletSavingsDialog.js`][savings]; conversions, [`PixaWalletSwapDialog.js`][swap]; the operations and their keys, [`pixaproxyapi.js:5842-6103`][api-5842] and [`pixaproxyapi.js:6651-6786`][api-6651].
-- **Values in your currency:** the placeholder price, [`pixaproxyapi.js:3814-3845`][api-3814]; exchange rates, [`pixaproxyapi.js:4193-4214`][api-4193].
+- **Values in your currency,** at commit `67bb2e5` (2026-11-01): the placeholder price, the market switch that is off and the exchange-rate source, [`pixaproxyapi.js:4391-4480`][api-4391]; the value of PXS from the median feed, [`pixaproxyapi.js:4674-4710`][api-4674]. At `ca1d157`: [`3814-3845`][api-3814] and [`4193-4214`][api-4193].
 - **Taxes:** [`PixaWalletTaxesDialog.js`][taxes].
 - **English text:** [`en.js:1655-2045`][en-1655].
 - **Chain:** power-down, delegation return and the 30-day wait, [Chain Parameters](../21-reference/chain-parameters.md#pixa-power-staking); conversions, [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#sources).
@@ -101,5 +101,7 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 [api-6651]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L6651-L6786
 [api-3814]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L3814-L3845
 [api-4193]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L4193-L4214
+[api-4391]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/67bb2e5edf9b8c4a07545cc186e24c6b2e1e596b/src/js/utils/api/pixaproxyapi.js#L4391-L4480
+[api-4674]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/67bb2e5edf9b8c4a07545cc186e24c6b2e1e596b/src/js/utils/api/pixaproxyapi.js#L4674-L4710
 [taxes]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletTaxesDialog.js
 [en-1655]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/locales/en.js#L1655-L2045

@@ -1,6 +1,6 @@
 # Chain Architecture
 
-> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixagram-node` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08.
+> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixagram-node` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork.
 
 This page shows the parts of the Pixa network a developer talks to, what each part does, and where each kind of data lives. Read it before the [Developer Quickstart](developer-quickstart.md) if you are new to Hive-family chains, or before running a node ([Run a Node](../10-node-operators/run-a-node.md)).
 
@@ -94,7 +94,7 @@ Anything marked *No* can be rebuilt or replaced without the chain changing. An a
 
 | | Steem / Hive | Pixa |
 |---|---|---|
-| Node software | hived (Hive), steemd (Steem) | hived 1.30.0, a fork of Hive's 1.28.7 |
+| Node software | hived (Hive), steemd (Steem) | hived, forked from Hive's 1.28.7; 1.30.1 merged Hive's 1.28.8 ([Protocol Upgrades](../07-governance/protocol-upgrades.md#1301-a-release-without-a-hardfork)) |
 | Social indexer | Hivemind; on Hive, built on HAF | the same, built on HAF |
 | Gateway called Jussi | a Python service that routes calls | an OpenResty (nginx and Lua) configuration that routes calls and renames fields |
 | Field names in API responses | `hbd_balance`, `reward_hive` … on Hive | `pxs_balance`, `reward_pixa` … through the gateway; Hive's names from hived directly |

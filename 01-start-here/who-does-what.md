@@ -1,6 +1,6 @@
 # Who Does What
 
-> **Status: Live.** This page describes the structure as the project states it. Where a role leaves a trace on chain, the page gives the account so you can check it. Last checked 2026-10-05.
+> **Status: Live.** This page describes the structure as the project states it. Where a role leaves a trace on chain, the page gives the account so you can check it. Last checked 2026-10-05; the witnesses and the price feed on 2026-11-03.
 
 Pixagram is built and run by several parties with separate jobs. Three legal entities share the off-chain work. Elected witnesses run the chain, and stakeholders govern the community fund. This page says who does what. It also lists what none of them can do alone.
 
@@ -20,7 +20,7 @@ Pixa Rex S.A. replaced Pixa Operations S.A. as operator in August 2026. The chai
 
 | Role | Who | What they decide |
 |---|---|---|
-| **Witnesses** | Elected block producers: up to 21 elected, 1 required, 9 on 2026-10-05 ([status page](https://pixagram.com/witness-status/)) | Which blocks are produced; the account creation fee and block size, through the median of their votes; the price feed; whether a new protocol version activates |
+| **Witnesses** | Elected block producers: up to 21 elected, 1 required, 21 scheduled on 2026-11-03 ([status page](https://pixagram.com/witness-status/)) | Which blocks are produced; the account creation fee and block size, through the median of their votes; the price feed; whether a new protocol version activates |
 | **Stakeholders** | Every account with Pixa Power | Who the witnesses are; which DPF proposals are paid; where each day's rewards go, through their content votes |
 | **Community moderators** | Owners, admins and moderators of each community | What is pinned or muted within their community. Their actions are recorded on chain as `custom_json` operations; the indexer and the app apply them. |
 | **Node operators** | Anyone | Whether to serve the chain's data. Six public API nodes run on 2026-10-05. |
@@ -34,7 +34,7 @@ Pixa Rex S.A. replaced Pixa Operations S.A. as operator in August 2026. The chai
 | Vote with the genesis allocations | Nobody. `pixa.rex` and `pixa.team` cannot vote. |
 | Move the genesis allocations | Only all three signers of each account together, and only as direct transfers of Pixa Power |
 | Delete a post from the chain | Nobody. An app can stop showing a post, but the original stays in its block. |
-| Set the price PXS converts at | No one alone. PXS promises no price: conversions use the median of the witnesses' feeds, reduced by the haircut when the network is stretched. Today every feed uses the same placeholder price for PIXA ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md)). |
+| Set the price PXS converts at | No one alone. PXS promises no price: conversions use the median of the witnesses' feeds, reduced by the haircut when the network is stretched. Each witness prices the Big Mac of its own country; on 2026-11-03, 14 of the 21 read PIXA's market, and the median still rested on the placeholder price the other seven publish ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). |
 | Print PIXA outside issuance | Nobody. New PIXA comes only from the issuance rule and from conversions. |
 
 ## Who pays for what today

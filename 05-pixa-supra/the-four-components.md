@@ -1,6 +1,6 @@
 # The Four Components
 
-> **Status: Live**, with differences from the design. The four-part model comes from the PXS design notes (June 2026); this page matches each part to what runs on chain. Figures read at block 917,250 on 2026-10-06.
+> **Status: Live**, with differences from the design. The four-part model comes from the PXS design notes (June 2026); this page matches each part to what runs on chain. Figures read at block 917,250 on 2026-10-06; the Oracle's as of 2026-11-03.
 
 PXS promises no price. The design notes describe what it is instead as a relation between four parts: an **Oracle** that senses, an **Atlas** that bears, a **Macro** that regulates and a **Supra** that is observed. None of the four is PXS by itself. This page explains each part, shows where it sits in the chain's code and data, and marks where the model and the chain differ.
 
@@ -34,8 +34,8 @@ The design states one law for the whole: "Pixa never defends; Pixa adjusts." On 
 
 - **One good, not a basket.** The software reads the price of a Big Mac only.
 - **The basket lives outside consensus.** It is defined in each witness's software, so it changes without a vote.
-- **Outside inputs.** The feed in use reads The Economist's index; the agnostic feed would add the ECB's rates and an exchange's ticker.
-- **A placeholder.** While PIXA does not trade, every feed divides by the same agreed price, and the Oracle reads no market at all.
+- **Outside inputs.** The feed software reads The Economist's index, the order book of PIXA's one market and two exchange-rate services.
+- **A placeholder in the middle.** On 2026-11-03, 14 of the 21 witnesses read PIXA's market, each with its own country's Big Mac. The other seven still divided by an agreed placeholder price, and because their identical feeds sat in the middle, the median still rested on them ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
 
 ## Atlas: the collateral base
 
@@ -46,14 +46,14 @@ The design states one law for the whole: "Pixa never defends; Pixa adjusts." On 
 **Where they differ.**
 
 - **Who holds it.** The design speaks of a creative economy. On 2026-10-06, 67,990,000 VESTS, about 67.5% of all PIXA, were the stake of the two allocation accounts, `pixa.rex` and `pixa.team`, still to be distributed ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md#where-the-stake-is-now)).
-- **What it is worth.** The chain counts PIXA and values PXS against it at the median, which rests on the placeholder. What the Atlas would bear in a market depends on how many buyers PIXA finds, including as the allocations are distributed over the coming years.
+- **What it is worth.** The chain counts PIXA and values PXS against it at the median, which on 2026-11-03 still rested on the placeholder. What the Atlas would bear in a market depends on how many buyers PIXA finds, on a market that is still thin, including as the allocations are distributed over the coming years.
 - **Who can change it.** No account can add to it or take from it to support PXS. The protocol itself changes it every block: issuance adds PIXA, fees and conversions into PXS burn some, and conversions out of PXS create more ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md)).
 
 ## Supra: what a holder holds
 
 **In the design.** The observable: "a projection of the Atlas read through the Oracle". The holder holds neither a slice of any basket nor a claim against anyone, but the regulated relation itself, which settles in PIXA at the haircut. "Underlying" is the wrong word, the notes say, because the Supra and the Atlas are one body seen in two registers.
 
-**On chain.** A PXS balance: liquid, in savings, unclaimed in a reward balance, inside a pending conversion or in an open order. The protocol settles it in only one way, by converting it into PIXA that it creates for the purpose. 2,414.312 PXS were outside the treasury on 2026-10-06, held by 23 accounts and four pending conversions ([PXS at a Glance](pxs-at-a-glance.md#pxs-on-2026-10-06)).
+**On chain.** A PXS balance: liquid, in savings, unclaimed in a reward balance, inside a pending conversion or in an open order. The protocol settles it in only one way, by converting it into PIXA that it creates for the purpose. 2,414.312 PXS were outside the treasury on 2026-10-06, held by 23 accounts and four pending conversions ([PXS at a Glance](pxs-at-a-glance.md#where-pxs-stands)).
 
 **Where they differ.** Nowhere in substance, and the chain makes the notes' point concrete. What a PXS is worth depends on the feed being right, on the Atlas being large enough to keep the haircut away, and on a market for the PIXA it converts into. A holder cannot separate PXS from PIXA.
 
@@ -78,9 +78,9 @@ The totals since genesis are on [Supply, Inflation and Yield](../04-tokens-and-e
 
 ## The model against the chain
 
-| | PXS design notes | The chain, 2026-10-06 |
+| | PXS design notes | The chain, 2026-10-06; the Oracle on 2026-11-03 |
 |---|---|---|
-| Oracle | a basket read by 21 elected witnesses; no outside feed | one good, read by up to 21 elected witnesses, 9 today; an outside index; a placeholder for PIXA |
+| Oracle | a basket read by 21 elected witnesses; no outside feed | one good, read by up to 21 elected witnesses, 21 scheduled; outside sources for the Big Mac, PIXA's market and exchange rates; seven placeholder feeds still at the median |
 | Atlas | PIXA and Pixa Power, a creative economy | PIXA and Pixa Power; about two thirds still held by the allocation accounts |
 | Supra | a projection of the Atlas through the Oracle | PXS balances, settled only by conversion into new PIXA |
 | Macro | one lever, the haircut, over a corridor of 3 to 10 | two levers: the print stop at a collateral ratio of 4 and the haircut below 2.33 |
