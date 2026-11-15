@@ -1,6 +1,6 @@
 # Data Model
 
-> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04. Field names were checked against `api.pixagram.com` on 2026-10-08.
+> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08.
 
 The Pixa chain stores one thing: blocks. Everything else, from an account's balance to a trending feed, is computed from them by some program, and each program keeps its own tables. This page lays out the three layers: the **canonical** data in the blocks, the **derived** state that hived, HAF and Hivemind compute from it, and the **application-only** data that exists in the Pixagram app's conventions and in a user's browser. It names the objects and fields a developer meets and says where each one lives, so that nobody mistakes an app convention for a rule of the chain.
 
@@ -18,7 +18,7 @@ flowchart TB
         A["account history<br/>operations by account"]
     end
     subgraph P["Application-only"]
-        J["json_metadata conventions<br/>format, tags, nsfw, license, deleted"]
+        J["json_metadata conventions<br/>format, tags, nsfw, oc, ai, license, deleted"]
         L["browser storage<br/>settings, drafts, read notifications"]
     end
     B --> S
@@ -137,6 +137,7 @@ These fields exist because the app writes and reads them. The chain accepts any 
 | | `tags` | the app | 1 to 5 tags; the first is the category | Hivemind indexes `tags` for `tags_api` |
 | | `image` | the app | Empty for an artwork, since the body is the image | Hive apps use it for previews |
 | | `description`, `nsfw`, `license` | the app | The author's description, the not-safe-for-work flag, the licence record | Hivemind stores `is_nsfw` only for communities; the flag is the app's |
+| | `oc`, `ai` | the app | Original content: whether the picture was the author's own before any style transformation; and which AI made or transformed it, `""` when none ([below](#ai-and-original-content)) | Only apps that read them |
 | | `deleted` | the app | `true` once the author deletes an artwork in the app; the app also writes the body `deleted`. **The post is not removed**; other apps may still show it ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#editing-and-deleting)) | Only apps that check it |
 | An account's `posting_json_metadata` | `profile` (`name`, `about`, `location`, `website`, `profile_image`, `addresses`, `links`, `contacts`) | the app, with `account_update2` | The public profile; `profile_image` is a data URI of pixel art up to 48,000 bytes ([Account Settings](../14-product/account-settings.md#your-profile)) | Hivemind serves a cut-down copy without the data-URI picture; Hive apps read `name`, `about`, `location`, `website`, `profile_image` |
 | `custom_json` | `follow`, `reblog`, `community`, `notify` | the app and Hive apps | Follows and mutes, reblogs, community membership and moderation, read markers | Hivemind, which defines them |
@@ -144,6 +145,36 @@ These fields exist because the app writes and reads them. The chain accepts any 
 | The browser (LacertaDB) | settings, drafts, notification read markers, the endpoint, keys in the session | the app | Per device; nothing goes on chain ([Account Settings](../14-product/account-settings.md#where-settings-live)) | Nobody |
 
 Two consequences for anyone building on the chain. First, **a post is a post**: the chain knows no artwork, NFT, licence or deletion; those are readings of the metadata that the Pixagram app and this documentation define, and a different app may read the same post differently ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#what-a-post-is-and-is-not)). Second, **a field's layer tells you what you can rely on**: a balance is a chain fact every node agrees on; a follower count is Hivemind's; a hidden post is hidden only in apps that honour the flag.
+
+### AI and original content
+
+Two keys say how an artwork was made. Both are the author's declaration, which the app pre-fills: they are not a proof. The chain checks neither, and a program that writes its own metadata can write anything.
+
+```json
+"oc": true,
+"ai": "SDXL + RetroArt LoRA + FaceID"
+```
+
+| Key | Type | Meaning | What the app pre-fills |
+|---|---|---|---|
+| `oc` | boolean | *Original content*: `true` when the picture was the author's own real picture, a photo or a drawing, before any style transformation. | On for an uploaded picture, unless the file declares AI itself (below); then off. Always `false` for **Create image**, which starts from no picture; the author cannot turn it on there. |
+| `ai` | string, up to 128 characters | Which AI made or transformed the picture, in the author's words; `""` when no AI was involved. | The AI the app ran: `"SDXL + <style> LoRA + FaceID"` after **Transform**, the style being RetroArt, LucasArt, VGA or HoMM; `"SDXL + RetroArt LoRA"` for **Create image**; `""` otherwise. The author can edit it, and adds any other AI they used. When the app ran an AI step, the field cannot be left empty. |
+
+The author sees both on the last step, **Post**: the *Original content* switch below the *Not Safe For Work* switch, and the *AI used* field below them. The pre-fill follows what ran, not the tab: **Create image** with a picture still in the upload zone transforms that picture, with the description as an extra prompt. Converting again, after going back, swaps the new AI in for the old one and keeps what the author wrote. Editing the result in the pixel editor or quantizing it changes neither key.
+
+**Files that declare AI.** The app turns *Original content* off, and says why, when the uploaded file itself says it was made or edited with AI:
+
+- an IPTC [digital source type](https://cv.iptc.org/newscodes/digitalsourcetype/) of `trainedAlgorithmicMedia` (generated) or `compositeWithTrainedAlgorithmicMedia` (an existing picture changed by a generative model), in the file's XMP or in a C2PA manifest;
+- the settings that Stable Diffusion front ends write into the file: the `parameters` text of AUTOMATIC1111 and Forge, ComfyUI's prompt graph, InvokeAI's and NovelAI's text chunks.
+
+The app reads these from the file as it was picked, before any conversion or crop. The author can turn the switch back on. A file that declares nothing proves nothing: a screenshot or a re-save usually drops the metadata.
+
+**Reading the keys.**
+
+- **No `oc` key** means the post was published before the app wrote these keys, or by another program: how it was made is unknown.
+- **Through the app's sanitizer,** empty strings are dropped, so a post that declares no AI comes back with `oc` and without `ai`. Read a missing `ai` beside a present `oc` as `""`.
+- **Free of AI, by these keys,** means `oc` is `true` and `ai` is empty, and that rests on the author's word.
+- **Edits keep both keys.** The edit dialog merges its changes onto the stored metadata and cannot replace the image ([Artwork Encoding Spec](../09-developers/artwork-encoding-spec.md#editing-hiding-and-deleting)).
 
 ## Field names across the layers
 
@@ -158,12 +189,14 @@ The chain, HAF and Hivemind store Hive's names. The public nodes' gateway rename
 | Comment archive after payout | `comments-rocksdb-storage` since hived 1.27 | same |
 | Owner authority history | from Steem block 3,186,477 | from hardfork 30 |
 | Hivemind community prefix | `hive-` | `portal-` |
-| Artwork and licence conventions | none; apps use `image` links | `format: "image"`, the body as the image, `license`, `deleted` |
+| Artwork, licence and AI conventions | none; apps use `image` links | `format: "image"`, the body as the image, `oc`, `ai`, `license`, `deleted` |
 
 ## Sources
 
 - **Code** at tag [`v1.30.0`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177): state objects in [`detail/state/`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state): [`account_object.hpp:27-266`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state/account_object.hpp#L27-L266), [`comment_object.hpp:24-60`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state/comment_object.hpp#L24-L60) (no text fields) and [`103-252`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state/comment_object.hpp#L103-L252), [`witness_objects.hpp:69-208`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state/witness_objects.hpp#L69-L208), [`global_property_object.hpp:27-169`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state/global_property_object.hpp#L27-L169), [`dhf_objects.hpp:14-75`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/detail/state/dhf_objects.hpp#L14-L75). Block and transaction types: [`block_header.hpp`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/include/hive/protocol/block_header.hpp), [`transaction.hpp`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/include/hive/protocol/transaction.hpp). Comment archive: [`rocksdb_comment_archive.cpp`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/external_storage/rocksdb_comment_archive.cpp).
 - **Hivemind** at commit [`5765e21`](https://github.com/pixagram-blockchain/hivemind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a): tables in [`hive/db/sql_scripts/`](https://github.com/pixagram-blockchain/hivemind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts); the rshares scaling in [`hive/db/sql_scripts/massive_sync.sql`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/massive_sync.sql); profile sanitizing in [`hive/utils/account.py`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/utils/account.py).
 - **App** at commit [`ca1d157`](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/ca1d15762b52ec08f33c69ca9afa34bb78c0df52): the metadata it writes, through [Artwork Encoding Spec](../09-developers/artwork-encoding-spec.md#sources) and [Account Settings](../14-product/account-settings.md#sources).
+- **App, AI and original content,** at commit [`7707cbe`](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/7707cbe72e5cc490517bc61753cbea1810228ef3), under `src/js/`: the model behind each path, in the presets of [`utils/pix2art/AI.js:61-77`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/utils/pix2art/AI.js#L61-L77) and its two calls, transform at [108-155](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/utils/pix2art/AI.js#L108-L155) and generate at [158-187](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/utils/pix2art/AI.js#L158-L187); which path runs, [`utils/pix2art/file2imgd.js:500-512`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/utils/pix2art/file2imgd.js#L500-L512); the sanitizer dropping empty strings, [`utils/api/sanitizer.js:1193-1251`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/utils/api/sanitizer.js#L1193-L1251) and [1531-1571](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/utils/api/sanitizer.js#L1531-L1571); edits merging metadata, [`components/EditPostDialog.js:461-500`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/7707cbe72e5cc490517bc61753cbea1810228ef3/src/js/components/EditPostDialog.js#L461-L500). The keys are written by `components/NewPost.js`, and files are checked by `utils/ai_provenance.js`, in the app's change of 2026-11-15.
+- **IPTC,** [Digital Source Type](https://cv.iptc.org/newscodes/digitalsourcetype/) NewsCodes: `trainedAlgorithmicMedia` and `compositeWithTrainedAlgorithmicMedia`, the values C2PA manifests and IPTC photo metadata use.
 - **Live chain**, 2026-10-08: `condenser_api.get_accounts`, `get_dynamic_global_properties`, `get_witness_schedule`, `get_reward_fund`, `get_feed_history` and `bridge.get_post` on `api.pixagram.com`; `bridge.get_profile` returned `reputation: 25` and an empty `profile_image` for every account tried, `condenser_api.get_account_reputations` 0, and `reputation_api.get_account_reputations` the real figures.
 - [Hive developer portal](https://developers.hive.io/): "Hive Data Model" and the `database_api` reference.
