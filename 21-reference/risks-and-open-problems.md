@@ -58,7 +58,7 @@ PXS promises no price: nothing defends it, and no one owes its holder anything. 
 
 | Problem | Why it is open | Where it is discussed |
 |---|---|---|
-| Leaving the placeholder | The `witness` repository dropped the placeholder on 2026-10-30, but seven of the 21 scheduled witnesses still published it on 2026-11-03. When the rest switch, and how the network absorbs the jump in every ratio, is not decided | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
+| Leaving the placeholder | The `pixa-node-witness` repository dropped the placeholder on 2026-10-30, but seven of the 21 scheduled witnesses still published it on 2026-11-03. When the rest switch, and how the network absorbs the jump in every ratio, is not decided | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
 | Independent readings of PIXA | The witnesses' Big Macs are independent, but every market reading reads the same order book. The software accepts several markets (`--pair`); PIXA trades on one | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa) |
 | A basket beyond the Big Mac | The design notes name a coffee as well; nothing reads it, and nothing says who would decide | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#the-feed-software) |
 | Design and chain thresholds | Either a hardfork brings the corridor into the code, or the design adopts the chain's thresholds | [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain) |

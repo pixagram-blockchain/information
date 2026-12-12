@@ -217,7 +217,7 @@ PXS promises no price. It has no peg, cannot be redeemed for money and pays no i
 | Conversion PIXA → PXS | 200% collateral, 5% fee, 3.5 days | same ⁷ | Consensus | [config.hpp:201-202][cfg-201] |
 | Savings withdrawal | 3 days | 3 days | Consensus | [config.hpp:204][cfg-204] |
 
-1. The feed software sets what a feed means. `bigmac-feed` v1.3.0, which the `witness` repository ships since 2026-10-30, prices one Big Mac in the local currency of the witness's country, or at a price the witness declares, and divides it by the fair value of PIXA's order book converted into that currency, so no currency is privileged ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-a-feed-states), [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
+1. The feed software sets what a feed means. `bigmac-feed` v1.3.0, which the `pixa-node-witness` repository ships since 2026-10-30, prices one Big Mac in the local currency of the witness's country, or at a price the witness declares, and divides it by the fair value of PIXA's order book converted into that currency, so no currency is privileged ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-a-feed-states), [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
 2. The chain takes no sample in an hour when too few witnesses have a current feed; the median in force then stays as it was. `get_config` still prints `HIVE_MIN_FEEDS: 7`; the runtime check differs.
 3. On 2026-11-03, at block 1,722,911; 51.833 on 2026-10-08. See the note below.
 4. Witnesses cannot publish any other value ([hive_operations.hpp:432][opsh-432]).

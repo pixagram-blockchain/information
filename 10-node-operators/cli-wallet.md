@@ -143,7 +143,7 @@ From release 1.31 the node and its wallet use Pixa's names. The wallet in `pixar
 - **Fields.** Operations print `pxs_interest_rate`, `pxs_amount`, `reward_pxs` and the other renamed fields ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
 - **No NFT commands.** The wallet cannot mint or buy; send `nft_operation` with a library ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
 
-Inside a node set up from the `witness` repository at 1.31.1, the node's service is `pixacore`, as the commands above write it; up to 1.30.1 it was `pixagram`. Every command that ends in `bool broadcast` signs, and broadcasts only when that last argument is `true`.
+Inside a node set up from the `pixa-node-witness` repository at 1.31.1, the node's service is `pixacore`, as the commands above write it; up to 1.30.1 it was `pixagram`. Every command that ends in `bool broadcast` signs, and broadcasts only when that last argument is `true`.
 
 ## Sources
 
