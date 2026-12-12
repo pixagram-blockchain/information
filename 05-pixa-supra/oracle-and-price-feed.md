@@ -117,7 +117,7 @@ The times in the first three rows are when witnesses began publishing each value
 
 ## The feed software
 
-Witnesses choose their feed software: consensus accepts any price a witness publishes. The [`witness` repository](https://github.com/pixagram-blockchain/witness) ships [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed):
+Witnesses choose their feed software: consensus accepts any price a witness publishes. The [`pixa-node-witness` repository](https://github.com/pixagram-blockchain/pixa-node-witness) ships [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed):
 
 | Version | Released | Big Mac | PIXA |
 |---|---|---|---|
@@ -127,7 +127,7 @@ Witnesses choose their feed software: consensus accepts any price a witness publ
 | v1.2.0 | 2026-10-21 | the price in the server's country, converted to dollars at the survey's exchange rate | the last trade |
 | **v1.3.0** | **2026-10-30** | **the price in the server's country, or a declared price, in its local currency** | **the order book's fair value, converted at the day's rate; a placeholder only if one is set** |
 
-The `witness` repository pinned v1.0.2 with the 0.12 USD placeholder until 2026-10-30, when it moved to the image `pixarex/bigmac-feed:v1.3.0` and dropped the placeholder ([commit `704a68f`][w-704]). [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed) gives the steps.
+The `pixa-node-witness` repository pinned v1.0.2 with the 0.12 USD placeholder until 2026-10-30, when it moved to the image `pixarex/bigmac-feed:v1.3.0` and dropped the placeholder ([commit `704a68f`][w-704]). [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed) gives the steps.
 
 **The agnostic feed is superseded.** The separate [`bigmac-feed-agnostic`][agn] program, last changed on 2026-09-07, first combined a local Big Mac, market pairings and currency conversion. v1.3.0 brings those into `bigmac-feed`, reads the order book instead of the last trade, and leaves out two of the agnostic feed's features: the `bigmac.json` file, replaced by `--bigmac-price`, and the ±50% limit per publish.
 
@@ -183,13 +183,13 @@ docker run --rm pixarex/bigmac-feed:v1.3.0 --dry-run --once --witness=anyone --c
 | Feeds needed for a sample | 7 | a quorum of the scheduled witnesses |
 | Samples in the median | 84 hourly samples since Steem's hardfork 16 (2016); 168 before | 84 |
 | Median at genesis | none | 102 PIXA per PXS, set by the chain's code |
-| Feed software | Each witness's choice, reading exchange prices | Each witness's choice; the `witness` repository ships `bigmac-feed` v1.3.0, which reads a local Big Mac and the order book's fair value |
+| Feed software | Each witness's choice, reading exchange prices | Each witness's choice; the `pixa-node-witness` repository ships `bigmac-feed` v1.3.0, which reads a local Big Mac and the order book's fair value |
 | Where the reference is defined | in the witnesses' software | same |
 
 ## Sources
 
 - **Code**, at commit [`48f75a2`][pixa-commit]: the median, [database.cpp:2418-2533][db-2418]; the genesis seed, [database_init.cpp:433-441][init-433]; the window and feed age, [config.hpp:192-195][cfg-192].
-- **Feed software:** `bigmac-feed` v1.3.0 at commit [`11f8ad1`][f-commit]: [README][f-readme]; the fair value, [market.go:19-36][f-fair-doc], [79-101][f-fair] and [105-118][f-sweep]; the Big Mac, [bigmac.go:18-24][f-bm-const], [29-55][f-country], [161-174][f-pick] and [main.go:89-121][f-bm-choice]; currency conversion, [fx.go:14-47][f-fx] and [141-177][f-fx-rate]; the ratio, [feed.go:7-59][f-feed]; a round with no fair value, [main.go:157-172][f-publish]. Earlier versions: v1.0.2 at `c2de164`, v1.0.3 at `c88c43c`, v1.1.0 at [`b39f3d7`][f-110], v1.2.0 at [`7b03d87`][f-120]. The `witness` repository's switch: [`704a68f`][w-704].
+- **Feed software:** `bigmac-feed` v1.3.0 at commit [`11f8ad1`][f-commit]: [README][f-readme]; the fair value, [market.go:19-36][f-fair-doc], [79-101][f-fair] and [105-118][f-sweep]; the Big Mac, [bigmac.go:18-24][f-bm-const], [29-55][f-country], [161-174][f-pick] and [main.go:89-121][f-bm-choice]; currency conversion, [fx.go:14-47][f-fx] and [141-177][f-fx-rate]; the ratio, [feed.go:7-59][f-feed]; a round with no fair value, [main.go:157-172][f-publish]. Earlier versions: v1.0.2 at `c2de164`, v1.0.3 at `c88c43c`, v1.1.0 at [`b39f3d7`][f-110], v1.2.0 at [`7b03d87`][f-120]. The `pixa-node-witness` repository's switch: [`704a68f`][w-704].
 - **Readings of 2026-11-03, 08:49 to 08:58 UTC:** the program built from `11f8ad1`, run with `--dry-run --once` for the United States, Switzerland, Japan, Brazil and the euro area; Coinstore's public order book, trades and daily candles for `PIXAUSDT` (`/api/v1/market/depth/PIXAUSDT`, `/api/v1/market/trade/PIXAUSDT`, `/api/v1/market/kline/PIXAUSDT`), read in the same minutes; the ECB rates of 2026-11-02, through Frankfurter.
 - **Live values,** read at block 1,722,911 on 2026-11-03: `condenser_api.get_feed_history`, `condenser_api.get_witness_schedule`, `condenser_api.get_witnesses_by_vote`; the votes, `database_api.list_witness_votes`.
 - **Feed history:** `condenser_api.get_account_history` for each scheduled witness, filtered to `feed_publish`: from 2026-11-01 to 2026-11-03, read on 2026-11-03; before that, as read on 2026-10-06.
@@ -222,5 +222,5 @@ docker run --rm pixarex/bigmac-feed:v1.3.0 --dry-run --once --witness=anyone --c
 [f-publish]: https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/main.go#L157-L172
 [f-110]: https://github.com/pixagram-blockchain/bigmac-feed/commit/b39f3d74a564c2a1aba9b776ce48d249b905c570
 [f-120]: https://github.com/pixagram-blockchain/bigmac-feed/commit/7b03d87b3b0885d5d9482d8781e5cd7f688396d3
-[w-704]: https://github.com/pixagram-blockchain/witness/commit/704a68f8225ba768226dea3495095e9b9cc0bd1c
+[w-704]: https://github.com/pixagram-blockchain/pixa-node-witness/commit/704a68f8225ba768226dea3495095e9b9cc0bd1c
 [agn]: https://github.com/pixagram-blockchain/bigmac-feed-agnostic/tree/96b9d4a1f1a203d1fedbf603e7769f005c77cfba

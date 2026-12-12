@@ -23,6 +23,7 @@ Each term has one entry. Older names, and names inherited from Steem and Hive, p
 | voting power, the voting bar | [Voting mana](#voting-mana) |
 | hardfork 32 | [Hardfork 31](#hardfork-31): the NFTs, the voting bar and the reward curve were written as hardfork 32 until release 1.31.0 |
 | `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` | The images up to 1.30.1. From 1.31.1 they are `pixarex/pixacore`, `pixarex/haf` and `pixarex/pixamind`, named after their repositories |
+| the repositories `witness` and `pixagram-node` | `pixa-node-witness` and `pixa-node-api`, the witness setup and the API node's, renamed in December 2026 ([Run a Node](../10-node-operators/run-a-node.md)) |
 | the services `pixagram`, `pixagram_haf`, `hivemind` | `pixacore`, `haf` and `pixamind` from 1.31.1 ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) |
 | `STM…` public keys | [`PIX…` public keys](#pix) |
 | pixagram.io | pixagram.com (the app) and pixa.org (for developers) |

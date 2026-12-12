@@ -99,6 +99,7 @@ These appear in older posts, articles and documentation. Do not reuse them. When
 | pixagram.io | pixagram.com, pixa.org | The domains changed. |
 | pixagram.dev as an API endpoint | `api.pixagram.com` or another public node | It no longer serves an API. |
 | Pixa Operations S.A. | Pixa Rex S.A. | Pixa Rex S.A. replaced it as operator. |
+| Links to the repositories `witness` and `pixagram-node` of `pixagram-blockchain` | `pixa-node-witness`, `pixa-node-api` | The two setups were renamed in December 2026. GitHub redirects the earlier links, but only until another repository takes the name. |
 | Links to the repositories `pixagram`, `hivemind` and `dpixa` of `pixagram-blockchain` | `pixacore`, `pixamind`, `pixaclient` | The code moved in 2026-11. The new repositories hold the earlier commits, so a permalink keeps its commit and changes only the repository's name. |
 | `pixa.ico`, "ICO pool", "ICO" | `pixa.rex`; "token generation event (TGE)" | The account name never shipped, and "ICO" presents tokens as an investment offering. |
 | Pixagram AG | Pixagram SA | The company presents itself publicly as Pixagram SA. |

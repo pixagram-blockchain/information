@@ -75,7 +75,7 @@ A node running the `witness` plugin signs a block only when all of these hold ([
 | **Participation.** At least `required-participation` of the last 128 slots had a block, so that a node cut off on a minority fork stops producing. | 33% | [347-353][wp-310], [database.cpp:554-558][db-554] |
 | **Timing.** The plugin checks every 200 ms and produces when the clock, rounded to the second, reaches the slot time: from half a second before the slot. Half a second after it, it gives the slot up. | — | [witness_plugin.cpp:31-33][wp-31], [469-506][wp-469] |
 
-The `witness` repository's [`config.ini`][witness-cfg] leaves `enable-stale-production` and `required-participation` at their defaults; [Become a Witness](../10-node-operators/become-a-witness.md#2-set-up-the-node) explains why, and why the clock must be [right to the millisecond](../10-node-operators/become-a-witness.md#check-the-clock-to-the-millisecond).
+The `pixa-node-witness` repository's [`config.ini`][witness-cfg] leaves `enable-stale-production` and `required-participation` at their defaults; [Become a Witness](../10-node-operators/become-a-witness.md#2-set-up-the-node) explains why, and why the clock must be [right to the millisecond](../10-node-operators/become-a-witness.md#check-the-clock-to-the-millisecond).
 
 **What goes into the block** ([block_producer.cpp:31-85][bp-31], [111-216][bp-111]):
 
@@ -263,12 +263,12 @@ The share of empty slots since genesis is `current_aslot` minus `head_block_numb
   - hardforks: [`chain/database_hardfork.cpp`][hfk-126], [`protocol/hardfork.d/`][pre-15]
   - production: [`plugins/witness/witness_plugin.cpp`][wp-310], [`plugins/witness/block_producer.cpp`][bp-31]; skips: [`plugins/p2p/p2p_plugin.cpp:164`][p2p-164], [`plugins/chain/chain_plugin.cpp`][cp-1253]
   - constants: [`protocol/include/hive/protocol/config.hpp`][cfg-62]
-- **Witness configuration:** [`witness`](https://github.com/pixagram-blockchain/witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) repository at commit `704a68f`, [`pixagram/config.ini`][witness-cfg].
+- **Witness configuration:** [`pixa-node-witness`](https://github.com/pixagram-blockchain/pixa-node-witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) repository at commit `704a68f`, [`pixagram/config.ini`][witness-cfg].
 - **Live chain**, 2026-11-03, `api.pixagram.com`: `condenser_api.get_dynamic_global_properties`, `get_witness_schedule`, `get_witnesses_by_vote`, `database_api.list_witnesses` and `database_api.get_hardfork_properties` at block 1,722,917; `condenser_api.get_ops_in_block` for blocks 1,722,872 to 1,722,934, for one block a day from block 949,430, and by bisection to block 1,536,297; `block_api.get_block_header` for blocks 1 and 864,000; `database_api.get_config`.
 - [Steem whitepaper, March 2016 edition][wp2016], "Consensus in Steem", pp. 21-22.
 
 [wp2016]: https://web.archive.org/web/20160815131730/https://steem.io/SteemWhitePaper.pdf
-[witness-cfg]: https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/pixagram/config.ini
+[witness-cfg]: https://github.com/pixagram-blockchain/pixa-node-witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/pixagram/config.ini
 [cfg-62]: https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/libraries/protocol/include/hive/protocol/config.hpp#L62
 [cfg-179]: https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/libraries/protocol/include/hive/protocol/config.hpp#L179
 [cfg-222]: https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/libraries/protocol/include/hive/protocol/config.hpp#L222-L228

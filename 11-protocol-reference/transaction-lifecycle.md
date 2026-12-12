@@ -212,4 +212,4 @@ rpc condenser_api.get_ops_in_block '[949330, true]'             # only_virtual=t
 [cp-enc]: https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/plugins/chain/chain_plugin.cpp#L2092-L2124
 [rc]: https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/rc/rc_utility.cpp#L539-L575
 [ah]: https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/plugins/apis/account_history_api/account_history_api.cpp#L211
-[nginx]: https://github.com/pixagram-blockchain/pixagram-node/blob/4a271e879818b194ffbef57b8efc5744151017c4/jussi/nginx.conf#L160-L200
+[nginx]: https://github.com/pixagram-blockchain/pixa-node-api/blob/4a271e879818b194ffbef57b8efc5744151017c4/jussi/nginx.conf#L160-L200
