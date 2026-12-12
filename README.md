@@ -2,7 +2,7 @@
 
 **Proven tech. New canvas.** Pixagram is a social network for pixel art. It runs on the Pixa chain, a blockchain built from the code of Steem and Hive, and every artwork published there is written into the chain itself.
 
-> **Status: Live.** Mainnet has run since 2026-09-04. Hardfork 30 has been active since 2026-10-07, and nodes run hived 1.30.1, a release without a hardfork, since 2026-10-15. Buying and selling artworks on chain is planned for 2027. Titles in plain text in the contents below are planned pages, not yet written.
+> **Status: Live.** Mainnet has run since 2026-09-04. Hardfork 30 has been active since 2026-10-07, and nodes run hived 1.30.1, a release without a hardfork, since 2026-10-15. Hardfork 31, dated 2026-12-21 12:00 UTC, adds NFTs, changes the voting bar and the author reward curve, and needs release 1.31.1 ([Hardfork 31](07-governance/hardfork-31.md)); nothing of it is in force before. Titles in plain text in the contents below are planned pages, not yet written.
 
 This repository holds Pixagram's documentation: what the network is, how to use it, how to build on it, and the figures behind it. Every page is a Markdown file that you can read here on GitHub.
 
@@ -25,6 +25,7 @@ Every figure, with its source in the code, is on [Chain Parameters](21-reference
 
 - **New to Pixagram:** [What Is Pixagram](01-start-here/what-is-pixagram.md), then the [FAQ](01-start-here/faq.md).
 - **Tokens and rewards:** [Tokens at a Glance](04-tokens-and-economy/tokens-at-a-glance.md) and [Proof-of-Brain](02-social-layer/proof-of-brain.md). For PXS, [PXS at a Glance](05-pixa-supra/pxs-at-a-glance.md).
+- **The next upgrade:** [Hardfork 31](07-governance/hardfork-31.md), dated 2026-12-21: NFTs, the voting bar and author rewards.
 - **Governance:** [Witnesses and DPoS](07-governance/witnesses-and-dpos.md), and how far the network is decentralized today: [Decentralization and Safeguards](07-governance/decentralization-and-safeguards.md).
 - **Building an app:** [Developer Quickstart](09-developers/developer-quickstart.md) and [Differences from Hive](09-developers/differences-from-hive.md). The chain speaks Hive's JSON-RPC:
 
@@ -48,7 +49,7 @@ The pages are grouped in six parts, and each folder has its own index.
 - **[Tokens and economy](04-tokens-and-economy/README.md):** [Tokens at a Glance](04-tokens-and-economy/tokens-at-a-glance.md) · [Pixa Power](04-tokens-and-economy/pixa-power.md) · [Resource Credits](04-tokens-and-economy/resource-credits.md) · [Supply, Inflation and Yield](04-tokens-and-economy/supply-inflation-and-yield.md) · [Genesis and Distribution](04-tokens-and-economy/genesis-and-distribution.md)
 - **[Pixa Supra (PXS)](05-pixa-supra/README.md):** [PXS at a Glance](05-pixa-supra/pxs-at-a-glance.md) · [Supracoin vs Stablecoin](05-pixa-supra/supracoin-vs-stablecoin.md) · [The Four Components](05-pixa-supra/the-four-components.md) · [Oracle and Price Feed](05-pixa-supra/oracle-and-price-feed.md) · [Haircut, Corridor and Settlement](05-pixa-supra/haircut-corridor-and-settlement.md) · [From SBD to PXS](05-pixa-supra/from-sbd-to-pxs.md) <!-- retired-ok -->
 - **[Economic cybernetics](06-economic-cybernetics/README.md):** [Viable System Model](06-economic-cybernetics/viable-system-model.md) · [Variety and Regulation](06-economic-cybernetics/variety-and-regulation.md) · [Resilience and Cascades](06-economic-cybernetics/resilience-and-cascades.md)
-- **[Governance](07-governance/README.md):** [Witnesses and DPoS](07-governance/witnesses-and-dpos.md) · [Decentralized Pixa Fund](07-governance/decentralized-pixa-fund.md) · [Protocol Upgrades](07-governance/protocol-upgrades.md) · [Decentralization and Safeguards](07-governance/decentralization-and-safeguards.md) · [Constitution](07-governance/constitution.md)
+- **[Governance](07-governance/README.md):** [Witnesses and DPoS](07-governance/witnesses-and-dpos.md) · [Decentralized Pixa Fund](07-governance/decentralized-pixa-fund.md) · [Protocol Upgrades](07-governance/protocol-upgrades.md) · [Hardfork 31](07-governance/hardfork-31.md) · [Decentralization and Safeguards](07-governance/decentralization-and-safeguards.md) · [Constitution](07-governance/constitution.md)
 
 ### Use and build
 
@@ -70,7 +71,7 @@ The pages are grouped in six parts, and each folder has its own index.
 
 ### Marketplace, infrastructure and economics
 
-- **[Marketplace](17-marketplace/README.md):** [NFTs and Marketplace](17-marketplace/nfts-and-marketplace.md) · Marketplace Protocol
+- **[Marketplace](17-marketplace/README.md):** [NFTs and Marketplace](17-marketplace/nfts-and-marketplace.md) · Marketplace Economics
 - **[Infrastructure](18-infrastructure/README.md):** [Architecture](18-infrastructure/architecture.md) · Monitoring · Disaster Recovery
 - **[Economics lab](19-economics-lab/README.md):** [Reward Examples](19-economics-lab/reward-examples.md) · PXS Scenarios
 

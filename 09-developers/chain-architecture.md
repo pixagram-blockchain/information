@@ -1,6 +1,6 @@
 # Chain Architecture
 
-> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixagram-node` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork.
+> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixagram-node` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran.
 
 This page shows the parts of the Pixa network a developer talks to, what each part does, and where each kind of data lives. Read it before the [Developer Quickstart](developer-quickstart.md) if you are new to Hive-family chains, or before running a node ([Run a Node](../10-node-operators/run-a-node.md)).
 
@@ -30,6 +30,7 @@ flowchart LR
 | **Witness node** | A hived with the `witness` plugin and a block-signing key. It produces a block when its turn comes ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)). | Yes |
 | **HAF** | Hive Application Framework: a second hived that writes every block into PostgreSQL. | No |
 | **Hivemind** | The social indexer. It reads HAF's database and answers `bridge.*`, `follow_api.*`, `tags_api.*` and some `condenser_api.*` calls: feeds, follows, communities, notifications. | No |
+| **Pixamind** | The indexer that takes Hivemind's place from release 1.31.1. It answers the same calls, follows irreversible blocks only, and adds its own namespaces, among them `pixamind_nft` for the NFTs of hardfork 31 ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-1311)). Where this page says Hivemind, a 1.31.1 node runs Pixamind. | No |
 | **Jussi** | The gateway in front of both. It sends each call to hived or Hivemind and renames Hive's field names to Pixa's ([Differences from Hive](differences-from-hive.md#the-public-api)). | No |
 | **Caddy** | Terminates TLS, obtains certificates and compresses responses. | No |
 | **Price feed** | A program each witness runs to publish the PIXA price of one Big Mac every hour ([Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). | Its output is input to consensus; the program is not |
@@ -94,8 +95,8 @@ Anything marked *No* can be rebuilt or replaced without the chain changing. An a
 
 | | Steem / Hive | Pixa |
 |---|---|---|
-| Node software | hived (Hive), steemd (Steem) | hived, forked from Hive's 1.28.7; 1.30.1 merged Hive's 1.28.8 ([Protocol Upgrades](../07-governance/protocol-upgrades.md#1301-a-release-without-a-hardfork)) |
-| Social indexer | Hivemind; on Hive, built on HAF | the same, built on HAF |
+| Node software | hived (Hive), steemd (Steem) | hived, forked from Hive's 1.28.7; 1.30.1 merged Hive's 1.28.8 ([Protocol Upgrades](../07-governance/protocol-upgrades.md#1301-a-release-without-a-hardfork)). From 1.31.0 its repository is `pixagram-blockchain/pixacore` |
+| Social indexer | Hivemind; on Hive, built on HAF | the same, built on HAF, up to 1.30.1; Pixamind, its fork, from 1.31.1 |
 | Gateway called Jussi | a Python service that routes calls | an OpenResty (nginx and Lua) configuration that routes calls and renames fields |
 | Field names in API responses | `hbd_balance`, `reward_hive` … on Hive | `pxs_balance`, `reward_pixa` … through the gateway; Hive's names from hived directly |
 
@@ -103,6 +104,7 @@ Anything marked *No* can be rebuilt or replaced without the chain changing. An a
 
 - Gateway: [`jussi/nginx.conf`](https://github.com/pixagram-blockchain/pixagram-node/blob/4a271e879818b194ffbef57b8efc5744151017c4/jussi/nginx.conf) (routing at lines 18-51, renames at 63-117), [`docker-compose.yml`](https://github.com/pixagram-blockchain/pixagram-node/blob/4a271e879818b194ffbef57b8efc5744151017c4/docker-compose.yml) and [`ssl-proxy/Caddyfile`](https://github.com/pixagram-blockchain/pixagram-node/blob/4a271e879818b194ffbef57b8efc5744151017c4/ssl-proxy/Caddyfile), at commit `4a271e8`, which moved the images to 1.30.0 and changed nothing else.
 - Witness node: [`witness`](https://github.com/pixagram-blockchain/witness/tree/e3b88414f563e02beff7587a3722d076214652c3) at commit `e3b8841`.
+- Release 1.31.1: [`pixagram-blockchain/pixacore`](https://github.com/pixagram-blockchain/pixacore/tree/75e1cf0221289ecafad04ded7d7d94322ac9c780) at tag `v1.31.1`, [`pixagram-blockchain/pixamind`](https://github.com/pixagram-blockchain/pixamind/tree/42507df) at release 1.0.0 and the `pixagram-node` repository at commit [`669f60a`](https://github.com/pixagram-blockchain/pixagram-node/tree/669f60a117d6c78652d55ca86902c5643b91f23c).
 - Node software: [`pixagram-blockchain/pixagram`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177) at tag `v1.30.0`.
 - Public nodes: the app's node list in [`constants.js`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/constants.js#L94); each answered `condenser_api.get_dynamic_global_properties` and `bridge.get_ranked_posts` on 2026-10-05.
 - [Hive whitepaper](https://hive.io/whitepaper.pdf) (2020), §III.5 "Node Types" and §IV.1 "Integration"; [Steem whitepaper](https://steem.com/steem-whitepaper.pdf), "Consensus in Steem".

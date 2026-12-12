@@ -27,7 +27,7 @@ The model rests on Ashby's law of requisite variety: a regulator must be able to
 
 | System | In the design notes | On chain | How close |
 |---|---|---|---|
-| 1 · Operations | The Atlas: PIXA and Pixa Power, the activity that bears the load | `current_supply`; publishing, curating and producing blocks. Buying and selling artworks is planned for 2027. | Exact for the base. The activity behind it is young. |
+| 1 · Operations | The Atlas: PIXA and Pixa Power, the activity that bears the load | `current_supply`; publishing, curating and producing blocks. Buying and selling artworks as NFTs is part of hardfork 31, dated 2026-12-21. | Exact for the base. The activity behind it is young. |
 | 2 · Coordination | The 13-week power-down; the block cadence and the median window damp clashing reports | 13 weekly instalments, 3-second blocks, the 84-sample median, the 3.5-day conversion delay | Exact |
 | 3 · Control | The haircut over a corridor; the audit is the chain's continuous reading of the collateral ratio | The print stop at a debt ratio of 20% and the haircut above 30%. The chain recomputes the debt ratio every block for printing and every hour for the haircut. | Exact in mechanism. The corridor is not in the code. |
 | 4 · Intelligence | The Oracle reads the real-goods environment and reports which way to lean | The witnesses' feeds. Since mid-October most read PIXA's market and their own countries' Big Macs; on 2026-11-03 the median still rested on the placeholder that seven publish. | A signal in the feeds, not yet in the median |
@@ -38,7 +38,7 @@ The model rests on Ashby's law of requisite variety: a regulator must be able to
 
 ### 1 · Operations: the Atlas
 
-The chain counts the Atlas exactly: *P*, all PIXA, liquid and staked. What it does not yet contain is the economy the design describes. On 2026-10-06 about 67.5% of all PIXA was stake still held by the two allocation accounts ([The Four Components](../05-pixa-supra/the-four-components.md#atlas-the-collateral-base)), and the marketplace for artworks is planned for 2027 ([Roadmap](../01-start-here/roadmap.md)). The operations exist; their weight is still mostly an allocation waiting to be distributed.
+The chain counts the Atlas exactly: *P*, all PIXA, liquid and staked. What it does not yet contain is the economy the design describes. On 2026-10-06 about 67.5% of all PIXA was stake still held by the two allocation accounts ([The Four Components](../05-pixa-supra/the-four-components.md#atlas-the-collateral-base)), and trade in artworks begins only with hardfork 31, dated 2026-12-21 ([Roadmap](../01-start-here/roadmap.md)). The operations exist; their weight is still mostly an allocation waiting to be distributed.
 
 ### 2 · Coordination
 

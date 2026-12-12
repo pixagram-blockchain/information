@@ -1,6 +1,6 @@
 # Developer Quickstart
 
-> **Status: Live.** Steps 1 to 4 were run on 2026-10-05 with Node.js 22.22 and `@pixagram/dpixa` 1.5.4 against `api.pixagram.com`. Step 5 broadcasts a real vote, so it needs your own account and key; its parts were checked separately (see [Sources](#sources)).
+> **Status: Live.** Steps 1 to 4 were run on 2026-10-05 with Node.js 22.22 and `@pixagram/dpixa` 1.5.4 against `api.pixagram.com`. Step 5 broadcasts a real vote, so it needs your own account and key; its parts were checked separately (see [Sources](#sources)). Version 1.7.0 of the library, published on 2026-12-11 for hardfork 31, loads by its package name and adds the NFTs ([SDKs and Libraries](sdks-and-libraries.md#dpixa-170)); the steps below were not run again with it.
 
 This page takes you from nothing to reading the chain, saving an artwork and signing a vote, in five steps. It assumes you know JavaScript and JSON-RPC, not Hive. If you know Hive, read [Differences from Hive](differences-from-hive.md) next.
 
@@ -94,7 +94,7 @@ pixa.omnibus holds 0.000 PIXA and 249295.022 PXS
 @matus/myocastor-coypus-1791149708674: artwork, body 29119 characters
 ```
 
-- `client.database` calls go to hived; `client.pixamind` calls (`bridge.*`) go to Hivemind ([Chain Architecture](chain-architecture.md#how-a-read-travels)).
+- `client.database` calls go to hived; `client.pixamind` calls (`bridge.*`) go to the indexer, Hivemind up to release 1.30.1 and Pixamind from 1.31.1 ([Chain Architecture](chain-architecture.md#how-a-read-travels)).
 - `pixa.omnibus` is the keyless treasury of the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md).
 - With several nodes in the list, the client moves to the next one when a node cannot be reached.
 
@@ -193,7 +193,7 @@ included in block <block number>
 
 - **What happens.** The library reads the head block, builds the transaction, signs it locally and sends it with `condenser_api.broadcast_transaction`. Your key never leaves your machine.
 - **What "accepted" means.** The broadcast call returns as soon as the node accepts the transaction, with only its `id`. It does not wait for a block, so the script asks `condenser_api.get_transaction` until a block holds it.
-- **What the vote does.** `weight` runs from −10000 (full downvote) to 10000 (full upvote). A full-strength vote spends 2% of your voting mana, and since hardfork 30 it moves rewards from 2.5 Pixa Power; before, it needed more than 2,500 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+- **What the vote does.** `weight` runs from −10000 (full downvote) to 10000 (full upvote). A full-strength vote spends 2% of your voting mana, and 3% from hardfork 31 (read `vote_power_reserve_rate` instead of assuming either); since hardfork 30 it moves rewards from 2.5 Pixa Power; before, it needed more than 2,500 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ## 6. When a call fails
 

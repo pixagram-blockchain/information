@@ -1,6 +1,6 @@
 # Chain Parameters
 
-> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); nodes run 1.30.1, a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911.
+> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); nodes run 1.30.1, a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911. Hardfork 31, dated 2026-12-21 12:00 UTC, changes the voting bar and the author reward curve and adds NFTs: its values are in [From hardfork 31](#from-hardfork-31), written on 2026-12-12 and not in force before that hardfork.
 
 This page is the reference for every protocol number in these pages. Other pages may quote a number when it helps the reader, but they link here, and this page wins if the two disagree. When the chain changes, it is corrected here first.
 
@@ -28,8 +28,8 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 | Asset ids (NAI) and decimals | `@@000000021` (3) · `@@000000013` (3) · `@@000000037` (6) | same | Consensus | [asset_symbol.hpp:20-28][sym-20] |
 | Legacy symbol bytes | `STEEM` · `SBD` | **`PIXA` · `PXS`** ⁴ | Consensus | [asset_symbol.hpp:41-56][sym-41] |
 | Genesis | 2016-03-24 16:00 UTC | **2026-09-04 12:00 UTC** ⁵ | Genesis | [config.hpp:155][cfg-155] |
-| Release | 1.28.7 | **1.30.0**; nodes run 1.30.1 ⁷ | Software | [config.hpp:143][cfg-143] |
-| Hardforks | 28 | **30** ⁶ | Consensus | `get_hardfork_properties` |
+| Release | 1.28.7 | **1.30.0**; nodes run 1.30.1 ⁷; 1.31.1 is released for hardfork 31 ⁸ | Software | [config.hpp:143][cfg-143] |
+| Hardforks | 28 | **30** ⁶; 31 from 2026-12-21 ⁸ | Consensus | `get_hardfork_properties` |
 
 1. The ASCII bytes of `pixagram`, zero-padded to 32 bytes.
 2. Pixa Supra. PXS promises no price; its rules are in [Pixa Supra (PXS) and the price feed](#pixa-supra-pxs-and-the-price-feed).
@@ -38,6 +38,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 5. A new chain: no balances were carried over from Steem or Hive. What genesis created is in [Genesis](#genesis).
 6. Hardforks 1–28 all applied at block 1; hardfork 29 at block 402,205 (2026-09-18 12:00 UTC); hardfork 30 at block 949,330 (2026-10-07 12:00 UTC). What each changed is on [Protocol Upgrades](../07-governance/protocol-upgrades.md).
 7. 1.30.1, tagged on 2026-10-15, is a maintenance release without a hardfork: it merged upstream Hive 1.28.8, and every value in its `config.hpp` is that of 1.30.0 ([`v1.30.1`][pixa-1301]). On 2026-11-03 all 21 scheduled witnesses ran it (`get_witnesses_by_vote`).
+8. 1.31.1, tagged on 2026-12-12 in the repository's new home, `pixagram-blockchain/pixacore`, carries hardfork 31 for 2026-12-21 12:00 UTC ([`v1.31.1`][pixa-1311]). A 1.31 node follows the rules of 1.30 until that hardfork applies, which needs 17 of the 21 scheduled witnesses; a 1.30.1 node stops there ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)).
 
 ## Genesis
 
@@ -131,12 +132,12 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 
 | Parameter | Hive 1.28.7 | Pixa 1.30.0 | Kind | Source |
 |---|---|---|---|---|
-| Voting mana recharge | 5 days | 5 days | Consensus | [config.hpp:246][cfg-246] |
-| Cost of a full-strength vote | 2% of full mana | 2% of full mana ¹ | Consensus | [database_hardfork.cpp:311][hf-311], [hive_evaluator_social.cpp:663-690][soc-663] |
+| Voting mana recharge | 5 days | 5 days ⁵ | Consensus | [config.hpp:246][cfg-246] |
+| Cost of a full-strength vote | 2% of full mana | 2% of full mana ¹ ⁵ | Consensus | [database_hardfork.cpp:311][hf-311], [hive_evaluator_social.cpp:663-690][soc-663] |
 | Downvote mana | 25% of voting mana | same | Consensus | [config.hpp:251][cfg-251] |
 | Vote dust deduction | 50,000,000 rshares | **50,000 rshares**, since HF30 ² | Consensus | [config.hpp:260][cfg130-260], [hive_evaluator_social.cpp:710][soc130-710] |
 | Curation share of post rewards | 50% | **40%** | Consensus | [database_hardfork.cpp:451][hf-451] |
-| Author reward curve | linear | **convergent linear** | Consensus | [database_hardfork.cpp:494-496][hf-494] |
+| Author reward curve | linear | **convergent linear** ⁵ | Consensus | [database_hardfork.cpp:494-496][hf-494] |
 | Curation reward curve | linear | **convergent square root** ³ | Consensus | [database_hardfork.cpp:494-496][hf-494] |
 | Content constant *s* | 2,000,000,000,000 | **2,500** | Consensus | [config.hpp:271][cfg-271] |
 | Curation weight by vote age | full · ½ after 24 h · ⅛ after 72 h | same | Consensus | [config.hpp:189-190][cfg-189] |
@@ -148,6 +149,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 2. Every vote loses this amount. On Pixa 1 VESTS ≈ 1 PIXA, against about 1,608 VESTS per HP on Hive, so Hive's 50,000,000 meant a full-strength vote needed more than 2,500 Pixa Power to count at all; hardfork 30 divided it by 1,000, and a full-strength vote now counts from **more than 2.5 Pixa Power**. On Hive the threshold is about 1.6 HP. Before hardfork 30 the deduction was Hive's ([hive_evaluator_social.cpp:710-711][soc-710]).
 3. Earlier votes earn more than later votes of equal weight.
 4. Hardfork 29 lowered the reward fund's `recent_claims` to at most this value ([database_hardfork.cpp:525-561][hf-525]). The value inherited from Hive had made early payouts too small to pay.
+5. Changes at hardfork 31 ([From hardfork 31](#from-hardfork-31)).
 
 ## Pixa Power (staking)
 
@@ -157,7 +159,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 | Reward for holding stake | 15% of issuance | **0** | Consensus | [database_hardfork.cpp:430-432][hf-430] |
 | Power-down | 13 weekly instalments | same | Consensus | [config.hpp:240-241][cfg-240] |
 | Power-down routes | 10 | 10 | Consensus | [config.hpp:242][cfg-242] |
-| Delegation return | 5 days | 5 days | Consensus | [config.hpp:417][cfg-417] |
+| Delegation return | 5 days | 5 days; **7 days** from hardfork 31 ([From hardfork 31](#from-hardfork-31)) | Consensus | [config.hpp:417][cfg-417] |
 | Governance weight of new stake, rewards excepted | after 30 days | after 30 days | Consensus | [config.hpp:185][cfg-185] |
 
 1. 1 VESTS was worth 1 PIXA at genesis, and the ratio stays flat because nothing is added to the vesting fund without issuing VESTS (live: 1 VESTS = 1.0000000072 PIXA). On Hive the vesting reward adds HIVE to the fund without new VESTS, so each VESTS is worth more over time. The Hive figure is from 2026-10-05.
@@ -259,9 +261,51 @@ The PXS design notes describe a corridor of "roughly 3× to 10×"; the numbers o
 | Recharge | 5 days | 5 days | Consensus | [config.hpp:509][cfg-509] |
 | Cost of an operation | set by network load | same | State | `rc_api.get_resource_pool`, `rc_api.get_rc_stats` |
 
+## From hardfork 31
+
+Hardfork 31 is dated 2026-12-21 12:00 UTC and applies once 17 of the 21 scheduled witnesses run release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md)). The tables above stay in force until that block. The values below are cited at tag [`v1.31.1`][pixa-1311] of `pixagram-blockchain/pixacore`.
+
+| Parameter | Until HF31 | From HF31 | Kind | Source |
+|---|---|---|---|---|
+| Cost of a full-strength vote | 2% of full mana (`vote_power_reserve_rate` 10) | **3%** (rate 5) ¹ | Consensus | [config.hpp:271][cfg131-270] |
+| Voting and downvote mana recharge | 5 days (432,000 s) | **6 days 16 hours (576,000 s)**, 15% a day ² | Consensus | [config.hpp:270][cfg131-270] |
+| Delegation return | 5 days | **7 days** (604,800 s) ³ | Consensus | [config.hpp:272][cfg131-270] |
+| Resource Credits recharge | 5 days | 5 days | Consensus | [config.hpp:611][cfg131-611] |
+| Author reward curve | convergent linear, with *s* = 2,500 | **capped quadratic**, with the ceiling *c* ⁴ | Consensus | [misc_utilities.hpp:21][misc131-21], [reward.cpp:75][rew131-75] |
+| Reward floor | — | **30%**: what a vote on the smallest post is worth, of a vote at the ceiling | Consensus | [config.hpp:290][cfg131-290] |
+| Reward ceiling *c* | — | **290% of the level** ⁵ | State | [config.hpp:291-293][cfg131-290], [reward_ceiling.cpp][ceil131] |
+| Vote histogram | — | 256 buckets, four per doubling of rshares, fading over 15 days | Consensus | [config.hpp:294-296][cfg131-290] |
+| Curation share · curation curve · content constant | 40% · convergent square root · 2,500 | same | Consensus | [`doc/hf31-reward-curve.md`][doc131-curve] |
+| Vote dust deduction · downvote mana | 50,000 rshares · 25% of voting mana | same | Consensus | [`doc/hf31-nft-and-voting-bar.md`][doc131-bar] |
+| Hardfork quorum | 17 of 21 scheduled witnesses | same | Consensus | [config.hpp:230][cfg131-230], `get_witness_schedule` |
+
+1. Mana used = full mana × weight × 86,400 ÷ (rate × recharge time): 86,400 ÷ (10 × 432,000) = 2% before, 86,400 ÷ (5 × 576,000) = 3% after. A full-strength vote therefore carries 1.5 times the rshares.
+2. The recharge time becomes the state value `voting_mana_regeneration_seconds`, returned by `get_dynamic_global_properties`. At the hardfork block every bar is first brought up to date at the old rate.
+3. A delegation removed before the hardfork keeps its return date.
+4. With *r* a post's net rshares: claim = *r* × min(*r* + 3*c* ÷ 10, *c*) ÷ *c*, in whole numbers, and *r* while *c* is 0. A post is still paid claim × reward balance ÷ recent claims ([Proof-of-Brain](../02-social-layer/proof-of-brain.md#from-hardfork-31)).
+5. The level is the post size, in rshares, above which half of the votes of the last 15 days sit; one post counts for at most four levels. Read *c* live as `author_reward_ceiling` in `get_reward_fund`; it is `"0"` before the hardfork.
+
+### NFTs
+
+| Parameter | From HF31 | Kind | Source |
+|---|---|---|---|
+| Operation | `nft_operation` (37), active authority; five actions | Consensus | [operations.hpp:64][ops131-64], [nft_operations.hpp][nft131] |
+| What can be minted | a root post, by its author, once | Consensus | [`37_nft.md`][doc131-nft] |
+| Copies per NFT | 1 to 10,000 | Consensus | [config.hpp:341][cfg131-340] |
+| Mint fee | 1.000 PXS per copy, burned | Consensus | [config.hpp:349][cfg131-340] |
+| Royalty | 0 to 25% of each later sale, fixed at minting, rounded down to 0.001 PXS | Consensus | [config.hpp:342][cfg131-340] |
+| Licence text | UTF-8, at most 73,728 bytes (72 KiB); the state keeps its SHA-256 and its length | Consensus | [config.hpp:343][cfg131-340] |
+| Price of an offer | fixed, positive, in PXS | Consensus | [`37_nft.md`][doc131-nft] |
+| End of an offer | a time in the future, or none ¹ | Consensus | [`37_nft.md`][doc131-nft] |
+| Virtual operations | `nft_sold` (93) for every purchase; `nft_royalty` (94) when a royalty is paid | Consensus | [operations.hpp:125-126][ops131-125] |
+
+1. An offer with no end date holds the latest time an operation can carry, 2106-02-07 06:28:15 UTC. The node's JSON writes every time after 2038-01-19 03:14:07 as the time 2³² seconds earlier, so this one reads `1969-12-31T23:59:59`.
+
+`database_api.get_nft_params` returns the limits and the fee per copy in force at the head block. PXS promises no price; in these rows it is the unit that fees and prices are counted in.
+
 ## Reading live values
 
-Every call below works against any public node; `api.pixagram.com` is the default. That endpoint renames Hive's `hbd_*` fields to `pxs_*` (for example `pxs_balance` and `current_pxs_supply`); `hived` itself keeps Hive's field names.
+Every call below works against any public node; `api.pixagram.com` is the default. That endpoint renames Hive's `hbd_*` fields to `pxs_*` (for example `pxs_balance` and `current_pxs_supply`). A 1.30.1 node itself keeps Hive's field names; from release 1.31 the node writes Pixa's names and still accepts Hive's ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
 
 ```bash
 rpc() { curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
@@ -272,7 +316,8 @@ rpc database_api.get_config '{}'                        # compiled constants
 rpc condenser_api.get_chain_properties '[]'             # witness medians: account fee, block size
 rpc condenser_api.get_witness_schedule '[]'             # scheduled witnesses, hardfork quorum
 rpc condenser_api.get_feed_history '[]'                 # 84 hourly samples and the median in force
-rpc condenser_api.get_reward_fund '["post"]'            # curation share, curves, recent_claims
+rpc condenser_api.get_reward_fund '["post"]'            # curation share, curves, recent_claims; author_reward_ceiling from 1.31
+rpc database_api.get_nft_params '{}'                    # NFT limits and mint fee, on a 1.31 node
 rpc database_api.get_hardfork_properties '{}'           # last and next hardfork
 rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","order_direction":"ascending","status":"all"}'
 ```
@@ -284,6 +329,8 @@ rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","
 | "72 kB posts" | No such limit exists. Posts are bounded by the transaction limit and, through the public endpoint, by its request size ([table](#transaction-and-block-size)). |
 | "128 KiB transaction limit" | 128 KiB is only the smallest block size witnesses may vote for. |
 | "1,000+ transactions per second" | That is capacity, not a measurement. A 2 MiB block every 3 seconds can carry far more small operations, and no load test of Pixa has been published. |
+| "Hardfork 32" | There is none. Until release 1.31.0 the NFTs, the voting bar and the reward curve were written as hardfork 32; they are part of [hardfork 31](../07-governance/hardfork-31.md#when-it-applies). |
+| "Buying and selling artworks is planned for 2027" | It is part of hardfork 31, dated 2026-12-21 ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). |
 | "21 witnesses" | Up to 21 are elected and 1 is required. Read the live count from `get_witness_schedule`. |
 | "Deflationary" | PIXA is issued in every block ([Issuance](#issuance)). The burns today are the account creation fee, the PIXA used up by PIXA → PXS conversions (5% fee included), and anything sent to `null`. |
 | "17.5% of inflation to the DPF" | 15% nominal; since hardfork 30 paid exactly, before it reduced by rounding ([Issuance](#issuance)). |
@@ -294,6 +341,21 @@ rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","
 [hive-config]: https://github.com/openhive-network/hive/blob/1.28.7/libraries/protocol/include/hive/protocol/config.hpp
 [feed]: https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c
 [pixa-1301]: https://github.com/pixagram-blockchain/pixagram/tree/7191f1848957d2378691b2cff8a84a37e4c71ad9
+[pixa-1311]: https://github.com/pixagram-blockchain/pixacore/tree/75e1cf0221289ecafad04ded7d7d94322ac9c780
+[cfg131-230]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L230
+[cfg131-270]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L270-L272
+[cfg131-290]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L290-L296
+[cfg131-340]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L340-L349
+[cfg131-611]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L611
+[misc131-21]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/misc_utilities.hpp#L21
+[rew131-75]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/chain/util/reward.cpp#L75
+[ceil131]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/chain/util/reward_ceiling.cpp
+[ops131-64]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/operations.hpp#L64
+[ops131-125]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/operations.hpp#L125-L126
+[nft131]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/nft_operations.hpp
+[doc131-nft]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/doc/devs/operations/37_nft.md
+[doc131-curve]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/doc/hf31-reward-curve.md
+[doc131-bar]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/doc/hf31-nft-and-voting-bar.md
 [cfg-45]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L45-L47
 [cfg-53]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L53
 [cfg-59]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L59

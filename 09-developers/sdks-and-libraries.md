@@ -1,6 +1,6 @@
 # SDKs and Libraries
 
-> **Status: Live.** Versions read from the npm registry on 2026-10-05. Behaviour tested on that date with `@pixagram/dpixa` 1.5.4 and `@hiveio/dhive` 1.3.2 against `api.pixagram.com`.
+> **Status: Live.** Versions read from the npm registry on 2026-10-05. Behaviour tested on that date with `@pixagram/dpixa` 1.5.4 and `@hiveio/dhive` 1.3.2 against `api.pixagram.com`. `@pixagram/dpixa` 1.7.0, for hardfork 31, was published on 2026-12-11; what was checked of it on 2026-12-12 is in [dpixa 1.7.0](#dpixa-170).
 
 This page lists the libraries and tools for building on the Pixa chain, says which of them can sign which operations, and records the quirks of the current versions with a workaround for each. It ends with a test you can run on any library before you trust it with a key.
 
@@ -66,6 +66,24 @@ const client = new Client(
 | `client.keys` | Accounts for a public key | `getKeyReferences([keys])` |
 | `client.call(api, method, params)` | Any JSON-RPC call | `client.call("condenser_api", "get_transaction", [id])` |
 | `PrivateKey`, `PublicKey` | Keys | `PrivateKey.fromString(wif)`, `PrivateKey.fromLogin(account, password, role)`, `key.createPublic()` |
+
+### dpixa 1.7.0
+
+Version 1.7.0 was published on 2026-12-11 for hardfork 31 (2026-12-21). Its source moved to `pixagram-blockchain/pixaclient`; the package keeps its name.
+
+```bash
+npm install @pixagram/dpixa@1.7.0
+```
+
+| What | In 1.7.0 |
+|---|---|
+| Loading | `require("@pixagram/dpixa")` works; the bundle `@pixagram/dpixa/dist/dpixa.js` still does. Run on 2026-12-12 with Node.js 22.23, with one read from `api.pixagram.com`. |
+| NFTs | `client.nft` reads from the node (`getParams`, `find`, `getNft`, `listByCreator`, `listEditions`, `listByOwner`) and sends the five actions (`mint`, `list`, `unlist`, `buy`, `transfer`, with `burn`, `offerReserve`, `withdrawReserve` and `buyFromReserve`). The chain accepts them from hardfork 31. |
+| Pixamind | `client.pixamind` adds the NFT pages, the market, the history and the licence text, the promoted feed, `getContentMetadata` and `getPostHistory`. They need a node that runs Pixamind ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-1311)). |
+| The voting bar | `client.rc` reads the recharge time from the chain and computes what a vote costs, before and after hardfork 31. |
+| Field names | Payout and reward fields are written under both of their names, so nodes of 1.30 and 1.31 read the value that was signed. |
+
+Nothing else on this page was run again with 1.7.0: the examples and the quirks below are those of 1.5.4.
 
 ### Quirks in 1.5.4
 
@@ -167,7 +185,7 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 
 | Package | Version | What it does | Licence |
 |---|---|---|---|
-| `dpixa` | 1.5.4 | The chain client ([above](#dpixa)) | BSD-3-Clause-No-Military-License |
+| `dpixa` | 1.5.4 on 2026-10-05; 1.7.0 since 2026-12-11 | The chain client ([above](#dpixa)) | BSD-3-Clause-No-Military-License |
 | `lacerta-db` | 0.16.0 | On-device database on IndexedDB, with indexes and encryption | MIT |
 | `turboserial` | 0.5.2 | Binary serialization of JavaScript values, including typed arrays, `BigInt`, `Map`, `Set` and circular references | MIT |
 | `turbobase64` | 1.0.1 | Base64 encoding and decoding | MIT |
@@ -188,12 +206,14 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 
 | Tool | What it does | Where |
 |---|---|---|
-| `cli_wallet` | Generates keys offline; signs and broadcasts through a node that serves `wallet_bridge_api` | Inside `pixadock/pixagram:1.30.0`; [CLI Wallet](../10-node-operators/cli-wallet.md) |
+| `cli_wallet` | Generates keys offline; signs and broadcasts through a node that serves `wallet_bridge_api` | Inside the node image, `pixadock/pixagram:1.30.0` and `pixarex/pixacore:1.31.1`; [CLI Wallet](../10-node-operators/cli-wallet.md) |
 | `witness-status` | The [witness status page](https://pixagram.com/witness-status/), and a command-line check: `npx github:pixagram-blockchain/witness-status#a376149 --check` exits 0 (healthy), 1 (warning), 2 (critical) or 3 (could not fetch) | [github.com/pixagram-blockchain/witness-status](https://github.com/pixagram-blockchain/witness-status) |
 | Price feed | `bigmac-feed` v1.3.0: a local Big Mac and PIXA's fair value from the order book, published every hour; it supersedes the agnostic feed | [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed), [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#the-feed-software) |
-| Docker images | `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind`, `pixadock/bigmac-feed` for `linux/amd64`; `pixarex/bigmac-feed:v1.3.0`, the feed image the `witness` repository pins since 2026-10-30 | [Run a Node](../10-node-operators/run-a-node.md), [Become a Witness](../10-node-operators/become-a-witness.md#check-the-version) |
+| Docker images | From release 1.31.1, named after their repositories: `pixarex/pixacore:1.31.1`, `pixarex/haf:1.31.1` and `pixarex/pixamind:1.0.0`, with `pixarex/bigmac-feed:v1.3.0`, for `linux/amd64`. Up to 1.30.1: `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` and `pixadock/bigmac-feed` | [Run a Node](../10-node-operators/run-a-node.md), [Become a Witness](../10-node-operators/become-a-witness.md#check-the-version) |
 
 ## Sources
+
+- **dpixa 1.7.0** on [npm](https://www.npmjs.com/package/@pixagram/dpixa), published 2026-12-11 22:24 UTC; its [README](https://github.com/pixagram-blockchain/pixaclient/blob/962e3af/README.md) in `pixagram-blockchain/pixaclient` at commit `962e3af`. Installed and loaded on 2026-12-12; the methods of `client.nft` were listed from the installed package and not called.
 
 - **dpixa** 1.5.4 on [npm](https://www.npmjs.com/package/@pixagram/dpixa); source at commit [`fddb47d`](https://github.com/pixagram-blockchain/dpixa/tree/fddb47d677bf6b2364c1a7bcaba704208432071c): options in [`src/client.ts:131-180`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/client.ts#L131-L180); testnet in [`src/client.ts:288-300`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/client.ts#L288-L300) and [`src/parameters.ts`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/parameters.ts); amounts in [`src/chain/asset.ts:86-98`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/chain/asset.ts#L86-L98); broadcast in [`src/helpers/broadcast.ts:312-363`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/helpers/broadcast.ts#L312-L363); witness properties in [`src/utils.ts:207-271`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/utils.ts#L207-L271).
 - **Package versions and licences:** `https://registry.npmjs.org/@pixagram/<name>/latest`, read on 2026-10-05. Descriptions from the developer site, [pixa.org](https://pixa.org/library.html).

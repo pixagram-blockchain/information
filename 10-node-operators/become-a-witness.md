@@ -1,6 +1,6 @@
 # Become a Witness
 
-> **Status: Live.** 21 witnesses scheduled on 2026-11-03; up to 21 elected, 1 required. For the `witness` repository at commit `704a68f`, with `pixadock/pixagram:1.30.1` and `pixarex/bigmac-feed:v1.3.0`. Steps 1 to 4 were run on 2026-10-05 with 1.30.0, which 1.30.1 replaced on 2026-10-15 without a hardfork; the feed's dry runs on 2026-11-03. Commands that need a registered witness were not run.
+> **Status: Live.** 21 witnesses scheduled on 2026-11-03; up to 21 elected, 1 required. For the `witness` repository at commit `c709729`, with `pixarex/pixacore:1.31.1`, the release for hardfork 31, and `pixarex/bigmac-feed:v1.3.0`. Witnesses that still run 1.30.1 have to move before 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). Steps 1 to 4 were run on 2026-10-05 with 1.30.0; the feed's dry runs on 2026-11-03; the start and the upgrade of the node with 1.31.1 by the repository's check on 2026-12-12. Commands that need a registered witness were not run.
 
 A witness runs a node that produces blocks in turn, publishes a price feed every hour and asks stakeholders for their votes. What witnesses decide, how they are elected and how they are paid is on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md). This page is the procedure: keys, node, registration, price feed and upkeep. pixa.org's [node operator guide](https://pixa.org/witness.html) walks through the same setup, together with an API node, from renting the server onward; this page pins the versions and gives the expected output of each step.
 
@@ -34,7 +34,7 @@ A witness runs a node that produces blocks in turn, publishes a price feed every
 Generate it offline, with the wallet inside the node image. Nothing is sent anywhere.
 
 ```bash
-docker run --rm -it --entrypoint /home/hived/bin/cli_wallet pixadock/pixagram:1.30.1 -o
+docker run --rm -it --entrypoint /home/hived/bin/cli_wallet pixarex/pixacore:1.31.1 -o
 ```
 
 At the `new >>>` prompt, type:
@@ -60,10 +60,10 @@ Type `exit` to leave the wallet. Store all three values with your other keys: `w
 ```bash
 git clone https://github.com/pixagram-blockchain/witness.git
 cd witness
-grep 'image: pixadock/pixagram' docker-compose.yml
+grep 'image: pixarex/pixacore' docker-compose.yml
 ```
 
-Expected output: the line `image: pixadock/pixagram:1.30.1`, indented. The repository pins every image version; this page describes its commit `704a68f`.
+Expected output: the line `image: pixarex/pixacore:1.31.1`, indented. The repository pins every image version; this page describes its commit `c709729`. The node's service is called `pixacore`; its data directory is still `pixagram/`.
 
 **Fill in `pixagram/config.ini`.** Near the end, two lines ship commented out, because hived stops with `unable to parse private key` when `private-key =` is present but empty. Open the file with `nano pixagram/config.ini`, remove the `#` from both lines and fill them in:
 
@@ -144,8 +144,8 @@ Expected output: a line such as `clock offset: +0.0031s  (9 samples)`. Under abo
 Start the node alone; the feed comes in step 5.
 
 ```bash
-docker compose up -d pixagram
-docker compose logs -f pixagram
+docker compose up -d pixacore
+docker compose logs -f pixacore
 ```
 
 Wait for `entering live mode`, followed by one `Got … transactions on block …` line every 3 seconds ([what the log shows](run-a-node.md#start-a-node-that-follows-the-chain)). Register only once the node is in live mode.
@@ -292,7 +292,7 @@ services:
   bigmac-feed:
     command:
       - --witness=${WITNESS_ACCOUNT}
-      - --rpc=http://pixagram:7777
+      - --rpc=http://pixacore:7777
       - --interval=1h
       - --country=CH
 ```
@@ -322,7 +322,7 @@ Until your registration in step 4 is in a block, every publish fails with an err
 
 ## Keep it healthy
 
-- **When your witness is scheduled,** which needs votes from 1% of all Pixa Power ([below](#before-you-announce)), `condenser_api.get_witness_schedule` lists it in `current_shuffled_witnesses`, and the node logs `Generated block #<n> with timestamp <time> at time <time>` at each of its turns. If it logs `Won't produce block because I don't have the private key for PIX…` instead, the key in `config.ini` does not match the one you registered: fix one of them and run `docker compose restart pixagram`.
+- **When your witness is scheduled,** which needs votes from 1% of all Pixa Power ([below](#before-you-announce)), `condenser_api.get_witness_schedule` lists it in `current_shuffled_witnesses`, and the node logs `Generated block #<n> with timestamp <time> at time <time>` at each of its turns. If it logs `Won't produce block because I don't have the private key for PIX…` instead, the key in `config.ini` does not match the one you registered: fix one of them and run `docker compose restart pixacore`.
 - **Look daily** at the [witness status page](https://pixagram.com/witness-status/): your missed blocks, your feed's age, your version against the majority.
 - **Let a machine watch.** The status project's check exits 0 when everything is healthy, 1 on a warning, 2 on a critical finding and 3 if it cannot fetch. It judges the whole network, so a warning may concern another witness. Run it on a machine that holds no keys, pinned to a version you have read, with Node.js 20 or newer. A cron line can alert you:
 
@@ -338,10 +338,47 @@ Until your registration in step 4 is in a block, every publish fails with an err
   ```
 
   `total_missed` should stay flat; `running_version` should match the other witnesses.
-- **Short maintenance.** Restart right after your node has produced a block, with `docker compose restart pixagram`, so it is back within seconds.
+- **Short maintenance.** Restart right after your node has produced a block, with `docker compose restart pixacore`, so it is back within seconds.
 - **Longer maintenance: a standby node.** Run a second synced node with its **own** signing key. Move to it by running `register-witness.js` with the standby's public key, do the work, and move back the same way. Never let two nodes sign with the same key at the same time: that can harm the chain, not just you.
-- **Upgrades** follow [Run a Node](run-a-node.md#upgrade-to-a-new-hived-version). Running the new version is how your node signals support for its hardfork.
+- **Upgrades** follow [Run a Node](run-a-node.md#upgrade-to-a-new-hived-version). Running the new version is how your node signals support for its hardfork. The one due now is [below](#upgrade-to-1311-for-hardfork-31).
 - **Back up keys, not the chain.** `config.ini`, `.env` and your key store cannot be downloaded again; the chain can.
+
+## Upgrade to 1.31.1 for hardfork 31
+
+Hardfork 31 is dated 2026-12-21 12:00 UTC and applies once 17 of the 21 scheduled witnesses run release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Upgrade before that time: once it applies, a node on 1.30.1 stops following the chain, and the network refuses blocks signed by a witness on an older version. Until it applies, a 1.31.1 node follows today's rules, so there is no reason to wait.
+
+```bash
+git pull                                   # pixarex/pixacore:1.31.1, and the service's new name
+docker compose pull pixacore               # the old node keeps producing while the image downloads
+docker compose down --remove-orphans       # stops the node under its old name, and the price feed
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+docker compose up -d                       # the node and the price feed
+```
+
+- **Do it right after one of your blocks.** The replay takes about a minute on two cores, so the witness is away for about two minutes.
+- **If the pull fails, stop there.** The old node is still producing and nothing has changed.
+- **`down --remove-orphans` matters.** The service is renamed from `pixagram` to `pixacore`, so after `git pull` the compose file no longer knows the old one. Without `--remove-orphans` the old container keeps running and `docker compose up -d` reports that port 2001 is already allocated.
+- **Your files stay where they are.** The data directory is still `pixagram/`: `config.ini` with the signing key, `.env` and the block log are not touched.
+- **Change what calls the old names.** A script or a monitor that runs `docker compose … pixagram` or reads `witness_pixagram_container` has to say `pixacore` and `witness_pixacore_container`.
+- **Check `docker-compose.override.yml` before you start,** if you have one. `git pull` does not touch it, so it still carries the old name. A feed section with `--rpc=http://pixagram:7777`, as earlier versions of this page gave it, has to say `--rpc=http://pixacore:7777`, or the feed no longer reaches the node and stops publishing. A section headed `pixagram:` has to be headed `pixacore:`, or Compose stops with `service "pixagram" has neither an image nor a build context specified`.
+
+After your next block, check what your witness reports:
+
+```bash
+curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"condenser_api.get_witness_by_account","params":["your-account"],"id":1}' \
+  | grep -oE '"(running_version|hardfork_version_vote|hardfork_time_vote)":"[^"]*"'
+```
+
+Expected output:
+
+```text
+"running_version":"1.31.1"
+"hardfork_version_vote":"1.31.0"
+"hardfork_time_vote":"2026-12-21T12:00:00"
+```
+
+The hardfork vote reads 1.31.0 because a hardfork is named by its first two numbers. A witness left on 1.30.1 reports `running_version` 1.30.1 and is not counted toward the 17.
 
 ## Before you announce
 
@@ -356,6 +393,7 @@ Then ask for votes: tell stakeholders why you run a witness and what you run bes
 
 ## Sources
 
+- **Release 1.31.1:** the `witness` repository at commit [`c709729`](https://github.com/pixagram-blockchain/witness/tree/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf), 2026-12-12: its [`README.md`](https://github.com/pixagram-blockchain/witness/blob/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf/README.md#upgrading-to-1311-hardfork-31) and [`docker-compose.yml`](https://github.com/pixagram-blockchain/witness/blob/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf/docker-compose.yml). Its node check started `pixarex/pixacore:1.31.1` from nothing and upgraded a running 1.30.1 node with the steps above on 2026-12-12; the upgraded node followed the head again 34 seconds after the upgrade began.
 - **Repository** [`pixagram-blockchain/witness`](https://github.com/pixagram-blockchain/witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) at commit `704a68f`, 2026-10-30: [`README.md`](https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/README.md) (keys, clock incident, verification, the 1.30.1 upgrade), [`docker-compose.yml`](https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/docker-compose.yml), [`pixagram/config.ini`](https://github.com/pixagram-blockchain/witness/blob/704a68f8225ba768226dea3495095e9b9cc0bd1c/pixagram/config.ini). Since commit `e3b8841`, which the first version of this page described, only the image versions, the feed's settings and the README changed.
 - **Feed:** [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c) v1.3.0 at commit `11f8ad1`, 2026-10-30: [README](https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/README.md) and [`main.go`](https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/main.go) for the settings and log lines, [`chain.go:280-290`](https://github.com/pixagram-blockchain/bigmac-feed/blob/11f8ad1a4546440416c405f5afcd23e51434ae7c/chain.go#L280-L290) for the line logged after each publish. The dry runs above were made on 2026-11-03 between 08:49 and 08:58 UTC with the program built from that commit, which its README calls v1.3.0, and reached `api.pixagram.com`, Coinstore and the exchange-rate services read-only. Docker Hub refused anonymous pulls from the test machine that day, so the image itself was not run. The superseded [`bigmac-feed-agnostic`](https://github.com/pixagram-blockchain/bigmac-feed-agnostic/tree/96b9d4a1f1a203d1fedbf603e7769f005c77cfba) is at commit `96b9d4a`.
 - **Registration:** the `witness_update` above, signed by dpixa, matched the public node's serialization (`condenser_api.get_transaction_hex`) on 2026-10-05. Validation of the properties: [`hive_operations.cpp:312-336`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hive_operations.cpp#L312-L336) at commit `48f75a2`.

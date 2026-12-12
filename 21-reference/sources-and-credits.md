@@ -1,6 +1,6 @@
 # Sources and Credits
 
-> **Status: Live.** The code, documents, data and writing these pages cite, and the work Pixa is built on. Last checked 2026-10-06; the price feed's sources on 2026-11-03.
+> **Status: Live.** The code, documents, data and writing these pages cite, and the work Pixa is built on. Last checked 2026-10-06; the price feed's sources on 2026-11-03; the repositories of release 1.31.1 on 2026-12-12.
 
 Each page cites its sources where it uses them. This page gathers them in one register: code with the commit cited and the licence its repository states, then documents, data, books and articles. Live values are not repeated here; each page gives the API call that returns them and the date it was read.
 
@@ -9,6 +9,9 @@ Each page cites its sources where it uses them. This page gathers them in one re
 | Repository | What the pages draw from it | Commit cited | Licence stated in the repository |
 |---|---|---|---|
 | [pixagram-blockchain/pixagram](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177) | The chain node, hived 1.30.0: every protocol rule and number | `48f75a2` (1.29.0, 2026-09-18) for rules hardfork 30 left unchanged; tag `v1.30.0`, `746118e`, 2026-10-07, for those it changed | MIT |
+| [pixagram-blockchain/pixacore](https://github.com/pixagram-blockchain/pixacore/tree/75e1cf0221289ecafad04ded7d7d94322ac9c780) | The chain node from release 1.31.0: hardfork 31, the NFTs, the voting bar, the reward curve, Pixa's field names | tag `v1.31.1`, `75e1cf0`, 2026-12-12 | MIT (`LICENSE.md`) |
+| [pixagram-blockchain/pixamind](https://github.com/pixagram-blockchain/pixamind/tree/42507df) | The indexer and social API from release 1.31.1, in Hivemind's place; the NFT methods | release 1.0.0, `42507df`, 2026-12-12 | MIT |
+| [pixagram-blockchain/pixaclient](https://github.com/pixagram-blockchain/pixaclient/tree/962e3af) | The JavaScript library from version 1.7.0, published as `@pixagram/dpixa` | `962e3af`, 2026-12-10 | BSD-3-Clause-No-Military-License |
 | [pixagram-blockchain/pixagram-ui-dev](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/ca1d15762b52ec08f33c69ca9afa34bb78c0df52) | The app at pixagram.com: sign-up, keys, the artwork editor, the wallet, governance and communities | `ca1d157`, 2026-10-04 | GPL-3.0 (`LICENSE`); `package.json` says MIT |
 | [pixagram-blockchain/hivemind](https://github.com/pixagram-blockchain/hivemind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a) | The social layer: feeds, communities and roles | `5765e21`, 2026-08-18 | MIT |
 | [pixagram-blockchain/dpixa](https://github.com/pixagram-blockchain/dpixa/tree/fddb47d677bf6b2364c1a7bcaba704208432071c) | The JavaScript library in the developer examples, a fork of dhive | `fddb47d`, 2026-05-01 | BSD-3-Clause-No-Military-License |

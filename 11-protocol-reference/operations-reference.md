@@ -1,6 +1,6 @@
 # Operations Reference
 
-> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08.
+> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them from hardfork 31, dated 2026-12-21 12:00 UTC ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`.
 
 Every change to the Pixa chain is one of 50 operations, signed by an account and carried in a transaction ([Transaction Lifecycle](transaction-lifecycle.md)). Where PXS appears below, PXS promises no price: it is a unit the chain converts to PIXA at the witnesses' median feed, and nothing defends its value. This page lists them all: what each does, which key signs it, its fields and limits, what it changes, what it costs in Resource Credits, and where Pixa differs from Hive. It ends with the 43 virtual operations the chain writes itself. Constants are quoted from [Chain Parameters](../21-reference/chain-parameters.md), which wins if they disagree.
 
@@ -12,7 +12,7 @@ Every change to the Pixa chain is one of 50 operations, signed by an account and
   - `pixa.rex` and `pixa.team` are restricted to transferring VESTS and updating their own keys and metadata; every other operation they sign fails with `This account is restricted to VESTS transfers only.` ([`database.cpp:2762-2792`][restricted], [System Accounts](../21-reference/system-accounts.md#restricted-accounts-pixarex-and-pixateam)).
   - Interest on PXS is 0 and cannot be set otherwise ([`hive_operations.hpp:432`][ops-hpp-432]).
   - `custom`, `custom_json` and `custom_binary` payloads may be 65,536 bytes, eight times Hive's 8,192 ([`config.hpp:484`][cfg-484]).
-- Hive's names are kept everywhere: in operation and field names (`hbd_amount` for a PXS amount, `reward_hive` for PIXA), in error texts and in `get_config`. The public nodes' gateway renames some fields on the way in and out ([Differences from Hive](../09-developers/differences-from-hive.md#field-renames)).
+- Hive's names are kept everywhere on a 1.30 node: in operation and field names (`hbd_amount` for a PXS amount, `reward_hive` for PIXA), in error texts and in `get_config`. From release 1.31 the node writes 16 of those fields under Pixa's names (`pxs_amount`, `reward_pixa`) and still reads Hive's ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)); this page keeps the names of 1.30. The public nodes' gateway renames some fields on the way in and out ([Differences from Hive](../09-developers/differences-from-hive.md#field-renames)).
 
 ## The 50 operations
 
@@ -55,7 +55,7 @@ Every change to the Pixa chain is one of 50 operations, signed by an account and
 | 34 | `cancel_transfer_from_savings` | active | Cancels a pending withdrawal | same |
 | 35 | `custom_binary` | — | Disabled | same |
 | 36 | `decline_voting_rights` | owner | Gives up voting for ever, after 30 days | same |
-| 37 | `reset_account` | — | Placeholder; always invalid | same |
+| 37 | `reset_account` | — | Placeholder; always invalid | From release 1.31 the number belongs to **`nft_operation`** (active), accepted from hardfork 31 ([NFTs](#nfts)) |
 | 38 | `set_reset_account` | — | Placeholder; always invalid | same |
 | 39 | `claim_reward_balance` | posting | Moves pending rewards into the balances | same |
 | 40 | `delegate_vesting_shares` | active | Lends Pixa Power to another account | same |
@@ -112,7 +112,7 @@ Operation ids are the position in this list; the binary serialization writes the
 | `transfer_to_vesting` (3) | `from`, `to` (empty means `from`), `amount` in PIXA | Positive; not to the treasury ([`ev_tr:352-388`][vest]). | Converts at the current VESTS price, about 1 to 1 on Pixa ([Pixa Power](../04-tokens-and-economy/pixa-power.md)). Emits `transfer_to_vesting_completed`; the stake votes in governance after 30 days (`delayed_voting`). | H, E, M, S |
 | `withdraw_vesting` (4) | `account`, `vesting_shares` | At most the account's own stake not delegated; 0 cancels; a new amount must change the rate ([`ev_tr:390-455`][powerdown]). | Pays the amount back as PIXA in 13 weekly instalments, each `fill_vesting_withdraw`. | H, E |
 | `set_withdraw_vesting_route` (20) | `from_account`, `to_account`, `percent`, `auto_vest` | Up to 10 routes, summing to at most 100%; not to the treasury ([`ev_tr:457-521`][route]). | Sends that share of each instalment to `to_account`, as PIXA or, with `auto_vest`, as Pixa Power. | H, E, S |
-| `delegate_vesting_shares` (40) | `delegator`, `delegatee`, `vesting_shares` | Not to oneself. At least the account creation fee ÷ 3 in VESTS, about 6.67 Pixa Power at the live fee; a change of at least the fee ÷ 30; only stake not already delegated, not powering down and covered by the delegator's current voting and downvoting mana ([`ev_tr:750-930`][delegate]). 0 removes the delegation. | The delegatee's effective stake rises at once; removed or reduced stake returns to the delegator after 5 days with `return_vesting_delegation` ([Delegation](../04-tokens-and-economy/pixa-power.md#delegation)). | H, E, S |
+| `delegate_vesting_shares` (40) | `delegator`, `delegatee`, `vesting_shares` | Not to oneself. At least the account creation fee ÷ 3 in VESTS, about 6.67 Pixa Power at the live fee; a change of at least the fee ÷ 30; only stake not already delegated, not powering down and covered by the delegator's current voting and downvoting mana ([`ev_tr:750-930`][delegate]). 0 removes the delegation. | The delegatee's effective stake rises at once; removed or reduced stake returns to the delegator after 5 days, 7 from hardfork 31, with `return_vesting_delegation` ([Delegation](../04-tokens-and-economy/pixa-power.md#delegation)). | H, E, S |
 
 ## PXS and the internal market
 
@@ -161,6 +161,34 @@ The internal market exists because Hive's does. The app does not use it, and `ma
 | `update_proposal_votes` (45) | `voter`, `proposal_ids` (up to 5), `approve`, `extensions` | The voter can vote; the proposals exist and have not ended ([`dhf:155-211`][prop-vote]). | Adds or removes the voter's full weight on each proposal. | H, E, S |
 | `remove_proposal` (46) | `proposal_owner`, `proposal_ids` (up to 5), `extensions` | Only one's own proposals. | Removes them and their votes. | H, E |
 
+## NFTs
+
+> In release 1.31.1; accepted by the chain from hardfork 31, dated 2026-12-21 12:00 UTC. Before it, the node refuses the operation.
+
+One operation, `nft_operation` (37), carries every NFT action. It is signed with the **active** key of `account`, the actor, and holds exactly one action, written `{"type": …, "value": {…}}`. An NFT is a root post minted by its author; it is named `author` and `permlink`, and its copies are numbered from 1. Copy 0 stands for the reserve: the copies that never left the author and have no offer of their own ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#from-hardfork-31)).
+
+| Action | Fields | Rules and limits | Effects | Resources |
+|---|---|---|---|---|
+| `nft_mint` | `permlink`, `editions`, `royalty` (basis points), `license`, `fee` in PXS, `extensions` | The actor is the author of a root post that was not minted before. 1 to 10,000 copies; a royalty of at most 2500; a licence text in UTF-8 of at most 73,728 bytes; a fee of exactly 1.000 PXS per copy, held in liquid PXS. | Moves the fee to `null`, where it is burned at the end of the block. Records the NFT with the SHA-256 and the length of the licence. Every copy is the author's. The post can no longer be edited or deleted. | H, E, S |
+| `nft_list` | `author`, `permlink`, `edition`, `price` in PXS, `expiration` (optional), `extensions` | The actor owns the copy. A positive price in PXS; an expiration in the future, or none. Copy 0: only the author, with at least one copy in the reserve. | Sets or replaces the offer. The first offer of a copy takes it out of the reserve. Copy 0 offers the whole reserve at one price. | H, E; S when the copy gets its own record |
+| `nft_unlist` | `author`, `permlink`, `edition`, `extensions` | The actor owns the copy. Copy 0: only the author, with a reserve offer standing. | Withdraws the offer. A copy that never left its author returns to the reserve. | H, E |
+| `nft_buy` | `author`, `permlink`, `edition`, `price` in PXS, `extensions` | The copy is offered and the offer has not expired. `price` equals the asking price. The actor is not the owner and holds the price in liquid PXS. | Moves the price from the buyer: `price × royalty ÷ 10000`, rounded down to 0.001 PXS, to the author unless the author is the seller, the rest to the seller. The buyer owns the copy and its offer ends. Copy 0: the buyer receives the lowest-numbered copy of the reserve and the author the whole price. Writes `nft_sold` and, when a royalty is paid, `nft_royalty`. | H, E, M; S for a purchase from the reserve |
+| `nft_transfer` | `author`, `permlink`, `edition`, `to`, `extensions` | The actor owns the copy. `to` exists and is neither the treasury nor a restricted account; it can be `null`. Copy 0 cannot be given. | Gives the copy, without payment and without royalty, and ends its offer. A copy given to `null` is burned: it keeps its number and nobody can sign for it. | H, E, S |
+
+- **An offer with no end date** holds the latest time an operation can carry, 2106-02-07 06:28:15 UTC. The node's JSON writes a time after 2038-01-19 03:14:07 as the time 2³² seconds earlier, so it reads `1969-12-31T23:59:59`; a time after 2038 that is not "never" is refused.
+- **The chain holds no funds** for an NFT at any time, and no NFT record is ever removed.
+- **The limits can be read live** with `database_api.get_nft_params`. `find_nfts`, `list_nfts` and `list_nft_editions` of the same API read NFTs and copies from the node ([JSON-RPC Surface](../12-api-reference/json-rpc.md#nfts)).
+
+```json
+{"type": "nft_operation", "value": {"account": "alice",
+  "action": {"type": "nft_mint", "value": {"permlink": "my-artwork", "editions": 5, "royalty": 1000,
+    "license": "All rights reserved.",
+    "fee": {"amount": "5000", "precision": 3, "nai": "@@000000013"}, "extensions": []}},
+  "extensions": []}}
+```
+
+Sources: the operation, [`nft_operations.hpp`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/nft_operations.hpp); its number, [`operations.hpp:64`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/operations.hpp#L64), and the virtual operations, [`operations.hpp:125-126`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/operations.hpp#L125-L126) and [`hive_virtual_operations.hpp:830-870`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/hive_virtual_operations.hpp#L830-L870); what the chain accepts, [`database_nft.cpp`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/chain/database_nft.cpp); the limits, [`config.hpp:340-349`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L340-L349); the Resource Credit meters, [`resource_count.cpp:575-620`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/chain/rc/resource_count.cpp#L575-L620); the node's own reference, [`doc/devs/operations/37_nft.md`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/doc/devs/operations/37_nft.md).
+
 ## Disabled or unusable
 
 | Operation | State | Source |
@@ -168,7 +196,7 @@ The internal market exists because Hive's does. The app does not use it, and `ma
 | `pow` (14), `pow2` (30) | Mining ended with Steem's hardforks 13 and 17, both applied at Pixa's block 1 | [`ev:535-545`][pow] |
 | `witness_block_approve` (16) | Rejected from blocks: `Operation excluded from blocks.` | [`ev:656-661`][wba] |
 | `custom_binary` (35) | Rejected: `Operation disallowed.` | [`ev:403-412`][cbin] |
-| `reset_account` (37), `set_reset_account` (38) | Placeholders whose `validate()` always fails | [`ops.cpp:769-777`][reset] |
+| `reset_account` (37), `set_reset_account` (38) | Placeholders whose `validate()` always fails. No block ever held one; from release 1.31 number 37 is `nft_operation` | [`ops.cpp:769-777`][reset] |
 | `account_create_with_delegation` (41) | Rejected since Steem's hardfork 20 | [`ev_acc:210-213`][acwd] |
 
 ## Virtual operations
@@ -189,7 +217,7 @@ The chain writes these itself when a rule applies. They have no signature and ca
 | 59 | `fill_transfer_from_savings` | A savings withdrawal completes |
 | 60 | `hardfork` | A hardfork applies: block 402,205 for HF29, block 949,330 for HF30 |
 | 61 | `comment_payout_update` | A post's payout state changes |
-| 62 | `return_vesting_delegation` | Removed delegated stake returns to the delegator after 5 days |
+| 62 | `return_vesting_delegation` | Removed delegated stake returns to the delegator after 5 days, 7 from hardfork 31 |
 | 63 | `comment_benefactor_reward` | A post pays out: one per beneficiary |
 | 64 | `producer_reward` | Every block, to its producer |
 | 65 | `clear_null_account_balance` | Balances sent to `null` are burned |
@@ -220,12 +248,14 @@ The chain writes these itself when a rule applies. They have no signature and ca
 | 90 | `escrow_rejected` | An escrow was rejected or its deadline passed |
 | 91 | `proxy_cleared` | A proxy is removed by the chain, at vote expiry or when voting rights are declined |
 | 92 | `declined_voting_rights` | A decline takes effect |
+| 93 | `nft_sold` | From hardfork 31: a copy of an NFT is bought. Fields: `seller`, `buyer`, `author`, `permlink`, `edition`, `price`, `royalty` |
+| 94 | `nft_royalty` | From hardfork 31: a purchase pays a royalty to the author. Fields: `creator`, `seller`, `buyer`, `permlink`, `edition`, `royalty` |
 
 ## Compared with Hive
 
 | | Hive | Pixa |
 |---|---|---|
-| Operation list | 50 operations, 43 virtual | identical |
+| Operation list | 50 operations, 43 virtual | identical up to 1.30.1; from release 1.31, number 37 is `nft_operation` and there are 45 virtual operations |
 | Custom payloads | 8,192 bytes, flat cost | 65,536 bytes; cost grows with size since HF30 |
 | Vote dust threshold | 50,000,000 rshares, about 1.6 Hive Power | 50,000 rshares since HF30, 2.5 Pixa Power; before HF30 the same 50,000,000, 2,500 Pixa Power |
 | VESTS in `transfer` | never | from `pixa.rex` and `pixa.team` only |

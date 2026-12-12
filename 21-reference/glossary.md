@@ -20,7 +20,10 @@ Each term has one entry. Older names, and names inherited from Steem and Hive, p
 | Pixagram AG | [Pixagram SA](#pixagram-sa) |
 | block producer, delegate | [Witness](#witness) |
 | bandwidth | [Resource Credits](#resource-credits-rc) |
-| voting power | [Voting mana](#voting-mana) |
+| voting power, the voting bar | [Voting mana](#voting-mana) |
+| hardfork 32 | [Hardfork 31](#hardfork-31): the NFTs, the voting bar and the reward curve were written as hardfork 32 until release 1.31.0 |
+| `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` | The images up to 1.30.1. From 1.31.1 they are `pixarex/pixacore`, `pixarex/haf` and `pixarex/pixamind`, named after their repositories |
+| the services `pixagram`, `pixagram_haf`, `hivemind` | `pixacore`, `haf` and `pixamind` from 1.31.1 ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) |
 | `STM…` public keys | [`PIX…` public keys](#pix) |
 | pixagram.io | pixagram.com (the app) and pixa.org (for developers) |
 
@@ -90,7 +93,7 @@ The on-chain fund that pays for proposals the community votes for. It is held by
 Stake that is powered up, or received from the allocation accounts, counts in witness and proposal votes only after 30 days; rewards count at once. This blocks quick governance takeovers with freshly bought stake.
 
 ### Delegation
-Lending [Pixa Power](#pixa-power-pxp) to another account. The borrower gets its weight for voting on posts and its Resource Credits. You keep ownership, and witness and proposal votes still count the stake as yours. When you take a delegation back, the stake reaches you 5 days later.
+Lending [Pixa Power](#pixa-power-pxp) to another account. The borrower gets its weight for voting on posts and its Resource Credits. You keep ownership, and witness and proposal votes still count the stake as yours. When you take a delegation back, the stake reaches you 5 days later, and 7 days later from [hardfork 31](#hardfork-31).
 
 ### Downvote
 A vote that lowers a post's payout. Downvotes spend a separate pool of mana worth a quarter of your voting mana.
@@ -113,11 +116,17 @@ Hive Application Framework: an indexer that copies the chain into PostgreSQL so 
 ### Haircut
 A factor, at most 1, applied when PXS converts to PIXA. It is 1 while the [collateral ratio](#collateral-ratio) is at least 7 : 3. Below that it falls in proportion, to 3R ÷ 7. Under stress, a PXS settles for less instead of the system defending a number ([formula](chain-parameters.md#pixa-supra-pxs-and-the-price-feed), [how it works](../05-pixa-supra/haircut-corridor-and-settlement.md#the-haircut)).
 
+### Edition
+One numbered copy of an [NFT](#nft). An NFT has 1 to 10,000 of them, numbered from 1, each with one owner. These pages also say *copy*.
+
 ### Hardfork
 A protocol upgrade. It activates once enough of the scheduled witnesses run the new version and vote for it. Hardforks 29 (2026-09-18) and 30 (2026-10-07) are the two made for Pixa so far ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
 
+### Hardfork 31
+The upgrade dated 2026-12-21 12:00 UTC: [NFTs](#nft), a costlier vote with a slower recharge, and an author reward curve that pays the most-voted posts more. It applies once 17 of the 21 scheduled witnesses run release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md)).
+
 ### Hivemind
-The social indexer behind feeds, follows and communities. The `bridge.*`, `follow_api.*` and `tags_api.*` API methods are answered by Hivemind.
+The social indexer behind feeds, follows and communities on API nodes up to release 1.30.1. The `bridge.*`, `follow_api.*` and `tags_api.*` API methods are answered by it. From release 1.31.1 [Pixamind](#pixamind) takes its place and answers the same methods; pages checked before that release say Hivemind.
 
 ### Issuance
 The new PIXA created in every block. Most goes to the reward fund. The rest goes to the DPF and to the witness that produced the block; none goes to stakers for simply holding ([rate and split](chain-parameters.md#issuance)).
@@ -144,11 +153,17 @@ An authority that needs several signatures. [`pixa.rex`](#pixarex) and [`pixa.te
 ### NAI
 Numeric Asset Identifier, the code each token carries on the wire: PIXA `@@000000021`, PXS `@@000000013`, VESTS `@@000000037`.
 
+### NFT
+From [hardfork 31](#hardfork-31), a root post that its author has minted: a record on the chain of who owns each of its numbered copies, with a royalty and a licence text fixed at minting. Copies are offered at a fixed price in PXS, bought, or given, all with one operation, `nft_operation` ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)).
+
 ### Node
 A computer running hived, the chain's software. A follower node validates and stores the chain; a witness node also produces blocks; an API node also serves apps ([Run a Node](../10-node-operators/run-a-node.md)).
 
 ### Payout
 Seven days after a post is published, the rewards it has gathered are paid to its author, beneficiaries and curators. A payout below 0.020 PXS is not made.
+
+### Pixamind
+The indexer and social API of the Pixa chain from release 1.31.1, in [Hivemind](#hivemind)'s place. It answers Hivemind's methods and adds its own, among them `pixamind_nft` for the NFTs. It follows irreversible blocks only ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-1311)).
 
 ### PIX
 The prefix of Pixa public keys, for example `PIX6LLegb…`. Hive keys start with `STM`.
@@ -207,8 +222,17 @@ The stake-based allowance that pays for operations instead of fees. Every operat
 ### Return proposal
 A DPF proposal that pays back to the fund itself, so it sets the bar: only proposals with more votes are paid. On Pixa it is proposal 2.
 
+### Reserve
+The copies of an [NFT](#nft) that never left its author and have no offer of their own. The author can offer all of them at one price; each buyer receives the lowest-numbered one. In operations and in the API the reserve is copy number 0.
+
+### Reward ceiling
+From [hardfork 31](#hardfork-31), the post size above which every vote counts in full for the author's reward. It is 290% of the size above which half of the votes of the last 15 days sit, and the chain recomputes it every block ([Proof-of-Brain](../02-social-layer/proof-of-brain.md#from-hardfork-31)).
+
 ### Reward fund
 The pool that pays post rewards. It receives most of each block's issuance.
+
+### Royalty
+The share of each sale of an [NFT](#nft)'s copy that the chain pays to its author: 0 to 25%, fixed at minting. The author's own sales pay none, and neither do gifts.
 
 ### rshares
 Reward shares: the weight of a vote in the reward calculation. It is the mana the vote spends, minus the [dust deduction](#dust-deduction), and reduced further for votes cast in the last 12 hours before payout.
@@ -235,7 +259,7 @@ See [`pixa.omnibus`](#pixaomnibus).
 The on-chain unit of [Pixa Power](#pixa-power-pxp), with six decimals. On Pixa, 1 VESTS has stayed worth about 1 PIXA since genesis.
 
 ### Voting mana
-How much voting an account can do. Since hardfork 28, a full-strength vote spends 2% of the full mana bar, however much is left, so 50 such votes empty it. Mana recharges by 20% of the full amount per day.
+How much voting an account can do. Since hardfork 28, a full-strength vote spends 2% of the full mana bar, however much is left, so 50 such votes empty it. Mana recharges by 20% of the full amount per day. From [hardfork 31](#hardfork-31) a full-strength vote spends 3% and the bar recharges by 15% a day.
 
 ### WebP
 The image format used for artworks. The app encodes each artwork as a lossless WebP file and stores it in the post itself as a [data URI](#data-uri).

@@ -1,6 +1,6 @@
 # Reward Examples
 
-> **Status: Live.** Computed with the rules of hived 1.30.0 (hardfork 30, since block 949,330) and the reward fund as read on 2026-10-08 at block 977,074. Example 2 reproduces a real payout from before hardfork 30 to the unit.
+> **Status: Live.** Computed with the rules of hived 1.30.0 (hardfork 30, since block 949,330) and the reward fund as read on 2026-10-08 at block 977,074. Example 2 reproduces a real payout from before hardfork 30 to the unit. **Hardfork 31, dated 2026-12-21 12:00 UTC, changes two of the formulas below**: a full vote spends 3% of the bar, and a post's claim follows a curve with a ceiling ([what changes](#from-hardfork-31)). The examples are those of the rules in force until then.
 
 This page does the arithmetic the chain does when a vote lands and when a post pays out, with every intermediate figure, so that a reader can check a payout in their own history or predict one. The rules are explained on [Proof-of-Brain](../02-social-layer/proof-of-brain.md), [Voting and Curation](../02-social-layer/voting-and-curation.md) and [Posting and Rewards](../02-social-layer/posting-and-rewards.md); the constants are on [Chain Parameters](../21-reference/chain-parameters.md). Here there are only numbers, integer arithmetic throughout, as in the code. Amounts are in base units where it matters: 1 PIXA = 1,000 units, 1 VESTS = 1,000,000 units.
 
@@ -37,6 +37,21 @@ curator's share = curation * weight // sum of weights
 ```
 
 The late-vote factor in (a), the age factors in (f) and the dust test in (d) are the three places where timing changes an amount. Everything else is proportion.
+
+## From hardfork 31
+
+Two steps of the arithmetic change at hardfork 31; the others, curation included, stay as they are ([Hardfork 31](../07-governance/hardfork-31.md)).
+
+**Mana.** A full-strength vote spends 86,400 ÷ (5 × 576,000) = 3% of the bar instead of 2%. For the 10,000 Pixa Power of Example 1: `used_mana = 300,000,000` and `rshares = 300,000,000 − 50,000 = 299,950,000`.
+
+**Claim.** With *c* the reward fund's `author_reward_ceiling` and *r* the post's net rshares, in whole numbers:
+
+```text
+claim = r                               while c is 0
+claim = r × min(r + 3c ÷ 10, c) ÷ c     otherwise
+```
+
+A post far below the ceiling claims about 30% of its rshares, a post at 70% of the ceiling or above claims all of them, and the payout is still claim × reward balance ÷ recent claims. The ceiling moves every block, so an example needs a value read on the day: `condenser_api.get_reward_fund ["post"]` returns it as `author_reward_ceiling`, and `"0"` before the hardfork. No example is worked here yet, because no post has been paid under the rule.
 
 ## Example 1: one full vote from 10,000 Pixa Power
 
@@ -146,6 +161,8 @@ Three things to read off the table. B's vote is half the size of A's but, cast s
 | Author's liquid half | paid as PXS while the print rate is 100%; the rounding remainder paid as PIXA since HF30 | [Pixa Supra (PXS) and the price feed](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed) |
 
 ## Sources
+
+- **Hardfork 31:** the vote cost in [config.hpp:270-271](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L270-L271) and the curve in [reward.cpp:75](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/chain/util/reward.cpp#L75) of `pixagram-blockchain/pixacore` at tag `v1.31.1`; [`doc/hf31-reward-curve.md`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/doc/hf31-reward-curve.md).
 
 - **Code**, at tag [`v1.30.0`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177) for the vote evaluator and at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443) for the unchanged rest: [`hive_evaluator_social.cpp:660-718`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/hive_evaluator_social.cpp#L660-L718) (mana, dust, late damping) and [`784-831`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L784-L831) (curation weight); [`util/reward.cpp:7-71`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/reward.cpp#L7-L71) (claim, payout, curves, `approx_sqrt`); [`database_comment.cpp:129-325, 395-444`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_comment.cpp#L129-L325) (the split and the fund); [`database.cpp:979-1035` at v1.30.0](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L979-L1035) (the author's PXS and the remainder); [`supplement_operations.hpp:25-73`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/include/hive/chain/util/supplement_operations.hpp#L25-L73) (pending payout); `approx_sqrt` test vector in [`basic_tests.cpp:594-597`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/tests/unit/tests/basic_tests.cpp#L594-L597).
 - **Live chain**: `condenser_api.get_reward_fund ["post"]` and `get_dynamic_global_properties` at block 977,074 (2026-10-08 11:07 UTC) and at blocks 893,391, 895,071, 895,416 (2026-10-05); `account_history_api.enum_virtual_ops` for blocks 690,312 to 891,898 (the votes and the payout of Example 2) and for `@karo/diving-in-clear-waters-1790621283370`; the `effective_comment_vote` operation with its `pending_payout` at block 895,530; the `effective_comment_vote` of `wang` after block 949,330; `account_history_api.enum_virtual_ops` for the `author_reward` operations in blocks 950,000 to 979,000.

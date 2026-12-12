@@ -54,7 +54,7 @@ What a day's recharge pays for at those prices:
 
 Other limits apply first:
 
-- **Voting mana** allows about 10 full-strength votes a day ([Voting and Curation](../02-social-layer/voting-and-curation.md)).
+- **Voting mana** allows about 10 full-strength votes a day, and 5 from hardfork 31 ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-hardfork-31)). The recharge of Resource Credits stays at 5 days.
 - **Posting** is limited to one top-level post every 5 minutes.
 
 ## Account tickets

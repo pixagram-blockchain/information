@@ -45,7 +45,7 @@ To stop a recurring transfer, open the Pixa or Supra tab and, under **Recurring 
 2. Type the account under **Beneficiary**, and the amount: at least about 6.67 Pixa Power, and at most your own Pixa Power not already lent. The chain also leaves out stake you are powering down, and lets you lend no more than your voting power covers, so wait after heavy voting.
 3. Confirm, and slide to the end.
 
-The account gets the use of the stake, for voting and for Resource Credits. The stake stays yours. To take it back, click × on its row: the account loses it at once, and it returns to you after 5 days ([Delegation](../04-tokens-and-economy/pixa-power.md#delegation)).
+The account gets the use of the stake, for voting and for Resource Credits. The stake stays yours. To take it back, click × on its row: the account loses it at once, and it returns to you after 5 days, or after 7 days once hardfork 31 applies on 2026-12-21 ([Delegation](../04-tokens-and-economy/pixa-power.md#delegation)).
 
 ## Savings
 

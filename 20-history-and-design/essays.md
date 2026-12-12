@@ -21,7 +21,7 @@ The essay reads Dan Larimer's 2016 plan for Steem, a currency, then a marketplac
 **Since then**, as of 2026-10-06:
 
 - **PXS is live, and it promises no price.** The essay's peg and reserve figures are not what the chain does: conversions settle at the witnesses' median feed, reduced by a haircut when collateral is thin ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)).
-- **The marketplace and NFTs are planned for 2027.** No specification has been published, and the essay's fee figures are proposals ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)).
+- **NFTs come with hardfork 31, dated 2026-12-21, and without the essay's fees.** The chain takes no fee on sales; the essay's figures were proposals that the release did not adopt ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#the-earlier-proposals)).
 - **The five principles remain a draft** ([Constitution](../07-governance/constitution.md)).
 - **One attribution is wrong.** The article on social media's predictive algorithms that the essay quotes is by @son-of-satire, not by Larimer ([The Plan Revisited](the-plan-revisited.md#the-2025-essay-checked)).
 
