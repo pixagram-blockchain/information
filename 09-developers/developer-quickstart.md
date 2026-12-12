@@ -218,6 +218,6 @@ included in block <block number>
 
 ## Sources
 
-- **Library:** [`@pixagram/dpixa` 1.5.4](https://www.npmjs.com/package/@pixagram/dpixa), source at commit [`fddb47d`](https://github.com/pixagram-blockchain/dpixa/tree/fddb47d677bf6b2364c1a7bcaba704208432071c); the broadcast call is in [`src/helpers/broadcast.ts:312-363`](https://github.com/pixagram-blockchain/dpixa/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/helpers/broadcast.ts#L312-L363).
+- **Library:** [`@pixagram/dpixa` 1.5.4](https://www.npmjs.com/package/@pixagram/dpixa), source at commit [`fddb47d`](https://github.com/pixagram-blockchain/pixaclient/tree/fddb47d677bf6b2364c1a7bcaba704208432071c); the broadcast call is in [`src/helpers/broadcast.ts:312-363`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/helpers/broadcast.ts#L312-L363).
 - **Checks for step 5,** on 2026-10-05: a vote signed by dpixa produced the same digest as the node's own serialization (`condenser_api.get_transaction_hex`); `condenser_api.get_transaction` returned the `block_num` of a known transaction; a wrongly signed vote sent to a local 1.29.0 node returned the `Missing Posting Authority` error above. No transaction was broadcast to the network.
 - **Errors:** observed against `api.pixagram.com` on 2026-10-05, except the last, from `@hiveio/dhive` 1.3.2.

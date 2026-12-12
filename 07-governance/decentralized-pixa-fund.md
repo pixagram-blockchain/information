@@ -89,11 +89,11 @@ The fund cannot be spent any other way. No person, company or foundation holds i
 ## Sources
 
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §II.5.
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
-  - vote counting and ranking: [dhf_processor.cpp:88-136](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/dhf_processor.cpp#L88-L136)
-  - budget and payments: [dhf_processor.cpp:145-286](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/dhf_processor.cpp#L145-L286)
-  - creating, changing and voting on proposals: [dhf_evaluator.cpp:32-211](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/dhf_evaluator.cpp#L32-L211)
-  - the fund's share of issuance: [database.cpp:1781-1800](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L1781-L1800)
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
+  - vote counting and ranking: [dhf_processor.cpp:88-136](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/dhf_processor.cpp#L88-L136)
+  - budget and payments: [dhf_processor.cpp:145-286](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/dhf_processor.cpp#L145-L286)
+  - creating, changing and voting on proposals: [dhf_evaluator.cpp:32-211](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/dhf_evaluator.cpp#L32-L211)
+  - the fund's share of issuance: [database.cpp:1781-1800](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L1781-L1800)
   - constants: [Chain Parameters](../21-reference/chain-parameters.md#decentralized-pixa-fund-dpf)
 - **Live chain**, read on 2026-10-05:
   - `database_api.list_proposals` and `database_api.list_proposal_votes`

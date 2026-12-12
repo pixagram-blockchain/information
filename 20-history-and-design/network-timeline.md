@@ -35,7 +35,7 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-09-16 09:48 | 342,000 | Enough witnesses have signalled; hardfork 29 is scheduled | `get_block_header [342000]` |
 | 2026-09-18 12:00:00 | 402,205 | **Hardfork 29.** The reward fund's denominator is reset, so payouts stop rounding to nothing; the hardfork quorum scales to the witnesses present. Block produced by `nodeprime`. | [Protocol Upgrades](../07-governance/protocol-upgrades.md#hardfork-29) |
 | 2026-09-18 12:05:30 | 402,315 | The first author reward ever paid | [Roadmap](../01-start-here/roadmap.md#sources) |
-| 2026-09-18 12:17 | | Commit `48f75a2` merges the hardfork-29 branch and records block 402,205 in the code | [`pixagram` repository](https://github.com/pixagram-blockchain/pixagram/commit/48f75a28840c24e5a5b42ccb4f94dc8668ecb443) |
+| 2026-09-18 12:17 | | Commit `48f75a2` merges the hardfork-29 branch and records block 402,205 in the code | [`pixacore` repository](https://github.com/pixagram-blockchain/pixacore/commit/48f75a28840c24e5a5b42ccb4f94dc8668ecb443) |
 | 2026-09-24 10:37 | | Proposal 2, the return proposal of `pixa.omnibus`: 1,000,000 PXS a day until 2036-09-24, the threshold below which no proposal is paid | [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) |
 | 2026-09-24 10:54 | | Proposal 1, by `rex`: 110.000 PXS a day until 2026-12-31 to cover account creation | [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) |
 
@@ -45,17 +45,17 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 |---|---|---|---|
 | 2026-10-04 | | The app's code at commit `ca1d157`, version 2.0.0, from which the product pages are described | [`pixagram-ui-dev`](https://github.com/pixagram-blockchain/pixagram-ui-dev/commit/ca1d15762b52ec08f33c69ca9afa34bb78c0df52) |
 | 2026-10-05 23:36:12 | 905,693 | Hivemind stops multiplying vote rshares by a million: votes before this block weigh a million times votes after it in Hot and Trending until the older posts pay out, around 2026-10-12. An inherited indexer rule, not a chain event. | [Feed and Discovery](../14-product/feed-and-discovery.md#how-hot-and-trending-are-ranked) |
-| 2026-10-06 08:11 to 08:50 | | Commits `eb4574a` and `d986a23`: hardfork 30 written and reviewed | [`pixagram` repository](https://github.com/pixagram-blockchain/pixagram/commits/v1.30.0) |
+| 2026-10-06 08:11 to 08:50 | | Commits `eb4574a` and `d986a23`: hardfork 30 written and reviewed | [`pixacore` repository](https://github.com/pixagram-blockchain/pixacore/commits/746118eb3b87dcca768b72fa262ad2aa63e1f177) |
 | 2026-10-06 13:32 to 15:32 | 922,413 to 924,776 | The nine witnesses upgrade to 1.30.0 and signal hardfork 30 for 2026-10-07 12:00, `initminer` first and `nodeprime` last | Block headers' `hardfork_version_vote` extensions |
 | 2026-10-07 12:00:00 | 949,330 | **Hardfork 30.** The vote dust threshold falls from 50,000,000 to 50,000 rshares; witness pay per block is the nominal share while fewer than 21 witnesses run; DPF funding and proposal pay stop truncating; custom operations are priced by size; a transaction may carry at most 1,000 signatures; owner-key history is recorded from here on. Block produced by `rex`. | [Protocol Upgrades](../07-governance/protocol-upgrades.md#hardfork-30) |
-| 2026-10-07 12:42 | | Tag `v1.30.0`, commit `746118e`, merges the branch and records block 949,330 | [`pixagram` repository](https://github.com/pixagram-blockchain/pixagram/releases/tag/v1.30.0) |
+| 2026-10-07 12:42 | | Tag `v1.30.0`, commit `746118e`, merges the branch and records block 949,330 | [`pixacore` repository](https://github.com/pixagram-blockchain/pixacore/commit/746118eb3b87dcca768b72fa262ad2aa63e1f177) |
 | 2026-10-08 | | 8 witnesses scheduled, all on 1.30.0; 6 public API nodes | `condenser_api.get_witness_schedule`, `get_witnesses_by_vote` |
 
 ## 2026-10 and 2026-11: a market for PIXA, and the feed reads it
 
 | Date and time | Block | Event | Source |
 |---|---|---|---|
-| 2026-10-15 12:55 | | Tag `v1.30.1`, "Bastion Anchor", commit `7191f18`: a maintenance release that merges upstream Hive 1.28.8, with no hardfork | [`pixagram` repository](https://github.com/pixagram-blockchain/pixagram/releases/tag/v1.30.1) |
+| 2026-10-15 12:55 | | Tag `v1.30.1`, "Bastion Anchor", commit `7191f18`: a maintenance release that merges upstream Hive 1.28.8, with no hardfork | [`pixacore` repository](https://github.com/pixagram-blockchain/pixacore/commit/7191f1848957d2378691b2cff8a84a37e4c71ad9) |
 | 2026-10-15 14:57 | | The `witness` repository moves to 1.30.1 | [`witness` commit `fd14ef4`](https://github.com/pixagram-blockchain/witness/commit/fd14ef42a27d793577f52b02e963b0e7182da19d) |
 | 2026-10-15 | | The first trades in PIXA on a market: the PIXA/USDT pair on Coinstore, the market the price feed reads | Coinstore's daily candles, `/api/v1/market/kline/PIXAUSDT` |
 | 2026-10-16 07:09 | | `bigmac-feed` v1.1.0 values PIXA at the pair's last trade, and uses the 0.12 USD placeholder only while the pair has not traded | [`bigmac-feed` commit `b39f3d7`](https://github.com/pixagram-blockchain/bigmac-feed/commit/b39f3d74a564c2a1aba9b776ce48d249b905c570) |
@@ -70,7 +70,7 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 
 | Date (UTC) | Block | Event | Source |
 |---|---|---|---|
-| 2026-11-24 14:38 | | The node's code moves to a new repository, `pixagram-blockchain/pixacore`, which names the PIXA and PXS fields after Pixa | [`pixacore` pull request 1](https://github.com/pixagram-blockchain/pixacore/pull/1) |
+| 2026-11-24 14:38 | | The node's code moves to a new repository, `pixagram-blockchain/pixacore`, which names the PIXA and PXS fields after Pixa. The indexer and the client move the same way, to `pixamind` (created 2026-11-20) and `pixaclient` (2026-11-24); each keeps the earlier history | [`pixacore` pull request 1](https://github.com/pixagram-blockchain/pixacore/pull/1) |
 | 2026-12-10 08:40 | | NFTs, the voting bar and the author reward curve, until then written as hardfork 32, are folded into hardfork 31 and dated 2026-12-21 12:00 | [`pixacore` pull request 5](https://github.com/pixagram-blockchain/pixacore/pull/5) |
 | 2026-12-10 09:47 | | Tag `v1.31.0`, commit `1d23b6e`, with binaries. Its full build, the one the Docker image makes, does not compile | [`pixacore` release](https://github.com/pixagram-blockchain/pixacore/releases/tag/v1.31.0) |
 | 2026-12-12 00:23 | | Tag `v1.31.1`, commit `75e1cf0`: 1.31.0 with the build fixed. HAF `v1.31.1` and Pixamind `v1.0.0`, the indexer that replaces Hivemind, are tagged in the same minute | [`pixacore`](https://github.com/pixagram-blockchain/pixacore/releases/tag/v1.31.1), [`haf`](https://github.com/pixagram-blockchain/haf/releases/tag/v1.31.1) and [`pixamind`](https://github.com/pixagram-blockchain/pixamind/releases/tag/v1.0.0) releases |
@@ -112,7 +112,7 @@ A transaction's block is in its account history (`condenser_api.get_account_hist
 ## Sources
 
 - **Chain:** `condenser_api.get_block_header` for blocks 1, 342,000, 402,205, 864,000, 905,693 and 949,330; `block_api.get_block_range` over blocks 900,000 to 949,330 for the `hardfork_version_vote` extensions; `database_api.list_proposals`; `condenser_api.get_witness_schedule` and `get_witnesses_by_vote` on 2026-10-05, 2026-10-08 and 2026-11-03; `get_dynamic_global_properties` and `get_reward_fund` on 2026-10-08 and 2026-11-03; `feed_publish` operations from `condenser_api.get_account_history` for 2026-11-01 to 2026-11-03.
-- **Repositories:** [`pixagram`](https://github.com/pixagram-blockchain/pixagram) commit dates for `48f75a2`, `eb4574a`, `d986a23`, `8e50002`, `746118e` and `7191f18`, and the `v1.30.1` tag; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed) and [`witness`](https://github.com/pixagram-blockchain/witness) commit dates, in UTC; [`pixagram-ui-dev`](https://github.com/pixagram-blockchain/pixagram-ui-dev) commit `ca1d157`; [`dpixa`](https://github.com/pixagram-blockchain/dpixa) commit `fddb47d`; [`paph-js`](https://github.com/pixagram-blockchain/paph-js) CHANGELOG.
+- **Repositories:** [`pixacore`](https://github.com/pixagram-blockchain/pixacore) commit dates for `48f75a2`, `eb4574a`, `d986a23`, `8e50002`, `746118e` and `7191f18`; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed) and [`witness`](https://github.com/pixagram-blockchain/witness) commit dates, in UTC; [`pixagram-ui-dev`](https://github.com/pixagram-blockchain/pixagram-ui-dev) commit `ca1d157`; [`pixaclient`](https://github.com/pixagram-blockchain/pixaclient) commit `fddb47d`; [`paph-js`](https://github.com/pixagram-blockchain/paph-js) CHANGELOG.
 - **Market:** Coinstore's public daily candles for `PIXAUSDT`, read on 2026-11-03.
 - **Documents:** pixa.org's node operator guide, version 1.0 of 2026-09-05; the essays listed on [Essays](essays.md).
 - The other pages cited in each row hold the detail and their own sources.

@@ -96,10 +96,10 @@ The app adds its own limits for artworks:
 ## Sources
 
 - **Payout routing**
-  - Author and beneficiary splits: [database_comment.cpp:249-300](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_comment.cpp#L249-L300).
-  - Curators paid in Pixa Power: [database_comment.cpp:151-188](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_comment.cpp#L151-L188).
-  - Print rate: [database.cpp:965-1009](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L965-L1009).
-- **Options**: [hive_evaluator_social.cpp:138-173](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L138-L173); beneficiary rules, including no earlier votes and at most 8: [hive_evaluator_social.cpp:118-135](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L118-L135).
+  - Author and beneficiary splits: [database_comment.cpp:249-300](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_comment.cpp#L249-L300).
+  - Curators paid in Pixa Power: [database_comment.cpp:151-188](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_comment.cpp#L151-L188).
+  - Print rate: [database.cpp:965-1009](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L965-L1009).
+- **Options**: [hive_evaluator_social.cpp:138-173](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L138-L173); beneficiary rules, including no earlier votes and at most 8: [hive_evaluator_social.cpp:118-135](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L118-L135).
 - **App**
   - Publishing: [`NewPost.js:3374-3440`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/NewPost.js#L3374-L3440).
   - Deleting: [`EditPostDialog.js:424-490`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/EditPostDialog.js#L424-L490).

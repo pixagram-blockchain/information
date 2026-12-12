@@ -103,5 +103,5 @@ The record also holds:
 - **App**, commit [`ca1d157`](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/ca1d15762b52ec08f33c69ca9afa34bb78c0df52):
   - licence rights and defaults: [`pixa_license.js`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/pixa_license.js)
   - deletion: [`EditPostDialog.js`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/EditPostDialog.js)
-- **Chain**: [`delete_comment` conditions](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L56-L75).
+- **Chain**: [`delete_comment` conditions](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L56-L75).
 - **Perceptual hash**: [github.com/pixagram-blockchain/paph-js](https://github.com/pixagram-blockchain/paph-js), not used by the app.

@@ -75,13 +75,13 @@ Hivemind gives each notification a **score** and `bridge.account_notifications` 
 ## Sources
 
 - **App** at commit [`ca1d157`](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/ca1d15762b52ec08f33c69ca9afa34bb78c0df52): [`NotificationsDialog.js:54-70`][types] (types), [`596-638`][fetch] (fetch and limit), [`pixaproxyapi.js:4428-4480`][reads] (the bridge call and the read store); English text in [`en.js:1553-1556`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/locales/en.js#L1553-L1556).
-- **Hivemind** at commit [`5765e21`](https://github.com/pixagram-blockchain/hivemind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a): notification types, [`hive/indexer/notify_type.py`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/indexer/notify_type.py); scores, [`notifications_view.sql:3-15`][votescore] and [`massive_sync.sql:2401-2462`][repscore]; the `min_score` and `limit` defaults, [`bridge_api_account_notifications.sql:25-31`][minscore]; the 90-day window, [`bridge_api_post_notifications.sql:72`][ninety].
+- **Hivemind** at commit [`5765e21`](https://github.com/pixagram-blockchain/pixamind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a): notification types, [`hive/indexer/notify_type.py`](https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/indexer/notify_type.py); scores, [`notifications_view.sql:3-15`][votescore] and [`massive_sync.sql:2401-2462`][repscore]; the `min_score` and `limit` defaults, [`bridge_api_account_notifications.sql:25-31`][minscore]; the 90-day window, [`bridge_api_post_notifications.sql:72`][ninety].
 - **Live check**, 2026-10-08: `bridge.account_notifications` with `limit: 100` on `api.pixagram.com`.
 
 [types]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/NotificationsDialog.js#L54-L70
 [fetch]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/NotificationsDialog.js#L596-L638
 [reads]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L4428-L4480
-[ninety]: https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/postgrest/bridge_api/bridge_api_post_notifications.sql#L72
-[minscore]: https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/postgrest/bridge_api/bridge_api_account_notifications.sql#L25-L31
-[votescore]: https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/notifications_view.sql#L3-L15
-[repscore]: https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/massive_sync.sql#L2401-L2462
+[ninety]: https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/postgrest/bridge_api/bridge_api_post_notifications.sql#L72
+[minscore]: https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/postgrest/bridge_api/bridge_api_account_notifications.sql#L25-L31
+[votescore]: https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/notifications_view.sql#L3-L15
+[repscore]: https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/massive_sync.sql#L2401-L2462

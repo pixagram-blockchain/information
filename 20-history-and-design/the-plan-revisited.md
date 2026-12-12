@@ -94,7 +94,7 @@ Matias Affolter, Pixagram's co-founder and CTO, published "How Pixagram Complete
 - **SBD and HBD prices:** [From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md#sources).
 - **The essay:** Matias Affolter, "[How Pixagram Completes the Vision for Blockchain World Domination](https://www.linkedin.com/pulse/how-pixagram-completes-vision-blockchain-world-domination-8ntve/)", LinkedIn, 2025-12-20.
 
-[ops]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/operations.hpp#L15-L74
+[ops]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/operations.hpp#L15-L74
 [hive-ops]: https://github.com/openhive-network/hive/blob/1584099c3054a97f02abfb4788b23f02eea98728/libraries/protocol/include/hive/protocol/operations.hpp#L15-L74
 [hf14-5]: https://github.com/openhive-network/hive/blob/1584099c3054a97f02abfb4788b23f02eea98728/libraries/protocol/hardfork.d/0_14.hf#L5
 [hf14-21]: https://github.com/openhive-network/hive/blob/1584099c3054a97f02abfb4788b23f02eea98728/libraries/protocol/hardfork.d/0_14.hf#L21-L22

@@ -134,8 +134,8 @@ top 5 holders, outside allocations: 93.00%
 
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §III.1.1, "Addressing 51% Attacks", on delayed voting as a response to the events of 2020.
 - [From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md#the-2020-split), with sources for the 2020 events.
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
-  - delayed voting: [delayed_voting.cpp:7-122](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/delayed_voting.cpp#L7-L122)
-  - vote expiry: [database.cpp:3580-3623](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L3580-L3623)
-  - the allocation accounts' restriction: [database.cpp:2762-2810](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2810)
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
+  - delayed voting: [delayed_voting.cpp:7-122](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/delayed_voting.cpp#L7-L122)
+  - vote expiry: [database.cpp:3580-3623](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L3580-L3623)
+  - the allocation accounts' restriction: [database.cpp:2762-2810](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2810)
 - **Live chain**, read on 2026-10-08: `condenser_api.get_accounts` for all 100 accounts and `condenser_api.get_witnesses_by_vote` at block 979,332; `database_api.list_witness_votes` and `list_proposal_votes`; the account histories of `pixa.rex` and `pixa.team` (2026-10-05). On 2026-11-03, at block 1,723,276: the script above for all 224 accounts, `database_api.list_proposal_votes` and `condenser_api.get_witness_schedule`.

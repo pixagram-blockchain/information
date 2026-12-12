@@ -77,10 +77,10 @@ A witness runs a block-producing node, registers it on chain with its block-sign
 
 - [Steem whitepaper](https://steem.com/steem-whitepaper.pdf): "Consensus in Steem".
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §III.1, §III.3 and §III.4.
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
-  - witness votes and proxies: [hive_evaluator.cpp:228-348](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator.cpp#L228-L348)
-  - vote expiry: [database.cpp:3580-3623](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L3580-L3623)
-  - pay: [database.cpp:1803-1828 at v1.30.0](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L1803-L1828)
-  - approval floor: [witness_schedule.cpp:155-159 at v1.30.0](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/witness_schedule.cpp#L155-L159)
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
+  - witness votes and proxies: [hive_evaluator.cpp:228-348](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator.cpp#L228-L348)
+  - vote expiry: [database.cpp:3580-3623](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L3580-L3623)
+  - pay: [database.cpp:1803-1828 at v1.30.0](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L1803-L1828)
+  - approval floor: [witness_schedule.cpp:155-159 at v1.30.0](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/witness_schedule.cpp#L155-L159)
   - constants: [Chain Parameters](../21-reference/chain-parameters.md#blocks-and-witnesses)
 - **Live chain**, read on 2026-10-08: `condenser_api.get_witnesses_by_vote`, `condenser_api.get_witness_schedule`, `database_api.list_witness_votes`, and the `producer_reward` operations before and after block 949,330 (0.328999 and 0.140999 VESTS). Read again on 2026-11-03 at block 1,722,911, with the `producer_reward` operations of blocks 1,723,092 to 1,723,154 (0.118999 VESTS for an elected witness, 0.595999 for the timeshare witness).

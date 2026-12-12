@@ -96,9 +96,9 @@ In `get_accounts`, `vesting_withdraw_rate` is the weekly instalment, `to_withdra
 
 - [Steem whitepaper](https://steem.com/steem-whitepaper.pdf): "Allocation & Supply".
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §II.4, and the [Hive launch post](https://hive.blog/communityfork/@hiveio/announcing-the-launch-of-hive-blockchain).
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
-  - genesis balances: [database_init.cpp:386-421](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_init.cpp#L386-L421)
-  - the restriction: [database.cpp:2762-2810](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2810)
-  - VESTS transfers and their 30-day wait: [hive_evaluator_transfer.cpp:287-341](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_transfer.cpp#L287-L341)
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
+  - genesis balances: [database_init.cpp:386-421](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_init.cpp#L386-L421)
+  - the restriction: [database.cpp:2762-2810](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2810)
+  - VESTS transfers and their 30-day wait: [hive_evaluator_transfer.cpp:287-341](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_transfer.cpp#L287-L341)
 - **Live chain**: the account histories of `pixa.rex` and `pixa.team`, and `condenser_api.get_accounts` for all 83 accounts at block 895,415.
 - **Commitments**: stated by the operator; see [System Accounts](../21-reference/system-accounts.md#what-each-allocation-is-for).
