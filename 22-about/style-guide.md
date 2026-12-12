@@ -41,7 +41,7 @@ Two to four sentences: what this page answers, and for whom.
 | Status | Use it when |
 |---|---|
 | **Live** | The feature runs on mainnet today. |
-| **Planned (2027)** | The feature is committed on the roadmap, with a date. Buying and selling artworks on chain is planned for 2027. |
+| **Planned (2026-12-21)** | The feature is committed, with a date. Hardfork 31 is planned for 2026-12-21. |
 | **Proposed** | A design is under discussion and nothing is committed. |
 | **Historical** | The page describes the past, or is a signed opinion piece. |
 

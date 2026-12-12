@@ -1,6 +1,6 @@
 # Posting and Rewards
 
-> **Status: Live.** Checked against the chain at block 895,415 and the app at commit `ca1d157` on 2026-10-05; the hardfork-30 changes to payouts were checked on 2026-10-08.
+> **Status: Live.** Checked against the chain at block 895,415 and the app at commit `ca1d157` on 2026-10-05; the hardfork-30 changes to payouts were checked on 2026-10-08. Hardfork 31, dated 2026-12-21 12:00 UTC, changes how the fund is divided between posts and lets an author mint a post as an NFT.
 
 This page follows a post from publication to payout. It covers what a post is on chain, how its rewards are split and in which tokens, which options exist, and what happens when you edit or delete it.
 
@@ -25,7 +25,7 @@ The app tells them apart by the body: a body that starts with `data:image/` and 
 
 1. **Publish.** The post is in the chain from the next block onward.
 2. **Seven days of voting.** Members can vote until payout. Votes cast in the last 12 hours count for less, shrinking toward zero at the deadline ([Voting and Curation](voting-and-curation.md#late-votes)).
-3. **Payout.** Exactly seven days after publication, the chain computes the post's share of the reward fund ([Proof-of-Brain](proof-of-brain.md)). A payout worth less than 0.020 PXS is not made.
+3. **Payout.** Exactly seven days after publication, the chain computes the post's share of the reward fund ([Proof-of-Brain](proof-of-brain.md)). From hardfork 31 that share grows faster than the post's votes, up to a ceiling ([the curve](proof-of-brain.md#from-hardfork-31)). A payout worth less than 0.020 PXS is not made.
 4. **Claim.** The rewards land in each recipient's reward balance. You move them into your wallet with a claim, which the app offers as a button.
 
 The pending amount the app shows during the week is an estimate. It moves as votes arrive and as other posts cash out.
@@ -66,6 +66,7 @@ An author can attach `comment_options` to a post. Each option can only make the 
 
 - **Editing** re-sends the post with the same permlink. The chain keeps every version in its history. When you edit an artwork's title, tags or description, the app re-sends the whole image too, so each edit writes another copy of it into the chain.
 - **Deleting in the app** replaces an artwork's body with the word `deleted` and marks the post as deleted in its metadata. The app then hides it from feeds and profiles. **The version first published stays in its block.** Anyone reading the chain's history can still see it.
+- **A minted post is final.** From hardfork 31 an author can mint a post as an NFT. The chain then refuses every later edit or deletion of it, so check the title, tags and description first ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#minting)).
 - **Deleting a reply** with the chain's own `delete_comment` works only before payout, while the reply has no replies of its own and no net positive votes. Even then, the reply stays in the block where it was published.
 
 ## Limits

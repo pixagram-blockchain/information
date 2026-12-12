@@ -1,6 +1,6 @@
 # Risks and Open Problems
 
-> **Status: Live.** A register of the known risks to the network and of the problems its design leaves open, with the state of each on 2026-10-08, and of the price feed, the treasury and the witnesses on 2026-11-03. It changes when a risk does.
+> **Status: Live.** A register of the known risks to the network and of the problems its design leaves open, with the state of each on 2026-10-08, and of the price feed, the treasury and the witnesses on 2026-11-03; the rows on hardfork 31 were written on 2026-12-12. It changes when a risk does.
 
 This page lists what could go wrong, how far each risk has gone, and what limits it, with a link to the page that explains it. Security vulnerabilities are handled under the [Style Guide's disclosure rule](../22-about/style-guide.md#security-and-disclosure): reported privately, and documented once fixed.
 
@@ -43,7 +43,9 @@ PXS promises no price: nothing defends it, and no one owes its holder anything. 
 |---|---|---|---|---|
 | A narrow medium | Pixel art draws a smaller audience than photography or video | 141 artworks published in the first month (2026-09-04 to 2026-10-04) | Blog posts and communities widen what members can publish | [Pixel Art On Chain](../03-art-on-chain/pixel-art-on-chain.md#why-pixel-art) |
 | The network effect | A young network has few readers, so few rewards, so few reasons to join | 100 accounts (`condenser_api.get_account_count`, 2026-10-08); since hardfork 30 any account above 2.5 Pixa Power moves rewards, where before only 21 could | Free sign-up; stake reaches authors through rewards | [Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares), [Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md) |
-| The marketplace is not built | Selling artworks, the project's stated aim, is not yet possible on chain | Planned for 2027 | — | [NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#open-questions) |
+| Selling artworks is new and untried | The chain's NFT rules come with hardfork 31; the app has no screen for them, and nothing checks that a minter made the work | Dated 2026-12-21; no NFT exists yet | A purchase is one operation with no funds held by the chain; a minted post cannot be edited | [NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#what-the-chain-does-not-do) |
+| The new reward curve concentrates rewards | From hardfork 31 the most-voted posts are paid more and most posts less; a large holder voting for its own post is paid about one and a half times its share of the votes | Dated 2026-12-21; on the posts paid in the 15 days to 2026-12-08 the median post would be paid about half | A ceiling above which a vote counts once; downvotes | [Hardfork 31](../07-governance/hardfork-31.md#known-limits) |
+| The hardfork needs 17 witnesses | Hardfork 31 applies only once 17 of the 21 scheduled witnesses run release 1.31; nodes left on 1.30.1 stop at that block | On 2026-12-12 all 21 ran 1.30.1 | With fewer than 17 the hardfork waits, and the chain goes on under today's rules | [Hardfork 31](../07-governance/hardfork-31.md#when-it-applies) |
 | Dependence on the operator | The app, the account service and free sign-up rest on one operator, Pixa Rex S.A. | Sign-up is funded by a fund proposal until 2026-12-31 | The chain does not depend on the app; anyone can run a node or another app | [Who Does What](../01-start-here/who-does-what.md), [Roadmap](../01-start-here/roadmap.md) |
 
 ## Legal and regulatory
@@ -62,7 +64,7 @@ PXS promises no price: nothing defends it, and no one owes its holder anything. 
 | Design and chain thresholds | Either a hardfork brings the corridor into the code, or the design adopts the chain's thresholds | [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain) |
 | The treasury and the debt ratio | How PXS paid out by the fund should be planned against the print stop and the haircut | [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands) |
 | Measuring the Atlas | The chain counts PIXA and values PXS against it at the median; it cannot see how much a market would absorb | [The Four Components](../05-pixa-supra/the-four-components.md#atlas-the-collateral-base) |
-| What a sale settles in | Whether the marketplace settles in PIXA, PXS or both | [NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#open-questions) |
+| Originality of minted works | Hardfork 31 settles sales in PXS and fixes royalties at minting; it has no check that a minter made the work, and none is specified | [NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#what-the-chain-does-not-do) |
 | Who pays for history | Full nodes keep every artwork forever; nothing pays them for it directly | [Run an API Node](../10-node-operators/run-an-api-node.md#size-the-server) |
 | Spreading stake and witnesses | The protocol separates powers; distributing stake, adding witnesses and finding voters is work outside it | [Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md#what-should-change-the-figures) |
 

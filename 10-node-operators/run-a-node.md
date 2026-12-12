@@ -1,6 +1,6 @@
 # Run a Node
 
-> **Status: Live.** For hived 1.30.0 (`pixadock/pixagram:1.30.0`) and the `witness` repository at commit `e3b8841`. The commands were run on 2026-10-05; syncing over P2P could not be run from the test machine, and the log lines it prints are quoted from the hived source.
+> **Status: Live.** For release 1.31.1 (`pixarex/pixacore:1.31.1`) and the `witness` repository at commit `c709729`, which names the node's service `pixacore`; up to 1.30.1 the service was `pixagram` and the image `pixadock/pixagram`. The commands were run on 2026-10-05 with 1.30.0. The start, the sync over P2P and the upgrade from 1.30.1 were run with 1.31.1 by the repository's own check on 2026-12-12; the log lines are quoted from the hived source.
 
 A node is a copy of hived that downloads every block, checks it against the rules and keeps the chain's state. Run one to have your own endpoint, to answer your own queries, or as the base of a witness or an API node. This page sets up a node that follows the chain, explains its plugins and data, and covers replays, upgrades and errors.
 
@@ -8,7 +8,7 @@ A node is a copy of hived that downloads every block, checks it against the rule
 |---|---|---|
 | **Follower** | Nothing: it validates and stores the chain, and can answer queries on your machine | this page |
 | **Witness** | The `witness` plugin, a signing key and a price feed | [Become a Witness](become-a-witness.md) |
-| **API node** | Account history, HAF, Hivemind and a public gateway | [Run an API Node](run-an-api-node.md) |
+| **API node** | Account history, HAF, the Pixamind indexer and a public gateway | [Run an API Node](run-an-api-node.md) |
 
 ## What you need
 
@@ -68,16 +68,16 @@ The `witness` repository is the smallest stack that joins the network. Without a
 ```bash
 git clone https://github.com/pixagram-blockchain/witness.git pixa-node
 cd pixa-node
-grep 'image: pixadock/pixagram' docker-compose.yml
+grep 'image: pixarex/pixacore' docker-compose.yml
 ```
 
-Expected output: the line `image: pixadock/pixagram:1.30.0`, indented.
+Expected output: the line `image: pixarex/pixacore:1.31.1`, indented. The service that runs it is called `pixacore`, after the node's repository. The directory that holds its data is still `pixagram/`.
 
 Start only the node, not the price feed:
 
 ```bash
-docker compose up -d pixagram
-docker compose logs -f pixagram
+docker compose up -d pixacore
+docker compose logs -f pixacore
 ```
 
 Compose warns that `WITNESS_ACCOUNT` and `WITNESS_WIF` are not set. They configure the price feed, which a follower does not run; ignore the warnings.
@@ -101,19 +101,19 @@ The node's API listens on port 7777 inside Docker's network only. To query it fr
 
 ```yaml
 services:
-  pixagram:
+  pixacore:
     ports:
       - "127.0.0.1:7777:7777"
 ```
 
 ```bash
-docker compose up -d pixagram
+docker compose up -d pixacore
 curl -s -X POST http://127.0.0.1:7777 -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","method":"condenser_api.get_dynamic_global_properties","params":[],"id":1}'
 ```
 
 - **Compare** its `head_block_number` with the same call to `https://api.pixagram.com`. They should differ by a block or two at most.
-- **Field names are Hive's** on a node without the gateway: `hbd_balance`, not `pxs_balance` ([why](../09-developers/differences-from-hive.md#talking-to-hived-directly)).
+- **Field names are Pixa's** from release 1.31: `pxs_balance`, not `hbd_balance`. A 1.30.1 node wrote Hive's names, and only the gateway of an API node renamed them ([why](../09-developers/differences-from-hive.md#talking-to-hived-directly)).
 - **Keep `127.0.0.1:`** in the mapping. Without it, Docker publishes the port to the internet, past the server's own firewall.
 
 ## Choose the plugins
@@ -146,8 +146,8 @@ The data directory is `pixagram/` in the repository, mounted into the container.
 
 ```bash
 docker compose ps                    # what is running
-docker compose logs -f pixagram      # follow the log; Ctrl+C stops following
-docker compose restart pixagram      # after editing config.ini
+docker compose logs -f pixacore      # follow the log; Ctrl+C stops following
+docker compose restart pixacore      # after editing config.ini
 docker compose down                  # stop; the data stays on disk
 df -h . && du -sh pixagram/blockchain   # the chain only grows
 ```
@@ -159,9 +159,9 @@ df -h . && du -sh pixagram/blockchain   # the chain only grows
 ```bash
 docker compose down
 rm -f pixagram/blockchain/shared_memory.bin
-HIVED_EXTRA_ARGS=--replay-blockchain docker compose up -d pixagram
-docker compose logs -f pixagram      # wait for "entering live mode"
-docker compose up -d pixagram        # back to normal start-up arguments
+HIVED_EXTRA_ARGS=--replay-blockchain docker compose up -d pixacore
+docker compose logs -f pixacore      # wait for "entering live mode"
+docker compose up -d pixacore        # back to normal start-up arguments
 ```
 
 On a node with account history, also remove `pixagram/blockchain/account-history-rocksdb-storage` and `pixagram/blockchain/comments-rocksdb-storage` before the replay.
@@ -171,7 +171,7 @@ On a node with account history, also remove `pixagram/blockchain/account-history
 ```bash
 docker compose down
 sudo rm -rf pixagram/blockchain pixagram/p2p pixagram/logs pixagram/*.log
-docker compose up -d pixagram
+docker compose up -d pixacore
 ```
 
 ## Upgrade to a new hived version
@@ -180,14 +180,21 @@ A new version arrives as a new image tag in the repository's `docker-compose.yml
 
 ```bash
 git pull
-grep 'image: pixadock/pixagram' docker-compose.yml   # must show the new tag
-docker compose pull pixagram
-docker compose stop pixagram
-HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixagram
-docker compose up -d pixagram
+grep 'image: pixarex/pixacore' docker-compose.yml    # must show the new tag
+docker compose pull pixacore                         # the old node keeps running while the image downloads
+docker compose down --remove-orphans                 # stops the node, also under an earlier service name
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+docker compose up -d pixacore
 ```
 
-The one-off container rebuilds the state and exits; the last line starts the node normally. For hardfork 29 the replay took about 20 seconds; the repository's README gives the same steps for the move to 1.30.0 at hardfork 30 (2026-10-07), which every node had to make.
+The one-off container rebuilds the state and exits; the last line starts the node normally. If the pull fails, stop there: the old node is still running and nothing has changed.
+
+**The move to 1.31.1, for hardfork 31.** These are the steps for it, and every node has to make it before 2026-12-21 12:00 UTC ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Two things are particular to this release:
+
+- **The service is renamed** from `pixagram` to `pixacore`. After `git pull` the compose file no longer has a service called `pixagram`, so `docker compose stop pixagram` finds nothing. `docker compose down --remove-orphans` is what stops the old container; without `--remove-orphans` it keeps running and holds port 2001. A script or a monitor that calls `docker compose … pixagram` or `docker logs witness_pixagram_container` has to say `pixacore` and `witness_pixacore_container`. So does a `docker-compose.override.yml` written for the old name, such as the one above for port 7777: head its section `pixacore:`, or Compose stops with `service "pixagram" has neither an image nor a build context specified`.
+- **The replay takes about a minute** on two cores, for 2.8 million blocks. In the repository's check on 2026-12-12 a node running 1.30.1 followed the head of the chain again as 1.31.1 34 seconds after the upgrade began.
+
+A node that already runs the 1.31.0 binaries takes 1.31.1 without a replay. Earlier moves went the same way: about 20 seconds of replay for hardfork 29, and the move to 1.30.0 for hardfork 30 (2026-10-07).
 
 **If `git pull` stops with `Aborting`,** you have changed a file that the update also changes, usually `config.ini`, and nothing was updated. Do not continue with the old tag: take the change as described in [Become a Witness](become-a-witness.md#2-set-up-the-node), then run the commands again.
 
@@ -201,12 +208,15 @@ The one-off container rebuilds the state and exits; the last line starts the nod
 | `Error: Headblock and statefile are inconsistent …` | The state file does not match the block log | [Replay](#replay-and-resync) |
 | `Inconsistency occurs. A new index is created …` | A plugin was added and the old state file kept | Delete `shared_memory.bin`, then replay |
 | `Blockchain config from shared memory file mismatch current version of app.` | The image changed version | The [forced replay](#upgrade-to-a-new-hived-version) |
+| `no such service: pixagram` | The repository is at 1.31.1, where the service is `pixacore` | Use `pixacore` in the command |
+| `docker compose up -d` says port 2001 is already allocated | The container of the old service is still running | `docker compose down --remove-orphans`, then `docker compose up -d pixacore` |
 | No *Syncing* lines, head block stuck at 0 | The node cannot reach a peer | Check that `p2p-seed-node = api.pixagram.com:2001` is in `config.ini` and that outbound port 2001 is open |
 | `unable to parse private key` | A `private-key =` line is present but empty | Fill it in, or comment it out ([Become a Witness](become-a-witness.md#2-set-up-the-node)) |
 | Disk almost full | The chain or the logs grew | Resize the volume. Never delete the block log. |
 
 ## Sources
 
+- **Release 1.31.1:** the `witness` repository at commit [`c709729`](https://github.com/pixagram-blockchain/witness/tree/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf): its [`README.md`](https://github.com/pixagram-blockchain/witness/blob/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf/README.md#upgrading-to-1311-hardfork-31) (the upgrade and the renamed service), its [`docker-compose.yml`](https://github.com/pixagram-blockchain/witness/blob/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf/docker-compose.yml), and its node check, [`.github/workflows/node-check.yml`](https://github.com/pixagram-blockchain/witness/blob/c709729f3431b6ace9c348c9f7e4c8cf238aa6cf/.github/workflows/node-check.yml), which starts the node from nothing and upgrades a running 1.30.1 node; both passed with `pixarex/pixacore:1.31.1` on 2026-12-12.
 - **Repository** [`pixagram-blockchain/witness`](https://github.com/pixagram-blockchain/witness/tree/e3b88414f563e02beff7587a3722d076214652c3) at commit `e3b8841`: [`README.md`](https://github.com/pixagram-blockchain/witness/blob/e3b88414f563e02beff7587a3722d076214652c3/README.md) (sizing, clock, ports, replay, upgrade), [`docker-compose.yml`](https://github.com/pixagram-blockchain/witness/blob/e3b88414f563e02beff7587a3722d076214652c3/docker-compose.yml) and [`pixagram/config.ini`](https://github.com/pixagram-blockchain/witness/blob/e3b88414f563e02beff7587a3722d076214652c3/pixagram/config.ini).
 - **API node plugins:** [`pixagram-node/pixagram/config.ini`](https://github.com/pixagram-blockchain/pixagram-node/blob/4a271e879818b194ffbef57b8efc5744151017c4/pixagram/config.ini) and its [README](https://github.com/pixagram-blockchain/pixagram-node/blob/4a271e879818b194ffbef57b8efc5744151017c4/README.md) at commit `4a271e8`.
 - **Log lines,** at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443): *Syncing* and *entering live mode* in [`chain_plugin.cpp:686-687`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/chain/chain_plugin.cpp#L686-L687) and [1991-1997](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/chain/chain_plugin.cpp#L1991-L1997); *Got … transactions* in [`p2p_plugin.cpp:169`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/p2p/p2p_plugin.cpp#L169); the replay options in [`chain_plugin.cpp:1518-1525`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/chain/chain_plugin.cpp#L1518-L1525); the state-file errors in [`database_exceptions.hpp:90-91`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/include/hive/chain/database_exceptions.hpp#L90-L91) and [`chainbase.hpp:1416`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chainbase/include/chainbase/chainbase.hpp#L1416).

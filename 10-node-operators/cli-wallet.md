@@ -1,6 +1,6 @@
 # CLI Wallet
 
-> **Status: Live.** The `cli_wallet` inside `pixadock/pixagram:1.30.0` (revision `d986a23`). Every command on this page was run on 2026-10-05 with the 1.29.0 image and the start-up checked again with 1.30.0 on 2026-10-08; online use was tested against a local node, and no transaction was broadcast.
+> **Status: Live.** The `cli_wallet` inside `pixadock/pixagram:1.30.0` (revision `d986a23`). Every command on this page was run on 2026-10-05 with the 1.29.0 image and the start-up checked again with 1.30.0 on 2026-10-08; online use was tested against a local node, and no transaction was broadcast. The wallet of release 1.31.1, in `pixarex/pixacore:1.31.1`, is the same program with Pixa's names ([below](#names-in-release-1311)); the outputs on this page are those of 1.30.0.
 
 `cli_wallet` is hived's command-line wallet. It ships in the node image, needs no installation, and defaults to Pixa's chain ID and `PIX` keys. It has two modes: **offline**, for generating keys and inspecting transactions, and **online**, connected to a node that serves its API, for signing and broadcasting. The public API nodes do not serve that API, so online use needs your own node.
 
@@ -115,8 +115,8 @@ plugin = witness database_api condenser_api network_broadcast_api wallet_bridge_
 ```
 
 ```bash
-docker compose restart pixagram
-docker compose logs pixagram | grep 'Wallet bridge api'
+docker compose restart pixacore
+docker compose logs pixacore | grep 'Wallet bridge api'
 ```
 
 Expected output, among other lines: `Wallet bridge api initialized. Missing plugins: account_history_api account_by_key_api market_history_api`. The wallet works without those three; only commands that need history, key lookups or the market fail. Adding this plugin needs no replay.
@@ -124,7 +124,7 @@ Expected output, among other lines: `Wallet bridge api initialized. Missing plug
 **2. Start the wallet inside the node's container,** where the node's websocket listens on port 8090:
 
 ```bash
-docker compose exec pixagram /home/hived/bin/cli_wallet -s ws://127.0.0.1:8090 -w /tmp/wallet.json
+docker compose exec pixacore /home/hived/bin/cli_wallet -s ws://127.0.0.1:8090 -w /tmp/wallet.json
 ```
 
 The wallet file lives in the container's `/tmp` and disappears when the container is recreated. Import the key you need for the session, use it, and `exit`.
@@ -133,10 +133,21 @@ The wallet file lives in the container's `/tmp` and disappears when the containe
 new >>> get_witness your-account
 ```
 
-The wallet speaks to hived directly, so it uses **Hive's names**: commands such as `convert_hbd`, fields such as `hbd_interest_rate`, `hbd_amount` and `reward_hbd`. Amounts are written with Pixa's symbols: `"1.000 PIXA"`, `"1.000 PXS"`. Every command that ends in `bool broadcast` signs, and broadcasts only when that last argument is `true`.
+The wallet speaks to hived directly, so with a 1.30 image it uses **Hive's names**: commands such as `convert_hbd`, fields such as `hbd_interest_rate`, `hbd_amount` and `reward_hbd`. Amounts are written with Pixa's symbols: `"1.000 PIXA"`, `"1.000 PXS"`.
+
+### Names in release 1.31.1
+
+From release 1.31 the node and its wallet use Pixa's names. The wallet in `pixarex/pixacore:1.31.1` starts the same way, with that image name in the `docker run` line, and differs in three points:
+
+- **Commands.** `convert_pxs`, `convert_pixa_with_collateral` and `estimate_pixa_collateral` are the commands; `convert_hbd`, `convert_hive_with_collateral` and `estimate_hive_collateral` remain as aliases, so existing scripts keep working.
+- **Fields.** Operations print `pxs_interest_rate`, `pxs_amount`, `reward_pxs` and the other renamed fields ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
+- **No NFT commands.** The wallet cannot mint or buy; send `nft_operation` with a library ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
+
+Inside a node set up from the `witness` repository at 1.31.1, the node's service is `pixacore`, as the commands above write it; up to 1.30.1 it was `pixagram`. Every command that ends in `bool broadcast` signs, and broadcasts only when that last argument is `true`.
 
 ## Sources
 
 - **Wallet source,** commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443): online-only signing in [`libraries/wallet/wallet.cpp:183-186`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/wallet/wallet.cpp#L183-L186) and [530-533](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/wallet/wallet.cpp#L530-L533); the plugin's requirements in [`wallet_bridge_api_plugin.hpp:24-31`](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/plugins/apis/wallet_bridge_api/include/hive/plugins/wallet_bridge_api/wallet_bridge_api_plugin.hpp#L24-L31).
+- **Release 1.31.1:** the wallet's commands in [`wallet.hpp:1024-1071`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/wallet/include/hive/wallet/wallet.hpp#L1024-L1071) of `pixagram-blockchain/pixacore`; the image's build runs `cli_wallet --help` in `pixarex/pixacore:1.31.1`. No command of this page was run again with it.
 - **Image:** `pixadock/pixagram:1.30.0`, revision `d986a23`, pushed 2026-10-07; its entrypoint starts hived with the websocket on `WS_PORT`, 8090 by default. The wallet code is unchanged from 1.29.0.
 - **Tests on 2026-10-05** with the 1.29.0 image, and the start-up and `about` with 1.30.0 on 2026-10-08: every command above, offline; `get_private_key_from_password` compared with dpixa's `PrivateKey.fromLogin`; `serialize_transaction` compared with `condenser_api.get_transaction_hex` on `api.pixagram.com`; the online wallet connected to a local 1.29.0 node with `wallet_bridge_api`; `wallet_bridge_api` and websocket upgrades tried on all six public nodes.

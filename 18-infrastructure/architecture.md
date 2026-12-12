@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status: Live.** The network as run on 2026-10-08: the `pixagram-node` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions, witnesses and the price feed as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. Hostnames of the operator's private services are not published here.
+> **Status: Live.** The network as run on 2026-10-08: the `pixagram-node` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions, witnesses and the price feed as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran. Hostnames of the operator's private services are not published here.
 
 This page draws the whole network from a reader's browser down to the witnesses, names every program in the path and who runs it, and follows the data through them. [Chain Architecture](../09-developers/chain-architecture.md) explains the same parts from a developer's seat; [Run a Node](../10-node-operators/run-a-node.md) and [Run an API Node](../10-node-operators/run-an-api-node.md) say how to run them. This page is about how they are deployed today.
 
@@ -124,7 +124,7 @@ Recorded so that the planned pages of this section start from the facts.
 |---|---|---|
 | Public API nodes | about 15, run by witnesses and companies, several behind load balancers | 6, one machine each |
 | Witness nodes | 20 elected plus a backup slot, with most witnesses running backup nodes | 20 elected plus the timeshare slot: 21 scheduled on 2026-11-03, 8 on 2026-10-08 |
-| Social indexer | Hivemind on HAF | the same, one per API node |
+| Social indexer | Hivemind on HAF | the same, one per API node; Pixamind from release 1.31.1 |
 | Account creation for newcomers | front ends' own services and faucets | the operator's account service |
 | Image hosting | front ends' own services | Arweave through the operator's upload service |
 

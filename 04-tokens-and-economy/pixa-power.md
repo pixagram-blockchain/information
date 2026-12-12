@@ -55,7 +55,7 @@ Delegation lends Pixa Power to another account without giving it away.
 - **The borrower gets** voting mana and Resource Credits.
 - **You keep** ownership, and your governance weight still counts the stake as yours.
 - **Minimum:** a new delegation must be at least about 6.67 VESTS (a third of the account creation fee in VESTS).
-- **Return:** when you reduce or remove a delegation, the borrower loses it at once and you get it back after **5 days**.
+- **Return:** when you reduce or remove a delegation, the borrower loses it at once and you get it back after **5 days**. From hardfork 31, dated 2026-12-21, it takes **7 days**; a delegation removed before the hardfork keeps its return date ([hardfork 31](../07-governance/hardfork-31.md#the-voting-bar)).
 - **Restrictions:** you can lend only stake you own, not stake you borrowed, and not stake being powered down. You can lend no more than your current voting mana, so stake whose mana you have just spent on votes must recharge first.
 
 Delegation is how the app gives new accounts their first Resource Credits. On 2026-10-05, 7.03 million VESTS (7.5% of all stake) were lent from 9 accounts to 51.
@@ -76,7 +76,7 @@ No account had made this request on 2026-10-05.
 |---|---|---|
 | Power-down | 13 weekly instalments | same |
 | Delayed governance weight | 30 days (Hive, since 2020) | same |
-| Delegation return | 5 days | same |
+| Delegation return | 5 days | same; 7 days from hardfork 31 |
 | Reward for holding stake | 15% of issuance | none |
 | VESTS per liquid token | about 1,608 on Hive, falling | about 1, flat |
 

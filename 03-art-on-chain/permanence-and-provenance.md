@@ -86,7 +86,7 @@ The record also holds:
 - **A royalty percentage**, 5% by default.
 - **Governing-law fields:** a jurisdiction, a court and arbitration terms.
 
-**Who enforces the licence.** The licence is a statement of the author's terms, recorded publicly with the work. The chain does not enforce it. In particular, no royalty is collected anywhere today, because there is no marketplace yet ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). Enforcing it is a matter for the law of the jurisdiction the author names. The governing-law fields are empty by default, and most artworks published so far leave them empty.
+**Who enforces the licence.** The licence is a statement of the author's terms, recorded publicly with the work. The chain does not enforce it. In particular, the royalty percentage in this record is collected nowhere. From hardfork 31, dated 2026-12-21, the chain pays a royalty on the sales of a minted artwork, but it is the royalty the author sets at minting, with the licence text supplied then; the chain does not read this record ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#minting)). Enforcing it is a matter for the law of the jurisdiction the author names. The governing-law fields are empty by default, and most artworks published so far leave them empty.
 
 ## Inherited → changed
 

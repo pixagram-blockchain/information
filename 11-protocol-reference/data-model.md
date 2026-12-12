@@ -1,6 +1,6 @@
 # Data Model
 
-> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08.
+> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08. Release 1.31.1 and hardfork 31 (2026-12-21) add NFT records to the state, rename 16 operation fields and replace Hivemind with Pixamind ([from release 1.31](#from-release-131)); the rest of the page describes 1.30.
 
 The Pixa chain stores one thing: blocks. Everything else, from an account's balance to a trending feed, is computed from them by some program, and each program keeps its own tables. This page lays out the three layers: the **canonical** data in the blocks, the **derived** state that hived, HAF and Hivemind compute from it, and the **application-only** data that exists in the Pixagram app's conventions and in a user's browser. It names the objects and fields a developer meets and says where each one lives, so that nobody mistakes an app convention for a rule of the chain.
 
@@ -125,6 +125,14 @@ hived keeps the current state in `shared_memory.bin` as indexed objects ([Chain 
 | Accounts (`hive_accounts`): follower counts, `posting_json_metadata` reduced to a `profile`; reputation read from a separate tracker | Hivemind's reputation tracker does not run on the public nodes, so every account's reputation comes back as the raw 0 from `condenser_api.get_account_reputations` and as 25, the bottom of Hivemind's display scale, from `bridge.get_profile` and in post lists; hived's `reputation_api` gives the real figure. The `profile` keeps `name` (20 characters), `about` (160), `location` (30) and `website` (dropped above 100), and keeps `profile_image` only when it is an `http(s)://` address of at most 1,024 characters, so the app's data-URI pictures come back empty from Hivemind ([Account Settings](../14-product/account-settings.md#your-profile)). |
 
 `bridge.get_post`, `bridge.get_ranked_posts`, `bridge.get_account_posts` and `bridge.get_discussion` return Hivemind's post shape, and so does `condenser_api.get_content`, which hived no longer serves and the gateway routes to Hivemind: every post a program reads from the public nodes is Hivemind's copy.
+
+## From release 1.31
+
+- **The state gains NFT records**, from hardfork 31. One `nft_object` per minted post holds the number of copies, the royalty, the SHA-256 and the length of the licence text, and the offer of the reserve. A copy gets an `nft_edition_object`, with its owner and its offer, only once it is first offered or first leaves its author; until then it is its author's. The licence text itself stays in the mint operation, in the block ([Operations Reference](operations-reference.md#nfts)).
+- **The reward fund gains two values**: `author_reward_ceiling` and the histogram of recent votes it is read from ([Chain Parameters](../21-reference/chain-parameters.md#from-hardfork-31)). The global properties gain `voting_mana_regeneration_seconds`.
+- **"A post is a post" gains one exception.** The chain still knows no artwork, licence record or deletion. From hardfork 31 it does know which posts are minted, and refuses to edit or delete those.
+- **Operation fields carry Pixa's names** as a 1.31 node writes them, and Hive's as a 1.30 node wrote them. HAF stores the JSON the node wrote when it synced the block, so a database kept through the upgrade holds both ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
+- **Pixamind takes Hivemind's place** as the derived layer. It keeps Hivemind's tables under the same schema names and adds its own under `pixamind`, among them the NFTs (`pixamind.nfts`, `pixamind.nft_editions`, `pixamind.nft_events`). Its vote `rshares` are the chain's for every block once a node has synced anew, and it follows irreversible blocks only.
 
 ## Application-only: what the Pixagram app defines
 

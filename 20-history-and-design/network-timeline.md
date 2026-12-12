@@ -1,6 +1,6 @@
 # Network Timeline
 
-> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-11-03.
+> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-12-12.
 
 Every dated fact about the Pixa network in one place: what happened, when, and where the date comes from. Each entry is a block timestamp, a commit, a release or a document, so it can be checked. Events that are only planned are on the [Roadmap](../01-start-here/roadmap.md); the Steem and Hive history that leads up to genesis is on [From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md).
 
@@ -65,6 +65,20 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-10-30 11:55 | | The `witness` repository moves to `pixarex/bigmac-feed:v1.3.0` and drops the 0.12 USD placeholder | [`witness` commit `704a68f`](https://github.com/pixagram-blockchain/witness/commit/704a68f8225ba768226dea3495095e9b9cc0bd1c) |
 | 2026-11-02 16:21 to 2026-11-03 08:27 | | Six witnesses move from the placeholder or the last trade to readings of the order book | `feed_publish` in `condenser_api.get_account_history` |
 | 2026-11-03 08:52 | 1,722,911 | 21 witnesses scheduled, all on 1.30.1. Their feeds take ten values, from 31.731 to 70.792 PIXA per PXS; seven are still the placeholder, and the median, 51.000, rests on placeholder values | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
+
+## 2026-12: hardfork 31 is released
+
+| Date (UTC) | Block | Event | Source |
+|---|---|---|---|
+| 2026-11-24 14:38 | | The node's code moves to a new repository, `pixagram-blockchain/pixacore`, which names the PIXA and PXS fields after Pixa | [`pixacore` pull request 1](https://github.com/pixagram-blockchain/pixacore/pull/1) |
+| 2026-12-10 08:40 | | NFTs, the voting bar and the author reward curve, until then written as hardfork 32, are folded into hardfork 31 and dated 2026-12-21 12:00 | [`pixacore` pull request 5](https://github.com/pixagram-blockchain/pixacore/pull/5) |
+| 2026-12-10 09:47 | | Tag `v1.31.0`, commit `1d23b6e`, with binaries. Its full build, the one the Docker image makes, does not compile | [`pixacore` release](https://github.com/pixagram-blockchain/pixacore/releases/tag/v1.31.0) |
+| 2026-12-12 00:23 | | Tag `v1.31.1`, commit `75e1cf0`: 1.31.0 with the build fixed. HAF `v1.31.1` and Pixamind `v1.0.0`, the indexer that replaces Hivemind, are tagged in the same minute | [`pixacore`](https://github.com/pixagram-blockchain/pixacore/releases/tag/v1.31.1), [`haf`](https://github.com/pixagram-blockchain/haf/releases/tag/v1.31.1) and [`pixamind`](https://github.com/pixagram-blockchain/pixamind/releases/tag/v1.0.0) releases |
+| 2026-12-12 00:25 to 01:14 | | The images `pixarex/pixamind:1.0.0`, `pixarex/pixacore:1.31.1` and `pixarex/haf:1.31.1` are published. They are named after their repositories, under `pixarex` on Docker Hub; the images up to 1.30.1 were `pixadock/pixagram`, `pixadock/pixagram-haf` and `pixadock/hivemind` | Docker Hub, `hub.docker.com/v2/repositories/pixarex/…/tags` |
+| 2026-12-12 09:11 | | The `witness` and `pixagram-node` repositories move to the 1.31.1 images, and their services take the names `pixacore`, `haf` and `pixamind` | [`witness` commit `c709729`](https://github.com/pixagram-blockchain/witness/commit/c709729), [`pixagram-node` commit `669f60a`](https://github.com/pixagram-blockchain/pixagram-node/commit/669f60a) |
+| 2026-12-12 09:57 | 2,847,222 | 21 witnesses scheduled, all on 1.30.1; 17 have to run 1.31 for hardfork 31 to apply | `condenser_api.get_witness_schedule` |
+
+Hardfork 31 itself is planned, not past: it is on the [Roadmap](../01-start-here/roadmap.md#planned-2026-12-21) and on [Hardfork 31](../07-governance/hardfork-31.md) until it applies.
 
 ## Figures over time
 

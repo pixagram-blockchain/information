@@ -105,7 +105,7 @@ Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day
 | 2026-10-15 | Release 1.30.1 merges Hive's release 1.28.8. It changes no consensus rule in force on Pixa, so 1.30.0 and 1.30.1 nodes run side by side. |
 | 2026-11-03 | 21 witnesses are scheduled, the most a round allows: 20 elected and 1 in the shared slot. All 21 run 1.30.1. |
 
-**Pixa's hardfork numbers are its own.** Hardforks 29 and 30 were written for Pixa. Hive's own hardfork 29, which ships in Hive 1.28.8, sits in Pixa's code as hardfork 31 and cannot activate until a later release schedules it ([merge notes](https://github.com/pixagram-blockchain/pixagram/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/doc/upstream-1.28.8-merge.md)).
+**Pixa's hardfork numbers are its own.** Hardforks 29 and 30 were written for Pixa. Hive's own hardfork 29, which ships in Hive 1.28.8, sits in Pixa's code as hardfork 31 ([merge notes](https://github.com/pixagram-blockchain/pixagram/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/doc/upstream-1.28.8-merge.md)). Release 1.31 schedules that hardfork for 2026-12-21 12:00 UTC and adds Pixa's own changes to it: NFTs, the voting bar and the author reward curve ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 **Pixa is a fork of the code, not of the chain.** Hive and Blurt each began from Steem's account balances. Pixa began from Hive's software and a new genesis:
 
@@ -149,7 +149,7 @@ Block production, the schedule and irreversibility are described on [Consensus a
 | Debt limits on the second unit | printing limited and a haircut from HF14 (2016) | printing stops at 20%, haircut above 30% (HF26, 2022) | same as Hive |
 | Interest | SBD interest set by witnesses | HBD interest on savings | none |
 | Artworks | Links in posts | Links in posts | Stored inside the post |
-| Commerce | Escrow operations from HF14 (2016); no marketplace | Escrow; marketplaces built by second-layer apps | Escrow on chain, not offered in the app; buying and selling artworks planned for 2027 |
+| Commerce | Escrow operations from HF14 (2016); no marketplace | Escrow; marketplaces built by second-layer apps | Escrow on chain, not offered in the app; NFTs minted and sold by the chain itself from hardfork 31 (2026-12-21) |
 
 Every Pixa value in this table, with its source, is on [Chain Parameters](../21-reference/chain-parameters.md).
 
@@ -167,7 +167,7 @@ The 2016 paper closed with what Steem would make possible, and Larimer's post of
 | No single entity can censor what is on chain | 2016 paper | The chain keeps every valid operation that witnesses include, and apps choose what to show; a majority of witnesses could refuse operations ([Censorship Resilience and Moderation](../02-social-layer/censorship-resilience-and-moderation.md)) | Inherited, within the limits of elected producers |
 | Attribution: a public, timestamped record of who posted what | 2016 paper | The chain records the account, the time and the exact bytes of each artwork; it does not prove who made the work ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md#provenance)) | Live, narrower than the 2016 claim |
 | Escrow for trade between strangers | Hardfork 14 (2016); the July 2025 edition | The escrow operations are on chain; the app does not offer them ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)) | On chain, not in the app |
-| A marketplace | Larimer's second phase | Buying and selling artworks in the protocol ([Roadmap](roadmap.md)) | Planned (2027) |
+| A marketplace | Larimer's second phase | Minting and selling artworks as NFTs in the protocol ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)) | Planned (2026-12-21) |
 | Sidechains, smart contracts and user-issued tokens | Larimer's third phase | None, and none on the roadmap ([The Plan Revisited](../20-history-and-design/the-plan-revisited.md)) | Not built |
 | A development fund allocated by stakeholders | Hardfork 21 (2019) | The Decentralized Pixa Fund: 15% of issuance, paid only to proposals that stakeholders approve ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md)) | Live |
 

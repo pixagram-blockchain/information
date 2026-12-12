@@ -1,6 +1,6 @@
 # Voting and Curation
 
-> **Status: Live.** Since hardfork 30 (2026-10-07) a full vote counts from 2.5 Pixa Power. The figures were read at block 977,074 on 2026-10-08 and move with the reward fund.
+> **Status: Live.** Since hardfork 30 (2026-10-07) a full vote counts from 2.5 Pixa Power. The figures were read at block 977,074 on 2026-10-08 and move with the reward fund. Hardfork 31, dated 2026-12-21 12:00 UTC, raises the cost of a full vote to 3% and slows the recharge ([from hardfork 31](#from-hardfork-31)); until it applies, the values below are in force.
 
 A vote on Pixa does two things. It tells the chain where part of each day's rewards should go, and it earns the voter a share of the rewards of posts they find early. This page explains what a vote costs and what it is worth, and what hardfork 30 changed for small accounts.
 
@@ -11,6 +11,22 @@ Every account has a bar of voting mana whose size equals its effective Pixa Powe
 - **The cost of a vote.** Since hardfork 28, a full-strength (100%) vote costs 2% of the *full* bar, however much is left. Fifty full votes empty a full bar, and a vote's strength does not shrink as the bar runs down. A 50% vote costs half as much.
 - **Recharge.** The bar refills by 20% of its size each day, so it fills from empty in 5 days. About 10 full votes a day keeps it steady.
 - **Downvotes** draw first on a separate pool, worth a quarter of the bar. They lower a post's payout and earn no curation reward.
+
+### From hardfork 31
+
+Hardfork 31 changes three values in the same block ([Hardfork 31](../07-governance/hardfork-31.md#the-voting-bar)):
+
+| | Until hardfork 31 | From hardfork 31 |
+|---|---|---|
+| A full-strength vote costs | 2% of the full bar | 3% |
+| The bar refills | 20% of its size a day, 5 days from empty | 15% a day, 6 days 16 hours from empty |
+| Full votes a day that keep it steady | about 10 | 5 |
+| Full votes that empty a full bar | 50 | 33 |
+| Stake you take back from a delegation returns after | 5 days | 7 days |
+
+A vote that spends 3% of the bar carries 1.5 times the rshares of one that spends 2%. In a day the bar gives back 15% of its size where it gave 20%, so an account that votes at full strength all day has a quarter less to spend, while an account that casts a few votes a day carries half as much again with each. The fund is shared by rshares, so weight moves from the accounts that vote on everything toward those that choose. The downvote pool stays a quarter of the bar and refills at the new rate; the dust deduction and the recharge of Resource Credits do not change.
+
+What a bar had refilled before the hardfork is kept: at the hardfork block the chain first brings every bar up to date at the old rate. An application reads the two values from `get_dynamic_global_properties`, as `vote_power_reserve_rate` (10 before, 5 after) and `voting_mana_regeneration_seconds` (576,000 after), and must not assume 2% and 5 days.
 
 ## From vote to rshares
 
@@ -93,7 +109,8 @@ Votes are accepted right up to payout. In the last 12 hours, though, each vote's
 
 | | Steem / Hive | Pixa |
 |---|---|---|
-| Vote cost | 2% of the full bar since Hive's HF28 | same |
+| Vote cost | 2% of the full bar since Hive's HF28 | same; 3% from hardfork 31 |
+| Recharge | 5 days | 5 days; 6 days 16 hours from hardfork 31 |
 | Curation share | 50% | 40% |
 | Curation curve | linear since Hive's HF25 | square-root shaped (convergent) |
 | Smallest full vote that counts | about 1.6 HP on Hive | more than 2.5 Pixa Power since HF30; 2,500 before |
@@ -101,6 +118,7 @@ Votes are accepted right up to payout. In the last 12 hours, though, each vote's
 
 ## Sources
 
+- **Hardfork 31**: the three values in [config.hpp:270-272](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L270-L272) of `pixagram-blockchain/pixacore` at tag `v1.31.1`, and the release notes, [`doc/hf31-nft-and-voting-bar.md`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/doc/hf31-nft-and-voting-bar.md).
 - **Vote**: [hive_evaluator_social.cpp:609-856](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_social.cpp#L609-L856), covering mana cost, dust deduction, late damping, curation weight and time windows; the hardfork-30 deduction, [hive_evaluator_social.cpp:710 at v1.30.0](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/hive_evaluator_social.cpp#L710) and [config.hpp:255-260](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/include/hive/protocol/config.hpp#L255-L260).
 - **Curves**: [reward.cpp:60-71](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/util/reward.cpp#L60-L71).
 - **Live chain**: `condenser_api.get_reward_fund ["post"]` and `condenser_api.get_accounts` for all 100 accounts, read on 2026-10-08; `database_api.get_comment_pending_payouts` and `condenser_api.get_active_votes` on 2026-10-05. The worked examples assume the fund's state stays unchanged until payout.

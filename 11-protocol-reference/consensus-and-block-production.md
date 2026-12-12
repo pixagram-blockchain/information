@@ -1,6 +1,6 @@
 # Consensus and Block Production
 
-> **Status: Live.** hived 1.30.1, under hardfork 30. On 2026-11-03 at block 1,722,917, 21 witnesses were scheduled out of 22 eligible, all running 1.30.1; every one of the last 128 slots had a block, and the last irreversible block was the head block. Last checked 2026-11-03.
+> **Status: Live.** hived 1.30.1, under hardfork 30. On 2026-11-03 at block 1,722,917, 21 witnesses were scheduled out of 22 eligible, all running 1.30.1; every one of the last 128 slots had a block, and the last irreversible block was the head block. Last checked 2026-11-03. Release 1.31 schedules hardfork 31 for 2026-12-21 12:00 UTC ([Hardfork 31](../07-governance/hardfork-31.md)); on 2026-12-12 at block 2,847,222 all 21 scheduled witnesses still ran 1.30.1.
 
 This page specifies how the Pixa chain agrees on a single history: which witness may sign each 3-second slot, what a node checks before it accepts a block, how it chooses between competing blocks, when a block becomes irreversible, and how a hardfork is switched on. It is written for node operators and developers who need the rules as the code applies them. Elections, voters and pay are on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md), the constants on [Chain Parameters](../21-reference/chain-parameters.md#blocks-and-witnesses), and the path of a single transaction on [Transaction Lifecycle](transaction-lifecycle.md).
 
@@ -164,7 +164,9 @@ The governance side is on [Protocol Upgrades](../07-governance/protocol-upgrades
 4. **Activation.** Once a quorum votes for the same version and time, the chain records it as `next_hardfork`. The hardfork applies in the first block whose timestamp is at or after that time ([database_hardfork.cpp:126-149][hfk-126]). If support falls below the quorum first, the next hardfork reverts to the current one ([witness_schedule.cpp:396-438][ws-396]).
 5. **Refusal.** From then on, a block from a witness that reports an older version is invalid ([database.cpp:2368-2378][db-2368]).
 
-**Numbering.** Pixa's own hardforks are 29 and 30. Upstream Hive 1.28.8, merged into 1.30.1, brings a different hardfork 29; its features are compiled as hardfork 31, which the mainnet build cannot activate (`HIVE_NUM_HARDFORKS` is 30) ([0-preamble.hf:15-22][pre-15], [1_31.hf:1-34][hf31]). A guard written for hardfork 30 stopped witness votes from bringing it forward of its compiled time ([database_hardfork.cpp:126-149][hfk-126]).
+**Numbering.** Pixa's own hardforks are 29 and 30. Upstream Hive 1.28.8, merged into 1.30.1, brings a different hardfork 29; its features are compiled as hardfork 31, which the mainnet build of 1.30.1 cannot activate (`HIVE_NUM_HARDFORKS` is 30) ([0-preamble.hf:15-22][pre-15], [1_31.hf:1-34][hf31]). Release 1.31 raises that number to 31, dates the hardfork 2026-12-21 12:00 UTC and adds Pixa's own changes to it: NFTs, the voting bar and the author reward curve ([1_31.hf at `v1.31.1`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/hardfork.d/1_31.hf), [Hardfork 31](../07-governance/hardfork-31.md)). A guard written for hardfork 30 stopped witness votes from bringing it forward of its compiled time ([database_hardfork.cpp:126-149][hfk-126]).
+
+**On 2026-12-12** hardfork 31 was not yet pending on the chain: it becomes `next_hardfork` once 17 of the 21 scheduled witnesses run 1.31 and vote for it, and none did (`condenser_api.get_witness_schedule`: majority version 1.30.1, 17 required).
 
 **On 2026-11-03** no hardfork was pending: `next_hardfork` was 1.30.0, the current version (`database_api.get_hardfork_properties`). Of the 21 scheduled witnesses, 8 still carried their vote for 1.30.0 at 2026-10-07 12:00; the 13 registered after hardfork 30 carried the default vote, 0.0.0, which the tally ignores.
 
@@ -251,7 +253,7 @@ The share of empty slots since genesis is `current_aslot` minus `head_block_numb
 | Witness that stops producing | Steem HF14 to HF20: signing key removed after a day | never removed |
 | Pay per block | 21 blocks' worth per round; the timeshare slot weighs 5 | same with 21 scheduled; with fewer, the nominal share since HF30 |
 | Transaction signatures in P2P blocks, on nodes that do not produce | not checked unless `p2p-force-validate` | same |
-| Upstream Hive's HF29 | Hive 1.28.8 | compiled as HF31, not activatable on mainnet |
+| Upstream Hive's HF29 | Hive 1.28.8 | compiled as HF31; not activatable in 1.30.1, and part of Pixa's hardfork 31 from release 1.31, dated 2026-12-21 |
 
 ## Sources
 

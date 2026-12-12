@@ -1,6 +1,6 @@
 # JSON-RPC Surface
 
-> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08.
+> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Nodes move to release 1.31.1 before hardfork 31 (2026-12-21); such a node serves Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). On 2026-12-12 `api.pixagram.com` still ran 1.30.1.
 
 The Pixa chain's API is Hive's JSON-RPC over HTTPS, so Hive's method documentation at [developers.hive.io](https://developers.hive.io/) applies with PIXA for HIVE and PXS for HBD. This page records what the public nodes actually serve: the endpoints, the namespaces and methods, how a call is routed, batches, limits, errors, the field renames, and what is not served. [Differences from Hive](../09-developers/differences-from-hive.md) explains the differences for a programmer; [Developer Quickstart](../09-developers/developer-quickstart.md) shows first calls.
 
@@ -64,6 +64,51 @@ curl -s https://api.pixagram.com -H 'Content-Type: application/json' \
 | `tags_api` | 11 | `get_discussion`, `get_content_replies` and the `get_discussions_by_*` and `_discussions_by_payout` family |
 
 Hivemind also implements `database_api.find_comments`, `find_votes` and `list_votes`, `hive.get_info`, `hive.db_head_state` and a `search-api.find_text`, but the public nodes' gateway does not route any of them to it ([What is not served](#what-is-not-served)). Its dispatcher also names `condenser_api.get_state` and `get_account_votes`, only to answer that they are not supported.
+
+## From release 1.31.1
+
+A node set up from the `pixagram-node` repository at release 1.31.1 runs Pixamind 1.0.0 where the tables above say Hivemind. Pixamind serves Hivemind's 66 methods with the same parameters and results, and the gateway routes further calls to it. What follows was read from the gateway's configuration and from Pixamind's code, and the calls marked ✓ were answered through the gateway by the repository's stack check on 2026-12-12. No public node ran it on that day: `api.pixagram.com` answered `Could not find API pixamind_api`.
+
+| Namespace | Methods | What for |
+|---|---|---|
+| `pixamind_api` | `get_info` ✓, `get_metrics`, `get_events` | What the node runs and how far it has indexed; the indexer's health; the event outbox, when the operator has switched it on |
+| `pixamind_content` | `get_content_metadata`, `get_post_history` | A post's metadata, with its NFT summary when it is minted; every version of a post or comment |
+| `pixamind_graph` | `get_mutual_follows`, `get_relationships` | Follow relations between accounts |
+| `pixamind_feed` | `get_promoted_posts`, `get_promotions` | The promoted feed |
+| `pixamind_nft` | `get_nfts`, `list_editions`, `list_created`, `list_owned`, `list_market` ✓, `get_history`, `get_license` | The NFTs ([below](#nfts)) |
+| `database_api` (three names routed by the gateway) | `find_comments` ✓, `find_votes`, `list_votes` | Comments and votes, which hived's own `database_api` no longer holds |
+
+Three more things change for a client:
+
+- **Every post carries two more fields**, `nft_minted` and `promoted`.
+- **The social API follows irreversible blocks.** A post or a vote appears once its block is irreversible, a block or two after it is produced.
+- **`bridge.get_ranked_posts` accepts `sort: "promoted"`**, and `condenser_api.get_discussions_by_promoted`, which failed on Hivemind, answers again.
+
+### NFTs
+
+NFTs exist from hardfork 31 ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). Two programs answer for them. An NFT is written `@author/permlink/0`, and its copy *N* `@author/permlink/N`.
+
+| Served by | Method | Returns |
+|---|---|---|
+| hived, `database_api` | `get_nft_params` | The limits and the mint fee per copy in force at the head block |
+| hived, `database_api` | `find_nfts` | Up to 100 NFTs or copies by id |
+| hived, `database_api` | `list_nfts` | The NFTs an account minted |
+| hived, `database_api` | `list_nft_editions` | The copies of an NFT in number order, or the copies an account owns |
+| Pixamind, `pixamind_nft` | `get_nfts` | An NFT with its terms and market summary, or one copy; at most 100 ids |
+| Pixamind, `pixamind_nft` | `list_editions` | The copies of one NFT, by number or cheapest first |
+| Pixamind, `pixamind_nft` | `list_created`, `list_owned` | What an account minted, and what it holds |
+| Pixamind, `pixamind_nft` | `list_market` | What can be bought now, most recent or cheapest first |
+| Pixamind, `pixamind_nft` | `get_history` | Mint, offers, sales, gifts and burns of an NFT, a copy or an account |
+| Pixamind, `pixamind_nft` | `get_license` | The full licence text with its size and SHA-256 |
+
+- **Lists** take at most 100 entries a call (`get_history` 1,000) and return `next_start` and `has_more`; pass `next_start` back as `start`.
+- **Dates.** hived writes an offer with no end date as `1969-12-31T23:59:59`; Pixamind leaves `expiration` out of such an offer and gives real dates otherwise.
+- **What is on sale** is judged against the time of the head block, not the clock of the server.
+
+```bash
+curl -s https://api.example.com -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"pixamind_nft.list_market","params":{"sort":"recent","limit":10},"id":1}'
+```
 
 ## Routing
 
@@ -170,6 +215,8 @@ Three things a program must know when it reads social data from the public nodes
 | Field names | Hive's | Pixa's through the gateway, Hive's from hived |
 
 ## Sources
+
+- **Release 1.31.1:** the gateway's routes in [`jussi/nginx.conf`](https://github.com/pixagram-blockchain/pixagram-node/blob/669f60a117d6c78652d55ca86902c5643b91f23c/jussi/nginx.conf) of `pixagram-node` at commit `669f60a`; Pixamind's methods in [`docs/pixamind/API.md`](https://github.com/pixagram-blockchain/pixamind/blob/42507df/docs/pixamind/API.md) and [`docs/pixamind/NFT.md`](https://github.com/pixagram-blockchain/pixamind/blob/42507df/docs/pixamind/NFT.md) of `pixagram-blockchain/pixamind` at release 1.0.0; hived's NFT methods in [`database_api.hpp:119-138`](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/plugins/apis/database_api/include/hive/plugins/database_api/database_api.hpp#L119-L138) of `pixacore` at tag `v1.31.1`; the calls marked ✓ in the [stack check](https://github.com/pixagram-blockchain/pixagram-node/blob/669f60a117d6c78652d55ca86902c5643b91f23c/.github/scripts/stack-check.sh) of `pixagram-node`.
 
 - **Gateway:** [`jussi/nginx.conf`][nginx] at commit `4a271e8`: Hivemind namespaces and the 23 methods at lines 18-51, request renames 63-85, response renames 87-117, the server block 157-245; [`ssl-proxy/Caddyfile`][caddy].
 - **hived** at tag [`v1.30.0`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177): the plugins an API node loads, [Run an API Node](../10-node-operators/run-an-api-node.md#sources); the shipped OpenAPI document, [`libraries/plugins/apis/documentation/openapi.json`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/plugins/apis/documentation/openapi.json).
