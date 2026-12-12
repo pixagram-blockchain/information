@@ -57,7 +57,7 @@ The release compiles in the activation time, and a node applies the hardfork onl
 - **Owner-key history is recorded**, so that account recovery can undo an owner-key change made after 2026-10-07 12:00 UTC ([Keys and Recovery](../08-guides/keys-and-recovery.md)).
 - **A witness needs approval from 1% of all stake to be scheduled** ([Witnesses and DPoS](witnesses-and-dpos.md#how-witnesses-are-elected)).
 
-The release notes, [`doc/hf30-security-upgrade.md`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/doc/hf30-security-upgrade.md), describe the changes and the review that preceded them; this page keeps to what a user of the chain sees.
+The release notes, [`doc/hf30-security-upgrade.md`](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/doc/hf30-security-upgrade.md), describe the changes and the review that preceded them; this page keeps to what a user of the chain sees.
 
 ## 1.30.1, a release without a hardfork
 
@@ -84,7 +84,7 @@ Hardforks 1 to 28 are Hive's, with Pixa's own settings built in, such as its iss
 
 | Who | Part |
 |---|---|
-| Pixagram SA | Develops the code and publishes releases at [github.com/pixagram-blockchain/pixacore](https://github.com/pixagram-blockchain/pixacore), and up to 1.30.1 at [github.com/pixagram-blockchain/pixagram](https://github.com/pixagram-blockchain/pixagram) |
+| Pixagram SA | Develops the code and publishes releases at [github.com/pixagram-blockchain/pixacore](https://github.com/pixagram-blockchain/pixacore) |
 | Anyone | Can read the code, report issues and propose changes there |
 | Witnesses | Decide whether to run a release and vote for its hardfork |
 | Stakeholders | Elect the witnesses, and can vote out a witness that runs a change they oppose |
@@ -115,10 +115,10 @@ rpc condenser_api.get_witness_schedule '[]'        # hardfork_required_witnesses
 ## Sources
 
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §III.2.
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
-  - activation: [database_hardfork.cpp:117-147](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_hardfork.cpp#L117-L147)
-  - hardfork 29: [database_hardfork.cpp:525-561](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_hardfork.cpp#L525-L561) and [1_29.hf](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hardfork.d/1_29.hf)
-- **Code**, at tag [`v1.30.0`](https://github.com/pixagram-blockchain/pixagram/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177): [1_30.hf](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/hardfork.d/1_30.hf), the constants in [config.hpp:255-282](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/include/hive/protocol/config.hpp#L255-L282), and [`doc/hf30-security-upgrade.md`](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/doc/hf30-security-upgrade.md).
-- **Code**, at tag [`v1.30.1`](https://github.com/pixagram-blockchain/pixagram/tree/7191f1848957d2378691b2cff8a84a37e4c71ad9): [config.hpp](https://github.com/pixagram-blockchain/pixagram/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/libraries/protocol/include/hive/protocol/config.hpp), compared with `v1.30.0`; the upgrade notes in the `witness` repository's [README](https://github.com/pixagram-blockchain/witness/blob/fd14ef42a27d793577f52b02e963b0e7182da19d/README.md#upgrading-to-1301) at commit `fd14ef4`.
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
+  - activation: [database_hardfork.cpp:117-147](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_hardfork.cpp#L117-L147)
+  - hardfork 29: [database_hardfork.cpp:525-561](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_hardfork.cpp#L525-L561) and [1_29.hf](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hardfork.d/1_29.hf)
+- **Code**, at tag [`v1.30.0`](https://github.com/pixagram-blockchain/pixacore/tree/746118eb3b87dcca768b72fa262ad2aa63e1f177): [1_30.hf](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/hardfork.d/1_30.hf), the constants in [config.hpp:255-282](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/include/hive/protocol/config.hpp#L255-L282), and [`doc/hf30-security-upgrade.md`](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/doc/hf30-security-upgrade.md).
+- **Code**, at tag [`v1.30.1`](https://github.com/pixagram-blockchain/pixacore/tree/7191f1848957d2378691b2cff8a84a37e4c71ad9): [config.hpp](https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/libraries/protocol/include/hive/protocol/config.hpp), compared with `v1.30.0`; the upgrade notes in the `witness` repository's [README](https://github.com/pixagram-blockchain/witness/blob/fd14ef42a27d793577f52b02e963b0e7182da19d/README.md#upgrading-to-1301) at commit `fd14ef4`.
 - **Code**, at tag [`v1.31.1`](https://github.com/pixagram-blockchain/pixacore/tree/75e1cf0221289ecafad04ded7d7d94322ac9c780) of `pixagram-blockchain/pixacore`: [1_31.hf](https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/hardfork.d/1_31.hf).
 - **Live chain**: `condenser_api.get_block_header` for blocks 342,000, 402,205 and 949,330; `condenser_api.get_ops_in_block` for block 402,315, the first author reward; `block_api.get_block_range` over blocks 900,000 to 949,330 for the witnesses' `hardfork_version_vote` extensions.

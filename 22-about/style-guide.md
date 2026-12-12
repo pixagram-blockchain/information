@@ -32,7 +32,7 @@ Two to four sentences: what this page answers, and for whom.
 
 ## Sources
 
-- Code: [config.hpp:59](https://github.com/pixagram-blockchain/pixagram/blob/<commit>/…#L59)
+- Code: [config.hpp:59](https://github.com/pixagram-blockchain/pixacore/blob/<commit>/…#L59)
 - Hive whitepaper (2020), §II.2 "Resource Credits"
 ```
 
@@ -99,6 +99,7 @@ These appear in older posts, articles and documentation. Do not reuse them. When
 | pixagram.io | pixagram.com, pixa.org | The domains changed. |
 | pixagram.dev as an API endpoint | `api.pixagram.com` or another public node | It no longer serves an API. |
 | Pixa Operations S.A. | Pixa Rex S.A. | Pixa Rex S.A. replaced it as operator. |
+| Links to the repositories `pixagram`, `hivemind` and `dpixa` of `pixagram-blockchain` | `pixacore`, `pixamind`, `pixaclient` | The code moved in 2026-11. The new repositories hold the earlier commits, so a permalink keeps its commit and changes only the repository's name. |
 | `pixa.ico`, "ICO pool", "ICO" | `pixa.rex`; "token generation event (TGE)" | The account name never shipped, and "ICO" presents tokens as an investment offering. |
 | Pixagram AG | Pixagram SA | The company presents itself publicly as Pixagram SA. |
 | PixaFlat, PixaSupra | Pixa Supra (PXS) | The unit has one name. |

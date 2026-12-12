@@ -115,8 +115,8 @@ This follows the first of the [Design Principles](../01-start-here/design-princi
 
 - [Steem whitepaper](https://steem.com/steem-whitepaper.pdf): "Allocation & Supply" and "Impact of Token Creation Rate".
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §II.4.
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
-  - issuance, its base, its split and witness pay: [database.cpp:1725-1800](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L1725-L1800); the hardfork-30 witness pay and fund share, [database.cpp:1803-1839 at v1.30.0](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L1803-L1839) and [dhf_funding.hpp](https://github.com/pixagram-blockchain/pixagram/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/util/dhf_funding.hpp)
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443):
+  - issuance, its base, its split and witness pay: [database.cpp:1725-1800](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L1725-L1800); the hardfork-30 witness pay and fund share, [database.cpp:1803-1839 at v1.30.0](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L1803-L1839) and [dhf_funding.hpp](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/include/hive/chain/util/dhf_funding.hpp)
   - every constant: [Chain Parameters](../21-reference/chain-parameters.md#issuance)
 - **Live chain**:
   - supply and the issuance split: `condenser_api.get_dynamic_global_properties` at block 979,298 (2026-10-08) and 895,415 (2026-10-05); `producer_reward` operations before and after block 949,330

@@ -49,7 +49,7 @@ Open an issue in this repository. Name the page and the sentence, and say what t
 
 Do not open an issue or a pull request, and do not post it in a portal, including the app's Security and Bug Reports portals, or in a chat.
 
-1. Go to the repository where the problem lies: [pixagram-blockchain/pixagram](https://github.com/pixagram-blockchain/pixagram) for the chain, [pixagram-blockchain/pixagram-ui-dev](https://github.com/pixagram-blockchain/pixagram-ui-dev) for the app, or this one for the documentation.
+1. Go to the repository where the problem lies: [pixagram-blockchain/pixacore](https://github.com/pixagram-blockchain/pixacore) for the chain, [pixagram-blockchain/pixagram-ui-dev](https://github.com/pixagram-blockchain/pixagram-ui-dev) for the app, or this one for the documentation.
 2. Open its **Security** tab and choose **Report a vulnerability**. The report is visible only to you and the maintainers.
 3. Describe the problem: the component and the commit or version, the steps to reproduce it, and what an attacker could do. Reproduce it on your own node if you can ([Run a Node](../10-node-operators/run-a-node.md)), never against other people's accounts.
 

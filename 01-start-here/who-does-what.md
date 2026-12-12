@@ -45,7 +45,7 @@ Pixa Rex S.A. replaced Pixa Operations S.A. as operator in August 2026. The chai
 
 ## Sources
 
-- The operator account and the treasury name in the chain's code: [config.hpp:483-485](https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L483-L485).
+- The operator account and the treasury name in the chain's code: [config.hpp:483-485](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/config.hpp#L483-L485).
 - Pixagram SA, Zug: the organisation profile at [github.com/pixagram-blockchain](https://github.com/pixagram-blockchain); the register number from the Swiss commercial register, as shown by [Moneyhouse](https://www.moneyhouse.ch/en/company/pixagram-ag-1298024171) (registered as Pixagram AG, Pixagram SA and Pixagram Ltd). <!-- retired-ok -->
 - Witnesses and the hardfork quorum: `condenser_api.get_witness_schedule`, read on 2026-10-05.
 - Proposal 1 and the return proposal: `database_api.list_proposals`, read on 2026-10-05.

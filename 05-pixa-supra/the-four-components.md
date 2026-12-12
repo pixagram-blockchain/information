@@ -98,5 +98,5 @@ The totals since genesis are on [Supply, Inflation and Yield](../04-tokens-and-e
 ## Sources
 
 - **PXS design notes** (Pixagram, June 2026), Part IV and Annex A.
-- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443): the references are on [Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md#sources) and [Oracle and Price Feed](oracle-and-price-feed.md#sources).
+- **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443): the references are on [Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md#sources) and [Oracle and Price Feed](oracle-and-price-feed.md#sources).
 - **Live values,** read on 2026-10-06: `condenser_api.get_dynamic_global_properties` at block 917,250; `condenser_api.get_accounts` for `pixa.rex` and `pixa.team` at block 916,161.

@@ -98,10 +98,10 @@ The app has proposals to the [Decentralized Pixa Fund](../07-governance/decentra
 
 ## Sources
 
-- **Hivemind**, commit [`5765e21`](https://github.com/pixagram-blockchain/hivemind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a):
-  - roles and types: [`community.py:22-36`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/indexer/community.py#L22-L36); the name pattern: [`community.py:119-129`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/indexer/community.py#L119-L129)
-  - who may post: [`hive_post_operations.sql:51-100`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/hive_post_operations.sql#L51-L100)
-  - settings, which only admins may change: [`community.sql:476-512`](https://github.com/pixagram-blockchain/hivemind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/community.sql#L476-L512)
+- **Hivemind**, commit [`5765e21`](https://github.com/pixagram-blockchain/pixamind/tree/5765e2113da3c2c3da3c056d7d795c51e925711a):
+  - roles and types: [`community.py:22-36`](https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/indexer/community.py#L22-L36); the name pattern: [`community.py:119-129`](https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/indexer/community.py#L119-L129)
+  - who may post: [`hive_post_operations.sql:51-100`](https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/hive_post_operations.sql#L51-L100)
+  - settings, which only admins may change: [`community.sql:476-512`](https://github.com/pixagram-blockchain/pixamind/blob/5765e2113da3c2c3da3c056d7d795c51e925711a/hive/db/sql_scripts/community.sql#L476-L512)
 - **App**: [`CreateCommunityDialog.js`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/CreateCommunityDialog.js), [`Community.js`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/pages/Community.js).
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §V.3 "Communities".
 - **Live chain**: `bridge.list_communities`, read on 2026-10-05.

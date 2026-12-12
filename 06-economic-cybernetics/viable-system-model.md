@@ -113,6 +113,6 @@ The network in turn sits inside larger systems: the markets PIXA may trade on, t
 - **PXS design notes** (Pixagram, June 2026), §3.2, §5.1 and the glossary.
 - **Code**, at commit [`48f75a2`][pixa-commit]: the order of the per-block updates, [database.cpp:2349-2361][db-2349]; the warning, [2517-2524][db-2517].
 
-[pixa-commit]: https://github.com/pixagram-blockchain/pixagram/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443
-[db-2349]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2349-L2361
-[db-2517]: https://github.com/pixagram-blockchain/pixagram/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2517-L2524
+[pixa-commit]: https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443
+[db-2349]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2349-L2361
+[db-2517]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2517-L2524
