@@ -294,7 +294,7 @@ Hardfork 31 is dated 2026-12-21 12:00 UTC and applies once 17 of the 21 schedule
 | Copies per NFT | 1 to 10,000 | Consensus | [config.hpp:341][cfg131-340] |
 | Mint fee | 1.000 PXS per copy, burned | Consensus | [config.hpp:349][cfg131-340] |
 | Royalty | 0 to 25% of each later sale, fixed at minting, rounded down to 0.001 PXS | Consensus | [config.hpp:342][cfg131-340] |
-| License text | UTF-8, at most 73,728 bytes (72 KiB); the state keeps its SHA-256 and its length | Consensus | [config.hpp:343][cfg131-340] |
+| Licence text | UTF-8, at most 73,728 bytes (72 KiB); the state keeps its SHA-256 and its length | Consensus | [config.hpp:343][cfg131-340] |
 | Price of an offer | fixed, positive, in PXS | Consensus | [`37_nft.md`][doc131-nft] |
 | End of an offer | a time in the future, or none ¹ | Consensus | [`37_nft.md`][doc131-nft] |
 | Virtual operations | `nft_sold` (93) for every purchase; `nft_royalty` (94) when a royalty is paid | Consensus | [operations.hpp:125-126][ops131-125] |

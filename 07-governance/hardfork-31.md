@@ -51,7 +51,7 @@ A witness that has upgraded reports `running_version` 1.31.1, `hardfork_version_
 The chain itself mints and trades NFTs. No contract and no second chain are involved, and the chain never holds funds for a sale: a purchase moves the price from the buyer to the seller and the author in one operation.
 
 - **Minting.** The author of a root post mints it as an NFT in 1 to 10,000 copies, called editions and numbered from 1. Minting costs 1.000 PXS per copy, and the fee is burned.
-- **Terms fixed for good.** At minting the author sets a royalty of 0 to 25% and the full text of the license, up to 72 KiB. Neither can change afterwards, and a minted post can no longer be edited or deleted.
+- **Terms fixed for good.** At minting the author sets a royalty of 0 to 25% and the full text of the licence, up to 72 KiB. Neither can change afterwards, and a minted post can no longer be edited or deleted.
 - **Offers.** The owner of a copy offers it at a fixed price in PXS, with an end date or none, and can withdraw the offer. There are no auctions and no bids.
 - **Purchases.** A buyer pays the asking price. The author receives the royalty, rounded down to 0.001 PXS, unless the author is the seller; the seller receives the rest.
 - **The reserve.** The copies that never left the author and have no offer of their own form the reserve. The author can offer the whole reserve at one price, and each buyer receives its lowest-numbered copy. All of that price goes to the author.
@@ -123,7 +123,7 @@ Pixa's hardforks 29 and 30 are its own, which is why Hive's hardfork 29 carries 
 - **Most posts are paid less.** On the replay above the median post is paid 0.49 times what it was, and 33% of the posts with votes reach the minimum payout, down from 40%.
 - **Whoever holds about half of all votes moves the ceiling.** Below that, one post counts for at most four times the level the ceiling is read from.
 - **The first two weeks differ.** The first ceiling is read from posts whose votes are not final, while every vote already carries 1.5 times the rshares. Until 15 days have passed, posts reach the ceiling more easily, so the curve is flatter than later.
-- **An NFT is a record on this chain, not a legal title.** The chain stores who owns each copy and the SHA-256 of the license text; what the license grants is a matter between the parties ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)).
+- **An NFT is a record on this chain, not a legal title.** The chain stores who owns each copy and the SHA-256 of the licence text; what the licence grants is a matter between the parties ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)).
 
 ## Inherited → changed
 
