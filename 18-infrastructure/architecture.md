@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status: Live.** The network as run on 2026-10-08: the `pixa-node-api` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions, witnesses and the price feed as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran. Hostnames of the operator's private services are not published here.
+> **Status: Live.** The network as run on 2026-10-08: the `pixa-node-api` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions and witnesses as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. The price feed's sources are those of `bigmac-feed` v1.6.0, released on 2026-12-15. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran. Hostnames of the operator's private services are not published here.
 
 This page draws the whole network from a reader's browser down to the witnesses, names every program in the path and who runs it, and follows the data through them. [Chain Architecture](../09-developers/chain-architecture.md) explains the same parts from a developer's seat; [Run a Node](../10-node-operators/run-a-node.md) and [Run an API Node](../10-node-operators/run-an-api-node.md) say how to run them. This page is about how they are deployed today.
 
@@ -28,7 +28,7 @@ flowchart TB
         W["hived 1.30.1 with the witness plugin<br/>21 scheduled"]
         FEED["price feed program"] --> W
     end
-    FSRC["Big Mac index, PIXA order book,<br/>exchange rates (third parties)"] --> FEED
+    FSRC["Big Mac prices, PIXA's markets,<br/>exchange rates (from outside)"] --> FEED
     APP --> CADDY
     APP --> ACC & SRCH & UPL & PROXY & FX
     HIVED <-->|"P2P"| W
@@ -40,7 +40,7 @@ Three tiers, with a different kind of trust in each:
 
 | Tier | Programs | Who runs them | If one fails |
 |---|---|---|---|
-| **Consensus** | The witness nodes: hived with the `witness` plugin and a block-signing key, and each witness's price-feed program, which reads third parties: The Economist's index, PIXA's order book and exchange-rate services | The elected witnesses, each on their own server ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) | The others keep producing; the chain continues while at least one does. If a feed source fails, the program publishes nothing and the chain keeps that witness's last feed for up to 7 days ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-the-feed-cannot-do)) |
+| **Consensus** | The witness nodes: hived with the `witness` plugin and a block-signing key, and each witness's price-feed program, which reads outside sources: a file of Big Mac prices, PIXA's two markets and exchange-rate services | The elected witnesses, each on their own server ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) | The others keep producing; the chain continues while at least one does. If no market can be read, the program publishes nothing and the chain keeps that witness's last feed for up to 7 days ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-the-feed-cannot-do)) |
 | **Access** | The six public API nodes: Caddy, Jussi, hived, HAF, Hivemind | The operator runs one; five witnesses run one each | Clients switch to another node; every node serves the same chain |
 | **Application services** | The static app, the account service, the search service, the upload service and image proxy; Frankfurter, a third party, for currency rates | Pixagram SA and Pixa Rex S.A.; Frankfurter by its own maintainers | Sign-up, search, blog images or currency display stop working; posting, voting and transfers do not, because they need only an API node |
 
@@ -130,7 +130,7 @@ Recorded so that the planned pages of this section start from the facts.
 
 ## Sources
 
-- **Deployment code:** [`pixa-node-api`](https://github.com/pixagram-blockchain/pixa-node-api/tree/4a271e879818b194ffbef57b8efc5744151017c4) at commit `4a271e8` (`docker-compose.yml`, `jussi/nginx.conf`, `ssl-proxy/Caddyfile`); [`pixa-node-witness`](https://github.com/pixagram-blockchain/pixa-node-witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) at commit `704a68f`; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c) v1.3.0 and [`witness-status`](https://github.com/pixagram-blockchain/witness-status).
+- **Deployment code:** [`pixa-node-api`](https://github.com/pixagram-blockchain/pixa-node-api/tree/4a271e879818b194ffbef57b8efc5744151017c4) at commit `4a271e8` (`docker-compose.yml`, `jussi/nginx.conf`, `ssl-proxy/Caddyfile`); [`pixa-node-witness`](https://github.com/pixagram-blockchain/pixa-node-witness/tree/704a68f8225ba768226dea3495095e9b9cc0bd1c) at commit `704a68f`; [`bigmac-feed`](https://github.com/pixagram-blockchain/bigmac-feed/tree/474e3a0522e81c746acb892aaad0445eebdace53) v1.6.0 and [`witness-status`](https://github.com/pixagram-blockchain/witness-status).
 - **App** at commit [`ca1d157`](https://github.com/pixagram-blockchain/pixagram-ui-dev/tree/ca1d15762b52ec08f33c69ca9afa34bb78c0df52): the node list, [`constants.js:94-137`][nodes]; the services it calls, through [Search](../14-product/search.md#sources), [Create an Account](../08-guides/create-an-account.md#sources) and [Pixel Art On Chain](../03-art-on-chain/pixel-art-on-chain.md#sources).
 - **Live network**, 2026-10-08: `condenser_api.get_witness_schedule` (8 scheduled), `get_witnesses_by_vote` (versions and URLs), `get_dynamic_global_properties` on five of the six nodes; the witness status page. 2026-11-03: `get_witness_schedule` (21 scheduled), `get_witnesses_by_vote`, and `database_api.get_version` on all six nodes.
 - **Hive:** [developers.hive.io](https://developers.hive.io/) node lists, read 2026-10-05.

@@ -15,7 +15,7 @@ Walker, Holling, Carpenter and Kinzig (2004) gave resilience four aspects. Appli
 | **Latitude** | How far the system can be pushed before it crosses a threshold | The collateral ratio can fall from about 804 to 4 before printing stops, and to 7/3 before the haircut starts |
 | **Resistance** | How hard it is to push | The 84-hour median and the 3.5-day delay slow every push. The 5% fee and the print stop limit how fast holders and rewards can add PXS. |
 | **Precariousness** | How close it already is to a threshold | Far on paper, but the distance is measured at a placeholder price, and 99.04% of all PXS sits in the treasury, outside the measure |
-| **Panarchy** | How the systems above and below shape it | Above: the markets PIXA may trade on, The Economist's index, exchange rates, regulators. Below: the witnesses' operators, the app, the Hive codebase. |
+| **Panarchy** | How the systems above and below shape it | Above: the markets PIXA trades on, the Big Mac prices its witnesses read, exchange rates, regulators. Below: the witnesses' operators, the app, the Hive codebase. |
 
 The thresholds are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed); the numbers behind the first three rows are on [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands).
 
@@ -50,8 +50,8 @@ The design draws a lesson from it: in a critical system you cannot prevent avala
 | Coupling | What it carries | On 2026-10-06 | On 2026-11-03 | What limits it |
 |---|---|---|---|---|
 | PXS to PIXA | Everything: PXS settles only in PIXA | total, by design | same | the haircut, for PIXA holders; nothing, for PXS holders |
-| The feed to outside sources | The Economist's index, PIXA's market, exchange rates | all nine feeds use the same index and placeholder | 14 of 21 feeds read PIXA's one market, each with its own country's Big Mac; seven keep the placeholder | the medians; the feed software publishes nothing when a source fails |
-| The feeds to one another | Shared software and shared operators | one program; each update reached every witness then publishing within about a minute and a half | several programs; ten different feeds | the median, as far as the feeds are independent; every market reading reads the same order book |
+| The feed to outside sources | Big Mac prices, PIXA's markets, exchange rates | all nine feeds use the same index and placeholder | 14 of 21 feeds read PIXA's one market, each with its own country's Big Mac; seven keep the placeholder | the medians; the feed software leaves out a market it cannot read, and publishes nothing when it can read none |
+| The feeds to one another | Shared software and shared operators | one program; each update reached every witness then publishing within about a minute and a half | several programs; ten different feeds | the median, as far as the feeds are independent; every reading made with `bigmac-feed` reads the same two markets |
 | The witnesses to their voters | Elections | six voting accounts on 2026-10-05 ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)) | 23 voting accounts | the 30-day delay on new stake; votes that expire after a year |
 | The debt ratio to the treasury | PXS leaving the treasury enters the ratio | 99.04% of all PXS in the treasury | 95.11% | at most 1% of the fund a day, and only by vote |
 | The app to its operator | The app and its account service | run by Pixa Rex S.A. ([Who Does What](../01-start-here/who-does-what.md)) | same | anyone can run a node or another app |

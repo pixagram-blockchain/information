@@ -1,6 +1,6 @@
 # Network Timeline
 
-> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-12-12.
+> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-12-16.
 
 Every dated fact about the Pixa network in one place: what happened, when, and where the date comes from. Each entry is a block timestamp, a commit, a release or a document, so it can be checked. Events that are only planned are on the [Roadmap](../01-start-here/roadmap.md); the Steem and Hive history that leads up to genesis is on [From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md).
 
@@ -64,7 +64,8 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-10-30 11:02 | | `bigmac-feed` v1.3.0: the order book's fair value instead of the last trade, and the Big Mac in its local currency, so no currency is privileged | [`bigmac-feed` commit `11f8ad1`](https://github.com/pixagram-blockchain/bigmac-feed/commit/11f8ad1a4546440416c405f5afcd23e51434ae7c) |
 | 2026-10-30 11:55 | | The `pixa-node-witness` repository moves to `pixarex/bigmac-feed:v1.3.0` and drops the 0.12 USD placeholder | [`pixa-node-witness` commit `704a68f`](https://github.com/pixagram-blockchain/pixa-node-witness/commit/704a68f8225ba768226dea3495095e9b9cc0bd1c) |
 | 2026-11-02 16:21 to 2026-11-03 08:27 | | Six witnesses move from the placeholder or the last trade to readings of the order book | `feed_publish` in `condenser_api.get_account_history` |
-| 2026-11-03 08:52 | 1,722,911 | 21 witnesses scheduled, all on 1.30.1. Their feeds take ten values, from 31.731 to 70.792 PIXA per PXS; seven are still the placeholder, and the median, 51.000, rests on placeholder values | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
+| 2026-11-03 08:52 | 1,722,911 | 21 witnesses scheduled, all on 1.30.1. Their feeds take ten values, from 31.731 to 70.792 PIXA per PXS; seven are still the placeholder, and the median, 51.000, rests on placeholder values | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#on-2026-11-03) |
+| 2026-11-20 00:41 | | `bigmac-feed` v1.4.0 reads the Big Mac's pick-up price from Pixa's own file, one row per country, instead of The Economist's index | [`bigmac-feed` commit `5a1b8c1`](https://github.com/pixagram-blockchain/bigmac-feed/commit/5a1b8c185a32b0b04233f299d25019d0346ddd0e) |
 
 ## 2026-12: hardfork 31 is released
 
@@ -77,6 +78,10 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-12-12 00:25 to 01:14 | | The images `pixarex/pixamind:1.0.0`, `pixarex/pixacore:1.31.1` and `pixarex/haf:1.31.1` are published. They are named after their repositories, under `pixarex` on Docker Hub; the images up to 1.30.1 were `pixadock/pixagram`, `pixadock/pixagram-haf` and `pixadock/hivemind` | Docker Hub, `hub.docker.com/v2/repositories/pixarex/…/tags` |
 | 2026-12-12 09:11 | | The two node setups, since renamed `pixa-node-witness` and `pixa-node-api`, move to the 1.31.1 images, and their services take the names `pixacore`, `haf` and `pixamind` | [`pixa-node-witness` commit `c709729`](https://github.com/pixagram-blockchain/pixa-node-witness/commit/c709729), [`pixa-node-api` commit `669f60a`](https://github.com/pixagram-blockchain/pixa-node-api/commit/669f60a) |
 | 2026-12-12 09:57 | 2,847,222 | 21 witnesses scheduled, all on 1.30.1; 17 have to run 1.31 for hardfork 31 to apply | `condenser_api.get_witness_schedule` |
+| 2026-12-14 15:08 | | `bigmac-feed` v1.5.0 also values PIXA on the WPIXA / SWAP.HIVE pool on Hive Engine, as Pixa Markets reports it, and uses the median of its two markets | [`bigmac-feed` commit `1fc4b6b`](https://github.com/pixagram-blockchain/bigmac-feed/commit/1fc4b6b6983ad11475d9cd7bdc0c008a49b1ed17) |
+| 2026-12-14 17:59 | | The `pixa-node-witness` repository moves from `pixarex/bigmac-feed:v1.3.0` to `v1.5.0` | [`pixa-node-witness` commit `1ef85bc`](https://github.com/pixagram-blockchain/pixa-node-witness/commit/1ef85bcc9f5fb4ac4d062362e57cb8036b718c54) |
+| 2026-12-15 10:38 | | `bigmac-feed` v1.6.0 prices the Big Mac of a country or territory without a row in the price file at the median of its region | [`bigmac-feed` commit `474e3a0`](https://github.com/pixagram-blockchain/bigmac-feed/commit/474e3a0522e81c746acb892aaad0445eebdace53) |
+| 2026-12-16 22:09 | 2,975,821 | 21 witnesses scheduled, 14 on 1.31.1 and 7 on 1.30.1. Their feeds take 14 values, from 51.000 to 2,221.474 PIXA per PXS, and three are still the placeholder. The median of the samples is 1,558.010; the debt limit is passed, so conversions use 1,121.857 and PXS printing is off | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
 
 Hardfork 31 itself is planned, not past: it is on the [Roadmap](../01-start-here/roadmap.md#planned-2026-12-21) and on [Hardfork 31](../07-governance/hardfork-31.md) until it applies.
 

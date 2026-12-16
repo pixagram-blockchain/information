@@ -74,7 +74,7 @@ Two facts shape these numbers:
 |---|---|---|
 | Witnesses | 21 elected | up to 21 elected, 1 required; 21 scheduled |
 | Reference | a basket of goods, "a Big Mac, a coffee" | one Big Mac, defined in the feed software, not in consensus |
-| Inputs | "no external or commercial feed enters the loop" | the feed software reads The Economist's index, an exchange's order book and exchange-rate services |
+| Inputs | "no external or commercial feed enters the loop" | the feed software reads a file of Big Mac prices kept in its repository, an exchange's order book, a pool on Hive Engine and exchange-rate services |
 | Market reading | witnesses report real prices | 14 of 21 witnesses read PIXA's market; the median still rests on the placeholder the other seven publish |
 | Haircut starts | below a collateral ratio of 3 | below 7/3, about 2.33 |
 | Printing stops | not described | at a collateral ratio of 4 |

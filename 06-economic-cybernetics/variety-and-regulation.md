@@ -27,7 +27,7 @@ A designer has three ways to satisfy the law:
 | Disturbance | How it reaches PXS | On 2026-10-06 | On 2026-11-03 |
 |---|---|---|---|
 | PIXA's market value moves | through the feeds into the median, and so into the collateral ratio | no market; every feed uses the placeholder | one market; 14 of 21 feeds read it, but the median still rests on the placeholder |
-| The price of a Big Mac moves | through each witness's input; The Economist publishes its index twice a year | 6.22 USD, the July 2026 US price, in every feed | each witness's own country, in its own currency, from the July 2026 survey or a price it declares |
+| The price of a Big Mac moves | through each witness's input: since `bigmac-feed` v1.4.0 a file of pick-up prices, which changes when someone reports one; before, The Economist's index, published twice a year | 6.22 USD, the July 2026 US price, in every feed | each witness's own country, in its own currency, from the July 2026 survey or a price it declares |
 | Exchange rates move | through the feed software's conversion between currencies | not read | read by the witnesses whose Big Mac is not priced in dollars |
 | A witness errs or misbehaves | through its feed | all nine feeds equal | 21 feeds, ten different values |
 | Holders convert | each conversion creates PIXA or PXS | four conversions pending, 1,046.854 PXS in all | 11 conversions pending, 24.143 PXS in all |
@@ -53,8 +53,8 @@ An attenuator reduces the variety that reaches a regulator. The chain and the fe
 |---|---|---|
 | The median across witnesses | one wrong or dishonest feed: alone, it can shift the sample at most to a neighbouring feed, and not at all while the others agree | nothing, if the feeds are independent; if they are not, it filters nothing |
 | The median over 84 hours | changes lasting less than about 42 hours | real changes reach conversions about 42 hours late |
-| The median across markets, in the feed software | one bad reading on one market | needs more than one market; PIXA has one |
-| The order book's fair value, in `bigmac-feed` v1.3.0 | prices printed by single small orders, and orders far from the market | a real move of the book passes straight through; a book wider than 25% stops the feed |
+| The median across markets, in the feed software | one bad reading on one market | needs three markets to reject one; since v1.5.0 the software reads two, and the median of two is their average, which halves a bad reading |
+| The order book's fair value, in `bigmac-feed` since v1.3.0 | prices printed by single small orders, and orders far from the market | a real move of the book passes straight through; a book wider than 25% is left out, and the feed stops if no other market can be read |
 | The 3.5-day conversion delay | conversions timed on news | the converter carries the price risk for 3.5 days |
 
 **Attenuation needs independence.** A median across feeds filters errors only if the feeds can err independently. On 2026-10-06 the nine feeds were one computation made nine times: the same index, the same placeholder and the same software, and each update reached every witness then publishing within about a minute and a half ([feed history](../05-pixa-supra/oracle-and-price-feed.md#what-it-has-read-since-genesis)). Since mid-October the feeds have diverged: on 2026-11-03 the 21 feeds took ten values, because each witness prices the Big Mac of its own country in its own currency, and because witnesses read the market with different software ([what it reads today](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). The independence has a limit: every reading of PIXA comes from the same order book, so the median across witnesses filters a wrong Big Mac or a broken program, but not a book that has really moved.
