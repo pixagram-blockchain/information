@@ -34,7 +34,7 @@ The design states one law for the whole: "Pixa never defends; Pixa adjusts." On 
 
 - **One good, not a basket.** The software reads the price of a Big Mac only.
 - **The basket lives outside consensus.** It is defined in each witness's software, so it changes without a vote.
-- **Outside inputs.** The feed software reads The Economist's index, the order book of PIXA's one market and two exchange-rate services.
+- **Outside inputs.** The feed software reads a file of Big Mac prices kept in its repository, two markets for PIXA and two exchange-rate services.
 - **A placeholder in the middle.** On 2026-11-03, 14 of the 21 witnesses read PIXA's market, each with its own country's Big Mac. The other seven still divided by an agreed placeholder price, and because their identical feeds sat in the middle, the median still rested on them ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
 
 ## Atlas: the collateral base

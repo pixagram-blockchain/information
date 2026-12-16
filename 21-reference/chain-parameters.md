@@ -1,6 +1,6 @@
 # Chain Parameters
 
-> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); nodes run 1.30.1, a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911. Hardfork 31, dated 2026-12-21 12:00 UTC, changes the voting bar and the author reward curve and adds NFTs: its values are in [From hardfork 31](#from-hardfork-31), written on 2026-12-12 and not in force before that hardfork.
+> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); nodes run 1.30.1, a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911; note 1, on the feed software, on 2026-12-16. Hardfork 31, dated 2026-12-21 12:00 UTC, changes the voting bar and the author reward curve and adds NFTs: its values are in [From hardfork 31](#from-hardfork-31), written on 2026-12-12 and not in force before that hardfork.
 
 This page is the reference for every protocol number in these pages. Other pages may quote a number when it helps the reader, but they link here, and this page wins if the two disagree. When the chain changes, it is corrected here first.
 
@@ -217,7 +217,7 @@ PXS promises no price. It has no peg, cannot be redeemed for money and pays no i
 | Conversion PIXA → PXS | 200% collateral, 5% fee, 3.5 days | same ⁷ | Consensus | [config.hpp:201-202][cfg-201] |
 | Savings withdrawal | 3 days | 3 days | Consensus | [config.hpp:204][cfg-204] |
 
-1. The feed software sets what a feed means. `bigmac-feed` v1.3.0, which the `pixa-node-witness` repository ships since 2026-10-30, prices one Big Mac in the local currency of the witness's country, or at a price the witness declares, and divides it by the fair value of PIXA's order book converted into that currency, so no currency is privileged ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-a-feed-states), [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
+1. The feed software sets what a feed means. `bigmac-feed` v1.6.0, which the `pixa-node-witness` repository ships, prices one Big Mac in the local currency of the witness's country, at the pick-up price in Pixa's own price file or at a price the witness declares, and divides it by PIXA's fair value on its markets converted into that currency, so no currency is privileged ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-a-feed-states), [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
 2. The chain takes no sample in an hour when too few witnesses have a current feed; the median in force then stays as it was. `get_config` still prints `HIVE_MIN_FEEDS: 7`; the runtime check differs.
 3. On 2026-11-03, at block 1,722,911; 51.833 on 2026-10-08. See the note below.
 4. Witnesses cannot publish any other value ([hive_operations.hpp:432][opsh-432]).
@@ -339,7 +339,7 @@ rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","
 
 [pixa-commit]: https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443
 [hive-config]: https://github.com/openhive-network/hive/blob/1.28.7/libraries/protocol/include/hive/protocol/config.hpp
-[feed]: https://github.com/pixagram-blockchain/bigmac-feed/tree/11f8ad1a4546440416c405f5afcd23e51434ae7c
+[feed]: https://github.com/pixagram-blockchain/bigmac-feed/tree/474e3a0522e81c746acb892aaad0445eebdace53
 [pixa-1301]: https://github.com/pixagram-blockchain/pixacore/tree/7191f1848957d2378691b2cff8a84a37e4c71ad9
 [pixa-1311]: https://github.com/pixagram-blockchain/pixacore/tree/75e1cf0221289ecafad04ded7d7d94322ac9c780
 [cfg131-230]: https://github.com/pixagram-blockchain/pixacore/blob/75e1cf0221289ecafad04ded7d7d94322ac9c780/libraries/protocol/include/hive/protocol/config.hpp#L230

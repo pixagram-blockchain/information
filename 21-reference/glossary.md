@@ -9,7 +9,8 @@ Each term has one entry. Older names, and names inherited from Steem and Hive, p
 | You may see | These pages say |
 |---|---|
 | STEEM, HIVE | [PIXA](#pixa) |
-| PXA | [PIXA](#pixa). The app writes PIXA as PXA, and older documents use PXA as its ticker. The one market where PIXA trades lists it as PIXA, in the pair `PIXAUSDT`. |
+| PXA | [PIXA](#pixa). The app writes PIXA as PXA, and older documents use PXA as its ticker. Coinstore lists it as PIXA, in the pair `PIXAUSDT`. |
+| WPIXA | [PIXA](#pixa) wrapped on Hive Engine through a bridge. The price-feed software reads the WPIXA / SWAP.HIVE pool there as one of PIXA's two markets, and counts WPIXA as PIXA only while the bridge reports itself open and covered ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)). |
 | Steem Power (SP), Hive Power (HP), staked PIXA | [Pixa Power (PXP)](#pixa-power-pxp) |
 | SBD, Steem Dollars, HBD, Hive Backed Dollars | [Pixa Supra (PXS)](#pixa-supra-pxs) |
 | PixaFlat, PixaSupra, "the stable token" | [Pixa Supra (PXS)](#pixa-supra-pxs) |
@@ -43,7 +44,7 @@ The part of a post's payout that goes to its author: the 60% left after the [cur
 An account named in a post to receive part of its author reward. A post can name up to 8.
 
 ### Big Mac reference
-The real-world good the PXS reference points to. It is a direction, not a price PXS promises. Each [witness](#witness) works out how many PIXA buy one Big Mac where it operates, from the local price of a Big Mac in the local currency and the [fair value](#fair-value) of PIXA on its market, converted at the day's rate, and publishes that figure. No currency is privileged. The chain takes the median ([feed rules](chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). On 2026-11-03, seven of the 21 scheduled witnesses still divided by an agreed placeholder price for PIXA instead ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
+The real-world good the PXS reference points to. It is a direction, not a price PXS promises. Each [witness](#witness) works out how many PIXA buy one Big Mac where it operates, from the local price of a Big Mac in the local currency and the [fair value](#fair-value) of PIXA on its markets, converted at the day's rate, and publishes that figure. No currency is privileged. The chain takes the median ([feed rules](chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). On 2026-11-03, seven of the 21 scheduled witnesses still divided by an agreed placeholder price for PIXA instead ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
 
 ### Block
 A batch of transactions signed by one witness. A new block arrives every 3 seconds.
@@ -106,7 +107,7 @@ Delegated Proof of Stake: a consensus method in which stakeholders elect the blo
 A fixed number of rshares that every vote loses: 50,000 since hardfork 30, so that a full-strength vote counts from 2.5 Pixa Power. Until 2026-10-07 it was Hive's 50,000,000, which on Pixa, where a VESTS is worth about one PIXA, silenced every vote below 2,500 Pixa Power ([details](chain-parameters.md#voting-and-curation)).
 
 ### Fair value
-The value the price-feed software gives one PIXA from its market's order book: the average of the prices at which 1,000 PIXA could be sold into the bids and bought from the asks, held between the best bid and the best ask. Unlike the last trade, one small order cannot move it ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)).
+The value the price-feed software gives one PIXA on a market. From an order book: the average of the prices at which 1,000 PIXA could be sold into the bids and bought from the asks, held between the best bid and the best ask. From a pool: the average price of the day's trades when at least 1,000 PIXA traded, otherwise the ratio of the pool's reserves. Unlike the last trade, one small order cannot set it. With several markets, the software uses the median of their fair values ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)).
 
 ### Genesis
 The start of the chain: block 0, 2026-09-04 12:00:00 UTC. Pixa began with a new genesis, so no balances were copied from Steem or Hive. See [Genesis allocation](system-accounts.md#genesis-allocation).
@@ -191,7 +192,7 @@ The pause the chain requires between your posts: 5 minutes between top-level pos
 Powering up turns PIXA into Pixa Power at once. Powering down turns it back into PIXA in 13 weekly instalments.
 
 ### Price feed
-A witness's published statement of how many PIXA one PXS references: one Big Mac in the witness's country, divided by PIXA's [fair value](#fair-value) in the same currency, with `bigmac-feed` v1.3.0. Witnesses publish about once an hour; feeds older than 7 days are ignored ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md)).
+A witness's published statement of how many PIXA one PXS references: one Big Mac in the witness's country, divided by PIXA's [fair value](#fair-value) in the same currency, with `bigmac-feed` v1.6.0. Witnesses publish about once an hour; feeds older than 7 days are ignored ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md)).
 
 ### Print rate
 The share of the PXS part of author rewards that is actually paid in PXS. It is 100% while the [debt ratio](#debt-ratio) is under 20% and 0 at or above it; when it is 0, those rewards are paid in PIXA instead.
