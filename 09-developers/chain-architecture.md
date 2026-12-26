@@ -1,6 +1,6 @@
 # Chain Architecture
 
-> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixa-node-api` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran.
+> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixa-node-api` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` (since renamed `paf`) and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran.
 
 This page shows the parts of the Pixa network a developer talks to, what each part does, and where each kind of data lives. Read it before the [Developer Quickstart](developer-quickstart.md) if you are new to Hive-family chains, or before running a node ([Run a Node](../10-node-operators/run-a-node.md)).
 
@@ -14,22 +14,22 @@ flowchart LR
         CADDY["Caddy<br/>TLS"] --> JUSSI["Jussi<br/>routing, renames"]
         JUSSI --> HIVED["hived<br/>chain API"]
         JUSSI --> HM["Hivemind<br/>social API"]
-        HAF["HAF<br/>hived + PostgreSQL"] --> HM
+        PAF["PAF<br/>hived + PostgreSQL"] --> HM
     end
     subgraph WIT["witness node"]
         WH["hived<br/>block producer"]
         FEED["price feed"] --> WH
     end
     WH <-->|"P2P, port 2001"| HIVED
-    HIVED <-->|"P2P"| HAF
+    HIVED <-->|"P2P"| PAF
 ```
 
 | Part | What it is | Consensus? |
 |---|---|---|
 | **hived** | The node software, built from Hive's code. It validates and stores blocks, keeps the chain's current state and answers chain API calls. Every node runs it. | Yes |
 | **Witness node** | A hived with the `witness` plugin and a block-signing key. It produces a block when its turn comes ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)). | Yes |
-| **HAF** | Hive Application Framework: a second hived that writes every block into PostgreSQL. | No |
-| **Hivemind** | The social indexer. It reads HAF's database and answers `bridge.*`, `follow_api.*`, `tags_api.*` and some `condenser_api.*` calls: feeds, follows, communities, notifications. | No |
+| **PAF** | Pixagram's fork of HAF, the Hive Application Framework: a second hived that writes every block into PostgreSQL. These pages called it HAF until December 2026 ([Glossary](../21-reference/glossary.md#paf)). | No |
+| **Hivemind** | The social indexer. It reads PAF's database and answers `bridge.*`, `follow_api.*`, `tags_api.*` and some `condenser_api.*` calls: feeds, follows, communities, notifications. | No |
 | **Pixamind** | The indexer that takes Hivemind's place from release 1.31.1. It answers the same calls, follows irreversible blocks only, and adds its own namespaces, among them `pixamind_nft` for the NFTs of hardfork 31 ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-1311)). Where this page says Hivemind, a 1.31.1 node runs Pixamind. | No |
 | **Jussi** | The gateway in front of both. It sends each call to hived or Hivemind and renames Hive's field names to Pixa's ([Differences from Hive](differences-from-hive.md#the-public-api)). | No |
 | **Caddy** | Terminates TLS, obtains certificates and compresses responses. | No |
@@ -76,7 +76,7 @@ Plugins decide what a node indexes and which API calls it answers. A witness nod
 1. The client reads the head block (`get_dynamic_global_properties`), builds a transaction that references it, and signs it locally.
 2. It sends the signed transaction with `condenser_api.broadcast_transaction`. hived checks the signatures against the account's keys, and the [Resource Credits](../04-tokens-and-economy/resource-credits.md) the transaction costs, then passes it to its peers.
 3. The next witness to produce a block includes it, usually within 3 seconds. The transaction becomes irreversible once enough witnesses have built on that block.
-4. HAF writes the block into PostgreSQL, and Hivemind indexes it. From then on the post, vote or follow appears in `bridge.*` results.
+4. PAF writes the block into PostgreSQL, and Hivemind indexes it. From then on the post, vote or follow appears in `bridge.*` results.
 
 ## Where each kind of data lives
 
@@ -96,7 +96,7 @@ Anything marked *No* can be rebuilt or replaced without the chain changing. An a
 | | Steem / Hive | Pixa |
 |---|---|---|
 | Node software | hived (Hive), steemd (Steem) | hived, forked from Hive's 1.28.7; 1.30.1 merged Hive's 1.28.8 ([Protocol Upgrades](../07-governance/protocol-upgrades.md#1301-a-release-without-a-hardfork)). From 1.31.0 its repository is `pixagram-blockchain/pixacore` |
-| Social indexer | Hivemind; on Hive, built on HAF | the same, built on HAF, up to 1.30.1; Pixamind, its fork, from 1.31.1 |
+| Social indexer | Hivemind; on Hive, built on HAF | the same, built on PAF, Pixagram's fork of HAF, up to 1.30.1; Pixamind, its fork, from 1.31.1 |
 | Gateway called Jussi | a Python service that routes calls | an OpenResty (nginx and Lua) configuration that routes calls and renames fields |
 | Field names in API responses | `hbd_balance`, `reward_hive` … on Hive | `pxs_balance`, `reward_pixa` … through the gateway; Hive's names from hived directly |
 

@@ -107,7 +107,7 @@ Pixa's hardforks 29 and 30 are its own, which is why Hive's hardfork 29 carries 
 | Use Pixagram | Nothing. |
 | Run a witness | Move to 1.31.1: a pull and one replay of about a minute ([Become a Witness](../10-node-operators/become-a-witness.md#upgrade-to-1311-for-hardfork-31)). |
 | Run a consensus or seed node | Move to 1.31.1 the same way ([Run a Node](../10-node-operators/run-a-node.md#upgrade-to-a-new-hived-version)). |
-| Run an API node | Move the node, HAF and the indexer together; HAF and the indexer sync again, in about a quarter of an hour ([Run an API Node](../10-node-operators/run-an-api-node.md#upgrade-to-1311-for-hardfork-31)). |
+| Run an API node | Move the node, PAF and the indexer together; PAF and the indexer sync again, in about a quarter of an hour ([Run an API Node](../10-node-operators/run-an-api-node.md#upgrade-to-1311-for-hardfork-31)). |
 | Build an application | Read the four points below. |
 
 **For applications**

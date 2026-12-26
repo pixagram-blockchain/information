@@ -2,7 +2,7 @@
 
 > **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08. Release 1.31.1 and hardfork 31 (2026-12-21) add NFT records to the state, rename 16 operation fields and replace Hivemind with Pixamind ([from release 1.31](#from-release-131)); the rest of the page describes 1.30.
 
-The Pixa chain stores one thing: blocks. Everything else, from an account's balance to a trending feed, is computed from them by some program, and each program keeps its own tables. This page lays out the three layers: the **canonical** data in the blocks, the **derived** state that hived, HAF and Hivemind compute from it, and the **application-only** data that exists in the Pixagram app's conventions and in a user's browser. It names the objects and fields a developer meets and says where each one lives, so that nobody mistakes an app convention for a rule of the chain.
+The Pixa chain stores one thing: blocks. Everything else, from an account's balance to a trending feed, is computed from them by some program, and each program keeps its own tables. This page lays out the three layers: the **canonical** data in the blocks, the **derived** state that hived, PAF and Hivemind compute from it, and the **application-only** data that exists in the Pixagram app's conventions and in a user's browser. It names the objects and fields a developer meets and says where each one lives, so that nobody mistakes an app convention for a rule of the chain.
 
 ## The three layers
 
@@ -13,7 +13,7 @@ flowchart TB
     end
     subgraph D["Derived: computed from the blocks"]
         S["hived state<br/>accounts, balances, votes, witnesses"]
-        H["HAF<br/>every block and operation in PostgreSQL"]
+        H["PAF<br/>every block and operation in PostgreSQL"]
         M["Hivemind<br/>posts, feeds, follows, communities, notifications"]
         A["account history<br/>operations by account"]
     end
@@ -30,7 +30,7 @@ flowchart TB
 | Layer | Who writes it | If it were lost | Example |
 |---|---|---|---|
 | **Canonical** | Witnesses, one block every 3 seconds | The chain would be gone. Every node keeps a copy. | The `comment` operation that published an artwork |
-| **Derived** | hived while applying blocks; HAF and Hivemind while reading them | Rebuilt by replaying the blocks, with the same result | The account's balance; the artwork's place in Trending |
+| **Derived** | hived while applying blocks; PAF and Hivemind while reading them | Rebuilt by replaying the blocks, with the same result | The account's balance; the artwork's place in Trending |
 | **Application-only** | The Pixagram app, following its own conventions; the user's browser | Nothing on chain changes; other apps may read the data differently | `"nsfw": false` in the artwork's metadata; the user's chosen currency |
 
 The question to ask of any field: **which layer defines it?** A rule of the chain holds for every program. An indexer's field holds for programs that use that indexer. An app convention holds only for apps that follow it.
@@ -68,7 +68,7 @@ Fifty kinds, each a fixed set of fields ([Operations Reference](operations-refer
 
 The first is the legacy form, which `condenser_api` returns and the app uses; the second is the HF26 form, which `block_api`, `database_api` and `account_history_api` return. Amounts differ too: `"1.000 PIXA"` in the legacy form, `{"amount": "1000", "precision": 3, "nai": "@@000000021"}` in the HF26 form ([Differences from Hive](../09-developers/differences-from-hive.md#identity-and-assets)).
 
-Virtual operations ([Operations Reference](operations-reference.md#virtual-operations)) are not in the blocks. They are hived's record of what its rules did while applying a block; the account history plugin stores them next to the block's operations, and HAF stores them in its own table, so that every indexer sees the same payout or reward without recomputing it.
+Virtual operations ([Operations Reference](operations-reference.md#virtual-operations)) are not in the blocks. They are hived's record of what its rules did while applying a block; the account history plugin stores them next to the block's operations, and PAF stores them in its own table, so that every indexer sees the same payout or reward without recomputing it.
 
 ### What a block does not contain
 
@@ -110,11 +110,11 @@ hived keeps the current state in `shared_memory.bin` as indexed objects ([Chain 
 
 **What is in the state and what is not.** The state holds what the rules need next: balances, stake, open requests, posts until they pay out, votes until the post pays out. It does not hold post text, past votes or anything historical. After a post's payout, hived moves its `comment_object` to the comment archive on disk and drops its cashout object and votes; the post is still readable from the block log, and from Hivemind.
 
-## Derived: HAF and Hivemind
+## Derived: PAF and Hivemind
 
-**HAF** writes every block into PostgreSQL as it arrives: `hive.blocks`, `hive.transactions`, `hive.operations` (the operation as JSON, with its type id) and `hive.accounts`, plus a separate set for blocks still reversible. It is the source for Hivemind and would be for any other indexer. The public nodes run it but do not serve it directly ([JSON-RPC Surface](../12-api-reference/json-rpc.md#what-is-not-served)).
+**PAF**, Pixagram's fork of HAF ([Glossary](../21-reference/glossary.md#paf)), writes every block into PostgreSQL as it arrives: `hive.blocks`, `hive.transactions`, `hive.operations` (the operation as JSON, with its type id) and `hive.accounts`, plus a separate set for blocks still reversible. It is the source for Hivemind and would be for any other indexer. The public nodes run it but do not serve it directly ([JSON-RPC Surface](../12-api-reference/json-rpc.md#what-is-not-served)).
 
-**Hivemind** reads HAF and keeps the social model in its own tables, with these differences from the chain's data:
+**Hivemind** reads PAF and keeps the social model in its own tables, with these differences from the chain's data:
 
 | What Hivemind keeps | Relation to the chain |
 |---|---|
@@ -131,7 +131,7 @@ hived keeps the current state in `shared_memory.bin` as indexed objects ([Chain 
 - **The state gains NFT records**, from hardfork 31. One `nft_object` per minted post holds the number of copies, the royalty, the SHA-256 and the length of the licence text, and the offer of the reserve. A copy gets an `nft_edition_object`, with its owner and its offer, only once it is first offered or first leaves its author; until then it is its author's. The licence text itself stays in the mint operation, in the block ([Operations Reference](operations-reference.md#nfts)).
 - **The reward fund gains two values**: `author_reward_ceiling` and the histogram of recent votes it is read from ([Chain Parameters](../21-reference/chain-parameters.md#from-hardfork-31)). The global properties gain `voting_mana_regeneration_seconds`.
 - **"A post is a post" gains one exception.** The chain still knows no artwork, licence record or deletion. From hardfork 31 it does know which posts are minted, and refuses to edit or delete those.
-- **Operation fields carry Pixa's names** as a 1.31 node writes them, and Hive's as a 1.30 node wrote them. HAF stores the JSON the node wrote when it synced the block, so a database kept through the upgrade holds both ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
+- **Operation fields carry Pixa's names** as a 1.31 node writes them, and Hive's as a 1.30 node wrote them. PAF stores the JSON the node wrote when it synced the block, so a database kept through the upgrade holds both ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
 - **Pixamind takes Hivemind's place** as the derived layer. It keeps Hivemind's tables under the same schema names and adds its own under `pixamind`, among them the NFTs (`pixamind.nfts`, `pixamind.nft_editions`, `pixamind.nft_events`). Its vote `rshares` are the chain's for every block once a node has synced anew, and it follows irreversible blocks only.
 
 ## Application-only: what the Pixagram app defines
@@ -190,7 +190,7 @@ The app reads these from the file as it was picked, before any conversion or cro
 
 ## Field names across the layers
 
-The chain, HAF and Hivemind store Hive's names. The public nodes' gateway renames 28 names in responses and 19 in requests to Pixa's, inside bodies smaller than about 10 KiB ([Differences from Hive](../09-developers/differences-from-hive.md#field-renames)). A program therefore sees `pxs_balance` from a public node, `hbd_balance` from its own node, and must write `hbd_balance` when it talks to hived directly. dpixa writes Pixa's names for five operations and so works through a public node only ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
+The chain, PAF and Hivemind store Hive's names. The public nodes' gateway renames 28 names in responses and 19 in requests to Pixa's, inside bodies smaller than about 10 KiB ([Differences from Hive](../09-developers/differences-from-hive.md#field-renames)). A program therefore sees `pxs_balance` from a public node, `hbd_balance` from its own node, and must write `hbd_balance` when it talks to hived directly. dpixa writes Pixa's names for five operations and so works through a public node only ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
 
 ## Compared with Hive
 

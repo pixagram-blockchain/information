@@ -132,7 +132,7 @@ Release 1.31.1 is the node for hardfork 31, dated 2026-12-21 12:00 UTC ([Hardfor
   | `hbd_transferred`, `hive_transferred`, `total_hive_from_vests` | `pxs_transferred`, `pixa_transferred`, `total_pixa_from_vests` | `hardfork_hive`, `hardfork_hive_restore` |
   | `is_saved_into_hbd_balance` | `is_saved_into_pxs_balance` | `interest` |
 
-  The keys `hbd_interest_rate` and `hbd_exchange_rate` inside `witness_set_properties` are data that was signed, and keep their names. **Read both spellings:** a HAF database kept through the upgrade holds whichever name the node wrote when it synced the block.
+  The keys `hbd_interest_rate` and `hbd_exchange_rate` inside `witness_set_properties` are data that was signed, and keep their names. **Read both spellings:** a PAF database kept through the upgrade holds whichever name the node wrote when it synced the block.
 - **Operation 37 is `nft_operation`.** It took the number of `reset_account`, a placeholder no block ever contained. The node refuses it until hardfork 31.
 
 **From the hardfork block**

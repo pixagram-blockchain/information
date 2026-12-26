@@ -23,9 +23,10 @@ Each term has one entry. Older names, and names inherited from Steem and Hive, p
 | bandwidth | [Resource Credits](#resource-credits-rc) |
 | voting power, the voting bar | [Voting mana](#voting-mana) |
 | hardfork 32 | [Hardfork 31](#hardfork-31): the NFTs, the voting bar and the reward curve were written as hardfork 32 until release 1.31.0 |
-| `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` | The images up to 1.30.1. From 1.31.1 they are `pixarex/pixacore`, `pixarex/haf` and `pixarex/pixamind`, named after their repositories |
+| `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` | The images up to 1.30.1. From 1.31.1 they are `pixarex/pixacore`, `pixarex/haf` and `pixarex/pixamind`, named after their repositories. The second repository is now `paf`, and its images after 1.31.1 are `pixarex/paf` |
 | the repositories `witness` and `pixagram-node` | `pixa-node-witness` and `pixa-node-api`, the witness setup and the API node's, renamed in December 2026 ([Run a Node](../10-node-operators/run-a-node.md)) |
-| the services `pixagram`, `pixagram_haf`, `hivemind` | `pixacore`, `haf` and `pixamind` from 1.31.1 ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) |
+| the services `pixagram`, `pixagram_haf`, `hivemind` | `pixacore`, `paf` and `pixamind`. They took their repositories' names at 1.31.1, and the second, `haf` at first, followed its repository to `paf` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) |
+| HAF and HAfAH, for what Pixa's nodes run; the repository and the service `haf` | [PAF](#paf) and [PAFAH](#pafah), Pixagram's forks, named so in December 2026. Inside PostgreSQL the names are still HAF's and HAfAH's, such as `haf_block_log` and `hafah_backend` |
 | `STM…` public keys | [`PIX…` public keys](#pix) |
 | pixagram.io | pixagram.com (the app) and pixa.org (for developers) |
 
@@ -113,7 +114,7 @@ The value the price-feed software gives one PIXA on a market. From an order book
 The start of the chain: block 0, 2026-09-04 12:00:00 UTC. Pixa began with a new genesis, so no balances were copied from Steem or Hive. See [Genesis allocation](system-accounts.md#genesis-allocation).
 
 ### HAF
-Hive Application Framework: an indexer that copies the chain into PostgreSQL so apps can query it. Pixa's public API nodes run it.
+Hive Application Framework: Hive's indexing layer, a node that copies the chain into PostgreSQL so apps can query it. Pixa's public API nodes run Pixagram's fork of it, [PAF](#paf).
 
 ### Haircut
 A factor, at most 1, applied when PXS converts to PIXA. It is 1 while the [collateral ratio](#collateral-ratio) is at least 7 : 3. Below that it falls in proportion, to 3R ÷ 7. Under stress, a PXS settles for less instead of the system defending a number ([formula](chain-parameters.md#pixa-supra-pxs-and-the-price-feed), [how it works](../05-pixa-supra/haircut-corridor-and-settlement.md#the-haircut)).
@@ -160,6 +161,12 @@ From [hardfork 31](#hardfork-31), a root post that its author has minted: a reco
 
 ### Node
 A computer running hived, the chain's software. A follower node validates and stores the chain; a witness node also produces blocks; an API node also serves apps ([Run a Node](../10-node-operators/run-a-node.md)).
+
+### PAF
+Pixa Application Framework: Pixagram's fork of [HAF](#haf). On an API node it is a second hived that writes every block into PostgreSQL, where [Pixamind](#pixamind) reads them. Its repository and its service in the API node's setup are `paf`; both were `haf` until December 2026, and the image of release 1.31.1 keeps that name, `pixarex/haf:1.31.1`. Nothing is renamed inside the database: it is still `haf_block_log`, with the role `haf_admin` and the schemas `hive` and `hafd` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)).
+
+### PAFAH
+PAF Account History: Pixagram's fork of HAfAH, Hive's account history application for HAF, at its release 1.28.8. Pixamind's setup installs it in [PAF](#paf)'s database, and Pixamind calls its functions. Its own API is not served by the public nodes, where account history comes from hived ([JSON-RPC Surface](../12-api-reference/json-rpc.md#what-is-not-served)). Its schemas and roles keep HAfAH's names, such as `hafah_backend` and `hafah_owner`.
 
 ### Payout
 Seven days after a post is published, the rewards it has gathered are paid to its author, beneficiaries and curators. A payout below 0.020 PXS is not made.

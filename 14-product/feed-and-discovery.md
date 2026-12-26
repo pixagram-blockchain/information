@@ -9,11 +9,11 @@ The home page of pixagram.com is a wall of artworks in one of four orders, with 
 ```mermaid
 flowchart LR
     APP["app: Feed, FeedPersonal, Community pages"] -->|"bridge.get_ranked_posts<br/>condenser_api.get_discussions_by_created<br/>get_discussions_by_feed"| HM["Hivemind"]
-    HM --> HAF["HAF"] --> CHAIN["blocks: comment, vote, custom_json"]
+    HM --> PAF["PAF"] --> CHAIN["blocks: comment, vote, custom_json"]
     APP -->|"condenser_api.get_accounts"| HIVED["hived"]
 ```
 
-No list is a chain fact. The chain holds posts, votes and `custom_json` operations; Hivemind reads them and keeps scores, follow tables and community membership; the app asks Hivemind for 20 posts at a time and filters them again on the device ([Data Model](../11-protocol-reference/data-model.md#derived-haf-and-hivemind)).
+No list is a chain fact. The chain holds posts, votes and `custom_json` operations; Hivemind reads them and keeps scores, follow tables and community membership; the app asks Hivemind for 20 posts at a time and filters them again on the device ([Data Model](../11-protocol-reference/data-model.md#derived-paf-and-hivemind)).
 
 ## The four sorts
 
