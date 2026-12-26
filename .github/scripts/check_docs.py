@@ -41,6 +41,7 @@ RETIRED = {
     r"Pixa Operations": "Pixa Rex S.A.",
     r"pixagram-blockchain/(pixagram|hivemind|dpixa)(?![-\w.])": "pixacore / pixamind / pixaclient",
     r"pixagram-blockchain/(witness|pixagram-node)(?![-\w])": "pixa-node-witness / pixa-node-api",
+    r"pixagram-blockchain/haf(?![-\w.])": "paf",
     r"\bpixa\.ico\b": "pixa.rex",
     r"Pixagram AG\b": "Pixagram SA",
     r"Decentralized Proposal Fund": "Decentralized Pixa Fund (DPF)",

@@ -163,8 +163,8 @@ A read of an account's balance can therefore show a transfer that `get_transacti
 | Index | What it indexes | When | Served through |
 |---|---|---|---|
 | **Account history** (`account_history_rocksdb` plugin on API nodes) | Every operation and virtual operation, by account and by transaction id | On irreversibility | `account_history_api`, `condenser_api.get_account_history`, `get_transaction`, `get_ops_in_block` |
-| **HAF** (a second hived writing into PostgreSQL) | Every block, operation and account | As blocks arrive; reversible blocks are kept in a separate set and promoted or discarded | Not directly |
-| **Hivemind** (reads HAF) | Posts, votes, follows, reblogs, communities, notifications: the social view | After HAF, as a forking application: it follows a replaced block back | `bridge.*`, `follow_api.*`, `tags_api.*`, 23 `condenser_api` calls |
+| **PAF** (a second hived writing into PostgreSQL) | Every block, operation and account | As blocks arrive; reversible blocks are kept in a separate set and promoted or discarded | Not directly |
+| **Hivemind** (reads PAF) | Posts, votes, follows, reblogs, communities, notifications: the social view | After PAF, as a forking application: it follows a replaced block back | `bridge.*`, `follow_api.*`, `tags_api.*`, 23 `condenser_api` calls |
 
 Two details matter for programs. Hivemind reads `custom_json` operations it understands, such as `follow` and `community`, and ignores the rest, so a follow is a chain fact the moment it is in a block but a feed fact only once Hivemind has processed that block, usually a few seconds later. And Hivemind keeps notifications for 90 days; older interactions remain in the account history but leave `bridge.account_notifications` ([Notifications](../14-product/notifications.md)).
 

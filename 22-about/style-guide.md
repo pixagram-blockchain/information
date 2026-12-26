@@ -87,6 +87,7 @@ Not this:
 | Upgrades | hardfork 30 in prose, HF30 in tables | |
 | Organisations | Pixagram SA (Switzerland), Pixa Omnibus Foundation (Cayman Islands), Pixa Rex S.A. (Panama) | Don't confuse the Foundation with the `pixa.omnibus` account. |
 | The older chains | Steem and Hive for the chains; STEEM and HIVE for their tokens | |
+| The node that writes the chain into PostgreSQL, and the account history application installed there | PAF, PAFAH | Pixagram's forks of HAF and HAfAH. Write HAF and HAfAH for Hive's own, and for the names kept inside the database, such as `haf_block_log` and `hafah_backend`. |
 | Operations and API methods | `comment`, `transfer`, `condenser_api.get_accounts` | code format |
 | Web addresses | pixagram.com for the app, pixa.org for developers, `api.pixagram.com` for the API | |
 
@@ -100,6 +101,7 @@ These appear in older posts, articles and documentation. Do not reuse them. When
 | pixagram.dev as an API endpoint | `api.pixagram.com` or another public node | It no longer serves an API. |
 | Pixa Operations S.A. | Pixa Rex S.A. | Pixa Rex S.A. replaced it as operator. |
 | Links to the repositories `witness` and `pixagram-node` of `pixagram-blockchain` | `pixa-node-witness`, `pixa-node-api` | The two setups were renamed in December 2026. GitHub redirects the earlier links, but only until another repository takes the name. |
+| Links to the repository `haf` of `pixagram-blockchain`; HAF and HAfAH as the names of what Pixa's nodes run | `paf`; PAF and PAFAH | The framework was named PAF and its repository `paf` in December 2026, and HAfAH was forked as `pafah`. GitHub redirects the earlier links, but only until another repository takes the name; a tag or a commit keeps its name and changes only the repository's. The image `pixarex/haf:1.31.1` keeps its name. |
 | Links to the repositories `pixagram`, `hivemind` and `dpixa` of `pixagram-blockchain` | `pixacore`, `pixamind`, `pixaclient` | The code moved in 2026-11. The new repositories hold the earlier commits, so a permalink keeps its commit and changes only the repository's name. |
 | `pixa.ico`, "ICO pool", "ICO" | `pixa.rex`; "token generation event (TGE)" | The account name never shipped, and "ICO" presents tokens as an investment offering. |
 | Pixagram AG | Pixagram SA | The company presents itself publicly as Pixagram SA. |

@@ -8,7 +8,7 @@ A node is a copy of hived that downloads every block, checks it against the rule
 |---|---|---|
 | **Follower** | Nothing: it validates and stores the chain, and can answer queries on your machine | this page |
 | **Witness** | The `witness` plugin, a signing key and a price feed | [Become a Witness](become-a-witness.md) |
-| **API node** | Account history, HAF, the Pixamind indexer and a public gateway | [Run an API Node](run-an-api-node.md) |
+| **API node** | Account history, PAF, the Pixamind indexer and a public gateway | [Run an API Node](run-an-api-node.md) |
 
 ## What you need
 

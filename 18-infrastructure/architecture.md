@@ -1,6 +1,6 @@
 # Architecture
 
-> **Status: Live.** The network as run on 2026-10-08: the `pixa-node-api` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions and witnesses as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. The price feed's sources are those of `bigmac-feed` v1.6.0, released on 2026-12-15. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran. Hostnames of the operator's private services are not published here.
+> **Status: Live.** The network as run on 2026-10-08: the `pixa-node-api` stack at commit `4a271e8`, the app at commit `ca1d157`. Versions and witnesses as on 2026-11-03: hived 1.30.1 on the 21 scheduled witnesses and the six public API nodes. The price feed's sources are those of `bigmac-feed` v1.6.0, released on 2026-12-15. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` (since renamed `paf`) and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran. Hostnames of the operator's private services are not published here.
 
 This page draws the whole network from a reader's browser down to the witnesses, names every program in the path and who runs it, and follows the data through them. [Chain Architecture](../09-developers/chain-architecture.md) explains the same parts from a developer's seat; [Run a Node](../10-node-operators/run-a-node.md) and [Run an API Node](../10-node-operators/run-an-api-node.md) say how to run them. This page is about how they are deployed today.
 
@@ -22,7 +22,7 @@ flowchart TB
         CADDY["Caddy: TLS, compression"] --> JUSSI["Jussi (OpenResty): routing, renames"]
         JUSSI --> HIVED["hived 1.30.1<br/>chain API, account history"]
         JUSSI --> HM["Hivemind<br/>social API"]
-        HAF["HAF: hived + PostgreSQL"] --> HM
+        PAF["PAF: hived + PostgreSQL"] --> HM
     end
     subgraph WIT["Witness nodes"]
         W["hived 1.30.1 with the witness plugin<br/>21 scheduled"]
@@ -32,7 +32,7 @@ flowchart TB
     APP --> CADDY
     APP --> ACC & SRCH & UPL & PROXY & FX
     HIVED <-->|"P2P"| W
-    HAF <-->|"P2P"| HIVED
+    PAF <-->|"P2P"| HIVED
     W <-->|"P2P"| W
 ```
 
@@ -41,7 +41,7 @@ Three tiers, with a different kind of trust in each:
 | Tier | Programs | Who runs them | If one fails |
 |---|---|---|---|
 | **Consensus** | The witness nodes: hived with the `witness` plugin and a block-signing key, and each witness's price-feed program, which reads outside sources: a file of Big Mac prices, PIXA's two markets and exchange-rate services | The elected witnesses, each on their own server ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) | The others keep producing; the chain continues while at least one does. If no market can be read, the program publishes nothing and the chain keeps that witness's last feed for up to 7 days ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-the-feed-cannot-do)) |
-| **Access** | The six public API nodes: Caddy, Jussi, hived, HAF, Hivemind | The operator runs one; five witnesses run one each | Clients switch to another node; every node serves the same chain |
+| **Access** | The six public API nodes: Caddy, Jussi, hived, PAF (Pixagram's fork of HAF, [Glossary](../21-reference/glossary.md#paf)), Hivemind | The operator runs one; five witnesses run one each | Clients switch to another node; every node serves the same chain |
 | **Application services** | The static app, the account service, the search service, the upload service and image proxy; Frankfurter, a third party, for currency rates | Pixagram SA and Pixa Rex S.A.; Frankfurter by its own maintainers | Sign-up, search, blog images or currency display stop working; posting, voting and transfers do not, because they need only an API node |
 
 Nothing in the third tier touches consensus. A reader with a hived of their own needs none of it ([Chain Architecture](../09-developers/chain-architecture.md#where-each-kind-of-data-lives)).
@@ -76,7 +76,7 @@ A witness node is not an API node: it answers no public calls, and the five witn
 1. The browser loads the app, a static site, from pixagram.com.
 2. The app picks a public node and calls `bridge.get_ranked_posts` (20 posts), `condenser_api.get_accounts` for the authors and `get_dynamic_global_properties` ([Feed and Discovery](../14-product/feed-and-discovery.md)).
 3. Caddy terminates TLS, Jussi routes the social call to Hivemind and the chain calls to hived, and renames fields on the way back ([JSON-RPC Surface](../12-api-reference/json-rpc.md#routing)).
-4. Hivemind answers from PostgreSQL, where HAF wrote the blocks and Hivemind's own tables hold the scores; hived answers from its state.
+4. Hivemind answers from PostgreSQL, where PAF wrote the blocks and Hivemind's own tables hold the scores; hived answers from its state.
 5. Artworks arrive inside the posts, as data URIs; an image inside a blog post is a link, loaded through the image proxy ([Pixel Art On Chain](../03-art-on-chain/pixel-art-on-chain.md#images-that-live-elsewhere)).
 
 ### A user publishes an artwork
@@ -84,7 +84,7 @@ A witness node is not an API node: it answers no public calls, and the five witn
 1. The app builds a `comment` operation with the image in the body and signs it in the browser with the posting key ([Transaction Lifecycle](../11-protocol-reference/transaction-lifecycle.md)).
 2. It sends `condenser_api.broadcast_transaction` to the chosen node. Caddy, Jussi, hived; hived checks it and relays it over P2P.
 3. The next scheduled witness includes it in a block, within 3 seconds.
-4. Every hived, including the API nodes', applies the block. HAF writes it into PostgreSQL; Hivemind indexes it a few seconds later; the account-history plugin stores it once the block is irreversible.
+4. Every hived, including the API nodes', applies the block. PAF writes it into PostgreSQL; Hivemind indexes it a few seconds later; the account-history plugin stores it once the block is irreversible.
 5. The artwork appears in Newer at once from Hivemind, and in Hottest and Trending as it is voted.
 
 ### A user signs up
@@ -99,9 +99,9 @@ Sign-up is the one everyday action that depends on a Pixagram-run server. Anyone
 
 | Data | Lives in | Copies |
 |---|---|---|
-| The chain: every block since genesis | `block_log` of every hived: 8 witnesses, 6 API nodes, 6 HAF instances, and anyone else's node | at least 20 on 2026-10-08 |
+| The chain: every block since genesis | `block_log` of every hived: 8 witnesses, 6 API nodes, 6 PAF instances, and anyone else's node | at least 20 on 2026-10-08 |
 | Current state: balances, votes, witnesses | Every hived's `shared_memory.bin`, rebuilt from the blocks | the same |
-| Social index: feeds, follows, communities, notifications | Each API node's PostgreSQL | 6, each rebuilt from its HAF |
+| Social index: feeds, follows, communities, notifications | Each API node's PostgreSQL | 6, each rebuilt from its PAF |
 | Account history | Each API node's RocksDB | 6 |
 | Artwork and post search index | The search service | 1, the operator's |
 | Blog images | Arweave, a separate permanent-storage network | Arweave's replication |

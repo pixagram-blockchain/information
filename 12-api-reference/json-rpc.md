@@ -188,7 +188,7 @@ In responses from hived, the gateway renames 28 Hive field names to Pixa's; in r
 | WebSockets or any streaming | The gateway and Caddy serve HTTPS only | Poll: `get_dynamic_global_properties` every 3 seconds for new blocks, `block_api.get_block_range` to catch up |
 | `wallet_bridge_api` | Not loaded on the public nodes, so `cli_wallet` cannot connect to them ([CLI Wallet](../10-node-operators/cli-wallet.md)) | Your own node, or a library |
 | `transaction_status_api` | Not loaded | `database_api.is_known_transaction`, then `condenser_api.get_transaction` once irreversible ([Transaction Lifecycle](../11-protocol-reference/transaction-lifecycle.md#8-irreversible)) |
-| HAF and HAfAH | Installed behind Hivemind but not routed; `account_history_api` is hived's own plugin | hived's `account_history_api` |
+| PAF and PAFAH | Installed behind Hivemind but not routed; `account_history_api` is hived's own plugin | hived's `account_history_api` |
 | Hivemind's `database_api.find_comments`, `find_votes`, `list_votes`, `hive.*`, `search-api.find_text` | Routed to hived, which does not have them | `bridge.get_post`, `bridge.get_discussion`, `condenser_api.get_active_votes` |
 | `condenser_api.get_discussions_by_promoted`, `get_account_votes`, `get_state` | The first has no sort behind it, the second Hivemind refuses as no longer supported, the third reaches hived, which lacks it | `bridge.get_ranked_posts` (there is no promoted sort, [Feed and Discovery](../14-product/feed-and-discovery.md#the-four-sorts)); `account_history_api` for an account's votes |
 | A search API | The app's search calls a separate service run by the operator, with no published API ([Search](../14-product/search.md)) | `condenser_api.lookup_accounts`, `bridge.list_communities`, `bridge.get_trending_topics` |
@@ -199,7 +199,7 @@ In responses from hived, the gateway renames 28 Hive field names to Pixa's; in r
 
 Three things a program must know when it reads social data from the public nodes:
 
-- **Reputation is empty.** The tracker that computes it for Hivemind does not run on the public nodes, so `condenser_api.get_account_reputations` as routed to Hivemind returns 0 for every account, and `bridge.get_profile`, `bridge.get_account_posts` and `bridge.get_ranked_posts` return 25, the bottom of Hivemind's display scale, for everyone. hived's `reputation_api.get_account_reputations` has the real figures ([Data Model](../11-protocol-reference/data-model.md#derived-haf-and-hivemind)).
+- **Reputation is empty.** The tracker that computes it for Hivemind does not run on the public nodes, so `condenser_api.get_account_reputations` as routed to Hivemind returns 0 for every account, and `bridge.get_profile`, `bridge.get_account_posts` and `bridge.get_ranked_posts` return 25, the bottom of Hivemind's display scale, for everyone. hived's `reputation_api.get_account_reputations` has the real figures ([Data Model](../11-protocol-reference/data-model.md#derived-paf-and-hivemind)).
 - **Vote `rshares` are a million times the chain's** for votes cast before block 905,693 and equal to the chain's after ([Differences from Hive](../09-developers/differences-from-hive.md#hivemind)).
 - **Posts are Hivemind's copies.** hived serves no post text, and the gateway sends `get_content` and `get_active_votes` to Hivemind, although hived could answer the second from its own state ([Data Model](../11-protocol-reference/data-model.md#derived-the-hived-state)).
 

@@ -40,7 +40,7 @@ Hivemind writes one notification per qualifying event, for the account concerned
 Hivemind gives each notification a **score** and `bridge.account_notifications` returns only those at or above `min_score`, which defaults to 25. The app does not pass `min_score`, so the default applies ([`bridge_api_account_notifications.sql:25-31`][minscore]):
 
 - A vote's score comes from its value: below 0.020 PXS it is -1 and the vote is **not listed**; from 0.020 PXS it is 25, from 0.100 PXS 50, and so on to 100 ([`notifications_view.sql:3-15`][votescore]). Since hardfork 30 small accounts' votes count, but most of them still fall under this line.
-- Every other type's score is the actor's reputation on Hivemind's 0 to 100 scale. Hivemind's reputation tracker does not run on the public nodes, so every actor scores 25 and every follow, reply, mention or community action is listed ([`massive_sync.sql:2401-2462`][repscore]; [Data Model](../11-protocol-reference/data-model.md#derived-haf-and-hivemind)).
+- Every other type's score is the actor's reputation on Hivemind's 0 to 100 scale. Hivemind's reputation tracker does not run on the public nodes, so every actor scores 25 and every follow, reply, mention or community action is listed ([`massive_sync.sql:2401-2462`][repscore]; [Data Model](../11-protocol-reference/data-model.md#derived-paf-and-hivemind)).
 
 **Not notifications**, because Hivemind does not generate them: transfers and other wallet events, power-ups and power-downs, delegations, proposal votes and payments, witness votes, reward payouts. The wallet's *History* tab is where those appear ([Wallet Basics](../08-guides/wallet-basics.md#history-and-taxes)), read from `condenser_api.get_account_history`.
 
