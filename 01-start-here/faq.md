@@ -1,6 +1,6 @@
 # FAQ
 
-> **Status: Live.** Short answers, each linking to the page that explains it. Last checked 2026-10-08; the answer on what PIXA is worth on 2026-11-03, and the answers on selling art and on hardfork 31 on 2026-12-12.
+> **Status: Live.** Short answers, each linking to the page that explains it. Last checked 2026-10-08; the answer on what PIXA is worth on 2026-12-28, and the answers on selling art and on hardfork 31 on 2026-12-12.
 
 ## Using Pixagram
 
@@ -57,7 +57,7 @@ No. Holding earns nothing by itself. Rewards pay for publishing, curating and pr
 No. New PIXA is issued every block, at a yearly rate that started at about 9.8% and falls to 0.95% by about 2047 ([Issuance](../21-reference/chain-parameters.md#issuance)).
 
 **What is PIXA worth?**
-These pages quote no price. PIXA has traded on one market since 2026-10-15, and most witnesses' price feeds read it ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)). The app does not read it yet: its fiat values still use a fixed placeholder price ([Wallet Basics](../08-guides/wallet-basics.md#open-your-wallet)).
+These pages quote no price. PIXA has traded since 2026-10-15, and most witnesses' price feeds read its markets ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)). The app's wallet values your tokens at the market price it reads from Pixa Markets, and shows that price ([Wallet Basics](../08-guides/wallet-basics.md#open-your-wallet)).
 
 ## Safety and control
 
