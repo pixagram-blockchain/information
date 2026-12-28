@@ -1,6 +1,6 @@
 # Resilience and Cascades
 
-> **Status: Live.** The measures on this page come from the running chain, read at block 917,250 on 2026-10-06; the feeds, voters and treasury again on 2026-11-03. The vocabulary comes from ecology and physics, as the PXS design notes use it.
+> **Status: Live.** The measures on this page come from the running chain, read at block 917,250 on 2026-10-06; the feeds, voters and treasury again on 2026-11-03, and the chain's own order book on 2026-12-28. The vocabulary comes from ecology and physics, as the PXS design notes use it.
 
 PXS promises no price. The design notes argue that it fails gently rather than suddenly: it has no cliff to fall from and no tightly coupled web to carry a collapse. This page tests that argument with two ideas, resilience and self-organised criticality, and with the chain's own numbers.
 
@@ -25,7 +25,7 @@ The thresholds are on [Chain Parameters](../21-reference/chain-parameters.md#pix
 
 **PXS's conversion value has one.** Above a collateral ratio of 7/3, the haircut factor is 1. Below it, the factor falls in a straight line, and when the ratio recovers, it rises back along the same line. There is no separate state to fall into. The print stop is a step, not a slope, but it too reverses as soon as the debt ratio falls below 20%, because the chain recomputes the print rate in every block.
 
-**A market price is another matter.** What the protocol defines is the conversion value. A market can still leave it far behind: SBD closed at 13.76 US dollars on 2017-12-19 and at 0.52 on 2019-11-13, while its conversion delivered about a dollar and about 70 cents ([From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md#sbd-in-practice)). A market can also lose its buyers. PXS has no market yet, so none of this has been observed for it.
+**A market price is another matter.** What the protocol defines is the conversion value. A market can still leave it far behind: SBD closed at 13.76 US dollars on 2017-12-19 and at 0.52 on 2019-11-13, while its conversion delivered about a dollar and about 70 cents ([From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md#sbd-in-practice)). A market can also lose its buyers. PXS has traded on the chain's own order book since 2026-11-19, but little: 43.644 PXS in 27 matches by 2026-12-28, when the one order there that bought PXS was for 0.022 PXS.
 
 ## How much dilution the haircut allows
 
@@ -89,4 +89,4 @@ The design notes say the supra is "engineered not to be un-shockable, but to be 
 - P. Bak, C. Tang and K. Wiesenfeld, "Self-organized criticality: An explanation of the 1/f noise", *Physical Review Letters* 59 (1987), 381–384.
 - P. Bak and K. Chen, "Self-Organized Criticality", *Scientific American* 264(1) (January 1991), 46–53.
 - **PXS design notes** (Pixagram, June 2026), §3.2, §5.3, §5.4 and §8.1.
-- **Live values,** read at block 917,250 on 2026-10-06: `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history`, `condenser_api.get_accounts`.
+- **Live values,** read at block 917,250 on 2026-10-06: `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history`, `condenser_api.get_accounts`. The order book, read at block 3,312,625 on 2026-12-28: `condenser_api.get_order_book`, `market_history_api.get_trade_history`.

@@ -111,7 +111,7 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
 
 ## What the haircut does not do
 
-- **It does not set a market price.** PXS has no market today: the chain's own order book for PIXA against PXS held no orders on 2026-11-03. On Steem in 2019, SBD traded below even its reduced conversion value ([From SBD to PXS](from-sbd-to-pxs.md#sbd-in-practice)).
+- **It does not set a market price.** On the chain's own order book for PIXA against PXS, where trades began on 2026-11-19, the orders set it ([the internal market](../11-protocol-reference/operations-reference.md#pxs-and-the-internal-market)). On Steem in 2019, SBD traded below even its reduced conversion value ([From SBD to PXS](from-sbd-to-pxs.md#sbd-in-practice)).
 - **It does not protect PXS holders.** It protects PIXA holders against dilution by lowering what each PXS delivers.
 - **It does not act on transfers or trades.** It changes what conversions at the median deliver, the fund's included, and the chain's own valuation of PXS.
 - **It is not a reserve.** No assets are set aside, and nothing is bought or sold.
@@ -135,7 +135,7 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   - conversions: [database_conversion.cpp:34-134][conv-34]; [hive_evaluator_transfer.cpp:523-586][tr-523]
   - the fee arithmetic: [asset.cpp:371-417][asset-371]
   - the constants: [config.hpp:199-202][cfg-199] and [365-372][cfg-365]
-- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, and in another at block 1,723,044 on 2026-11-03 08:59 UTC: `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history`, `condenser_api.get_accounts` for `pixa.omnibus`, `database_api.list_hbd_conversion_requests`, and on 2026-11-03 `condenser_api.get_order_book`.
+- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, and in another at block 1,723,044 on 2026-11-03 08:59 UTC: `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history`, `condenser_api.get_accounts` for `pixa.omnibus`, `database_api.list_hbd_conversion_requests`. The first trade on the order book: `market_history_api.get_trade_history`, read on 2026-12-28.
 - **Conversions:** `condenser_api.get_ops_in_block` for blocks 572,803, 673,588, 752,436 and 853,232.
 - **Hardfork dates** for Steem and Hive: the `hardfork_operation` virtual operation in each activation block ([From SBD to PXS](from-sbd-to-pxs.md#sources)).
 - **PXS design notes** (Pixagram, June 2026), §4.3, §4.4 and §4.6.

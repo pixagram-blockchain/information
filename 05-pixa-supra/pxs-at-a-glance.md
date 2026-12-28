@@ -43,7 +43,7 @@ flowchart TB
 | Send it | `transfer`, `recurrent_transfer` | As with PIXA. |
 | Keep it in savings | `transfer_to_savings` | No interest. Withdrawals take 3 days. |
 | Pay a proposal fee | `create_proposal` | 10 PXS, plus 1 PXS for each day beyond 60; paid into the fund ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md#proposing)). |
-| Trade it | `limit_order_create` | The chain has an order book for PIXA against PXS. On 2026-10-06 it held no orders and showed no trades. |
+| Trade it | `limit_order_create` | With another account, on the chain's own order book for PIXA against PXS, at the price of the orders and with no fee. The first trade was on 2026-11-19; the app's wallet has traded there since 2026-12-28 ([Wallet Basics](../08-guides/wallet-basics.md#market-conversion)). |
 
 The values, with their sources in the code, are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed).
 
@@ -106,6 +106,6 @@ Two facts shape these numbers:
 ## Sources
 
 - **Rules and code references:** [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed) and [Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md#sources).
-- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, and in another at block 1,723,044 on 2026-11-03 08:59 UTC, with the calls named above. The feeds of 2026-11-03: [Oracle and Price Feed](oracle-and-price-feed.md#sources).
+- **Live values,** read in one batch request at block 917,250 on 2026-10-06 09:14 UTC, and in another at block 1,723,044 on 2026-11-03 08:59 UTC, with the calls named above. The feeds of 2026-11-03: [Oracle and Price Feed](oracle-and-price-feed.md#sources). The first trade: `market_history_api.get_trade_history`, read on 2026-12-28.
 - **PXS design notes** (Pixagram, June 2026), Part IV and its table of technical parameters.
 - [Hive whitepaper](https://hive.io/whitepaper.pdf), §II.1 "Assets" and §III.4 "Price Feed Consensus".
