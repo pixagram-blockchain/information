@@ -1,8 +1,8 @@
 # Wallet Basics
 
-> **Status: Live.** PXS promises no price, and the wallet values PIXA at a fixed placeholder price: it does not read the market where PIXA has traded since 2026-10-15. Described from the app's code of 2026-10-04, and its prices from the code of 2026-11-01. Last checked 2026-11-03.
+> **Status: Live.** PXS promises no price, and the wallet values PIXA at a fixed placeholder price: it does not read the market where PIXA has traded since 2026-10-15. Described from the app's code of 2026-10-04, its prices from the code of 2026-11-01, and its conversions from the code of 2026-12-28. Last checked 2026-11-03, the conversions on 2026-12-28.
 
-The wallet holds your three balances: PIXA, Pixa Power and PXS ([Tokens at a Glance](../04-tokens-and-economy/tokens-at-a-glance.md)). This guide covers sending tokens, staking, savings, conversions and rewards. Every action here except claiming rewards needs your active key ([Keys and Recovery](keys-and-recovery.md)). None can be undone once it is in a block, though you can stop a power-down, a savings withdrawal, a delegation or a recurring transfer.
+The wallet holds your three balances: PIXA, Pixa Power and PXS ([Tokens at a Glance](../04-tokens-and-economy/tokens-at-a-glance.md)). This guide covers sending tokens, staking, savings, conversions and rewards. Every action here except claiming rewards needs your active key ([Keys and Recovery](keys-and-recovery.md)). None can be undone once it is in a block, though you can stop a power-down, a savings withdrawal, a delegation, a recurring transfer or an offer that waits on the market.
 
 ## Open your wallet
 
@@ -12,7 +12,7 @@ On your profile, click the wallet icon: in the sidebar on a computer, or in the 
 |---|---|---|
 | Overview | `/wallet/overview` | "Estimated Wealth", how it splits between the tokens, pending rewards, any power-down, and the **Quick Transfer**, **Keys** and **Taxes** buttons |
 | Power | `/wallet/power` | Your Pixa Power, your delegations in and out, and your power-down |
-| Pixa | `/wallet/pixa` | Your PIXA, savings, pending conversions and recurring transfers |
+| Pixa | `/wallet/pixa` | Your PIXA, pending conversions, market offers, savings and recurring transfers |
 | Supra | `/wallet/supra` | Your PXS, with the same sections |
 | History | `/wallet/history` | Your last 1,000 transactions, and **Claim Reward** |
 
@@ -56,12 +56,25 @@ Savings earn no interest on Pixa. They protect you instead: someone who steals y
 
 ## Convert between PIXA and PXS
 
-PXS promises no price. A conversion settles at the witnesses' median feed, reduced by a haircut when collateral is thin, and on 2026-11-03 that median still rested on a placeholder price for PIXA ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)). **You cannot cancel a conversion** once it is sent.
+PXS promises no price. On the Pixa tab, click **Convert** to turn PIXA into PXS; on the Supra tab, to turn PXS into PIXA. Type the amount, choose a card under "Choose method", click **Confirm**, check the summary and slide to the end.
 
-- **PIXA to PXS.** On the Pixa tab, click **Swap**. The PIXA you convert is locked as collateral, and PXS arrives at once: half the collateral converted at the feed, less a 5% fee. 3.5 days later, the chain takes what the PXS cost at the market median then, plus the fee, and returns the rest of the collateral. If the median has more than doubled by then, meaning PIXA has lost more than half its value against a Big Mac, the chain keeps all the collateral. The chain refuses this conversion while PXS printing is stopped ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pixa-into-pxs)).
-- **PXS to PIXA.** On the Supra tab, click **Swap**. The PXS leaves your balance at once, and the PIXA arrives 3.5 days later, at the median feed of that moment. There is no fee ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)).
+### Collateralized conversion
 
-Do not rely on the "Receive" figure the app shows before you confirm. It does not come from the witnesses' feed, and for PIXA to PXS it counts all the PIXA and no fee, so you receive less than half of it. PXS from PIXA is fixed at once; PIXA from PXS is fixed when the conversion settles.
+The chain converts, at the witnesses' median feed, reduced by a haircut when collateral is thin ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)). **You cannot cancel this conversion** once it is sent.
+
+- **PIXA to PXS.** The PIXA you convert is locked as collateral, and PXS arrives at once: half the collateral converted at the feed, less a 5% fee. 3.5 days later, the chain takes what the PXS cost at the market median then, plus the fee, and returns the rest of the collateral. If the median has more than doubled by then, meaning PIXA has lost more than half its value against a Big Mac, the chain keeps all the collateral. The chain refuses this conversion while PXS printing is stopped, as it was on 2026-12-28; the card then says "Suspended", and the app takes the market instead ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pixa-into-pxs)).
+- **PXS to PIXA.** The PXS leaves your balance at once, and the PIXA arrives 3.5 days later, at the median feed of that moment. There is no fee ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)).
+
+"Receive" shows an estimate. For PIXA to PXS, it is the PXS that arrives at once, without the collateral that comes back. For PXS to PIXA, it is what the median would pay now; the amount is fixed only when the conversion settles.
+
+### Market conversion
+
+You trade with other accounts, on the chain's own order book for PIXA and PXS, with no fee. The offers set the price, not the witnesses. The dialog shows the last price, the best bid and ask, the open orders and the latest trades. The book can be thin, so check the price: the app warns you when you would get at least 10% less than at the witnesses' median.
+
+- **At the best offers.** Leave the price as it is. The whole amount trades at once, or nothing does. "Maximum" stops at what the offers can take.
+- **At your own price.** Type it under "Price for 1 PXA", in PXS. What the market already pays at that price trades at once. The rest leaves your balance and waits for up to 27 days until another account takes it, which may never happen.
+
+To take back an offer that waits, open the tab of the token it sells, Pixa or Supra, and, under **Market Offers**, click × on its row. What has not traded returns to your balance at once, as it does when the time is up ([details](../11-protocol-reference/operations-reference.md#pxs-and-the-internal-market)).
 
 ## Claim rewards
 
@@ -78,17 +91,18 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 |---|---|
 | "You already have an active power down" | Wait for it to finish, or cancel it first. |
 | "ERROR: The amount is above your balance." | Lower the amount. |
+| "The market has moved: nothing was converted. Please try again." | The offers were taken or withdrawn before your conversion reached the chain. Your balance has not changed: look at the price again. |
 | "Not available on another user's wallet" | Open your own wallet. On someone else's, you can only send to them or delegate to them. |
 | "Permission required for … action" | Your session does not hold the key this action needs. Give your active key, or your master key. |
 
 ## Sources
 
 - **The wallet and its tabs:** [`PixaWalletDialog.js`][wallet]; the addresses, [`Profile.js:293-313`][profile] and [`constants.js:30`][const-30].
-- **Actions:** sending, [`PixaWalletSendDialog.js`][send]; delegating, [`PixaWalletDelegateDialog.js`][delegate]; savings, [`PixaWalletSavingsDialog.js`][savings]; conversions, [`PixaWalletSwapDialog.js`][swap]; the operations and their keys, [`pixaproxyapi.js:5842-6103`][api-5842] and [`pixaproxyapi.js:6651-6786`][api-6651].
+- **Actions:** sending, [`PixaWalletSendDialog.js`][send]; delegating, [`PixaWalletDelegateDialog.js`][delegate]; savings, [`PixaWalletSavingsDialog.js`][savings]; conversions, at commit `0744a75` (2026-12-28), [`PixaWalletSwapDialog.js`][swap], what they send, [`PixaWalletDialog.js:3041-3136`][convert-send], and taking an offer back, [`PixaWalletDialog.js:3534-3561`][offer-cancel]; the operations and their keys, [`pixaproxyapi.js:5842-6103`][api-5842] and [`pixaproxyapi.js:6651-6786`][api-6651].
 - **Values in your currency,** at commit `67bb2e5` (2026-11-01): the placeholder price, the market switch that is off and the exchange-rate source, [`pixaproxyapi.js:4391-4480`][api-4391]; the value of PXS from the median feed, [`pixaproxyapi.js:4674-4710`][api-4674]. At `ca1d157`: [`3814-3845`][api-3814] and [`4193-4214`][api-4193].
 - **Taxes:** [`PixaWalletTaxesDialog.js`][taxes].
-- **English text:** [`en.js:1655-2045`][en-1655].
-- **Chain:** power-down, delegation return and the 30-day wait, [Chain Parameters](../21-reference/chain-parameters.md#pixa-power-staking); conversions, [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#sources).
+- **English text:** [`en.js:1655-2045`][en-1655]; the convert dialog's, at `0744a75`, [`en.js:3404-3446`][en-3404].
+- **Chain:** power-down, delegation return and the 30-day wait, [Chain Parameters](../21-reference/chain-parameters.md#pixa-power-staking); conversions, [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#sources); PXS printing on 2026-12-28, `pxs_print_rate` in `condenser_api.get_dynamic_global_properties`.
 
 [wallet]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletDialog.js
 [profile]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/pages/Profile.js#L293-L313
@@ -96,7 +110,9 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 [send]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletSendDialog.js
 [delegate]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletDelegateDialog.js
 [savings]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletSavingsDialog.js
-[swap]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletSwapDialog.js
+[swap]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletSwapDialog.js
+[convert-send]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletDialog.js#L3041-L3136
+[offer-cancel]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletDialog.js#L3534-L3561
 [api-5842]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L5842-L6103
 [api-6651]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L6651-L6786
 [api-3814]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L3814-L3845
@@ -105,3 +121,4 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 [api-4674]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/67bb2e5edf9b8c4a07545cc186e24c6b2e1e596b/src/js/utils/api/pixaproxyapi.js#L4674-L4710
 [taxes]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletTaxesDialog.js
 [en-1655]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/locales/en.js#L1655-L2045
+[en-3404]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/locales/en.js#L3404-L3446

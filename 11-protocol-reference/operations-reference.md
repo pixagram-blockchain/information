@@ -1,6 +1,6 @@
 # Operations Reference
 
-> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them from hardfork 31, dated 2026-12-21 12:00 UTC ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`.
+> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08, those of the internal market on 2026-12-28. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them from hardfork 31, dated 2026-12-21 12:00 UTC ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`.
 
 Every change to the Pixa chain is one of 50 operations, signed by an account and carried in a transaction ([Transaction Lifecycle](transaction-lifecycle.md)). Where PXS appears below, PXS promises no price: it is a unit the chain converts to PIXA at the witnesses' median feed, and nothing defends its value. This page lists them all: what each does, which key signs it, its fields and limits, what it changes, what it costs in Resource Credits, and where Pixa differs from Hive. It ends with the 43 virtual operations the chain writes itself. Constants are quoted from [Chain Parameters](../21-reference/chain-parameters.md), which wins if they disagree.
 
@@ -23,7 +23,7 @@ Every change to the Pixa chain is one of 50 operations, signed by an account and
 | 2 | `transfer` | active | Sends PIXA or PXS with an optional memo | May carry VESTS from `pixa.rex` and `pixa.team` |
 | 3 | `transfer_to_vesting` | active | Powers up PIXA into Pixa Power, for oneself or another account | same as Hive |
 | 4 | `withdraw_vesting` | active | Starts, changes or cancels a power-down | same |
-| 5 | `limit_order_create` | active | Places an order on the internal PIXA/PXS market | same; unused by the app |
+| 5 | `limit_order_create` | active | Places an order on the internal PIXA/PXS market | same |
 | 6 | `limit_order_cancel` | active | Cancels an order | same |
 | 7 | `feed_publish` | active | A witness publishes its PIXA price of one PXS | The feed states a Big Mac, not a dollar |
 | 8 | `convert` | active | Converts PXS into PIXA after 3.5 days | same |
@@ -116,17 +116,23 @@ Operation ids are the position in this list; the binary serialization writes the
 
 ## PXS and the internal market
 
-PXS promises no price. These operations move between PIXA and PXS at the witnesses' median feed, reduced by the haircut when collateral is thin ([Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md)).
+PXS promises no price. The two conversions move between PIXA and PXS at the witnesses' median feed, reduced by the haircut when collateral is thin ([Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md)). The orders trade PIXA against PXS between accounts, at the prices they name: neither the feed nor the haircut applies to them.
 
 | Operation | Fields | Rules and limits | Effects | Resources |
 |---|---|---|---|---|
 | `convert` (8) | `owner`, `requestid`, `amount` in PXS | A positive PXS amount; the id unused by this account ([`ev_tr:523-537`][convert]). Cannot be cancelled. | PXS leaves the balance at once; 3.5 days later `fill_convert_request` pays PIXA at the median of that moment. | H, E, S |
 | `collateralized_convert` (48) | `owner`, `requestid`, `amount` in PIXA | PXS printing must be on (`pxs_print_rate` above 0) and the new PXS within the stop limit ([`ev_tr:539-586`][cconvert]). Cannot be cancelled. | Locks the PIXA as collateral and issues PXS at once: `collateralized_convert_immediate_conversion`. 3.5 days later `fill_collateralized_convert_request` settles at the market median plus the 5% fee and returns the rest of the collateral; a shortfall is logged as `system_warning` and the collateral is kept. | H, E, S |
-| `limit_order_create` (5) | `owner`, `orderid`, `amount_to_sell`, `min_to_receive`, `fill_or_kill`, `expiration` | One side PIXA and the other PXS; expiration within 28 days; `fill_or_kill` fails if not filled at once ([`ops.cpp:596-614`][order-val], [`ev_tr:588-613`][order-ev]). | Trades against the book: `fill_order` for each match; the rest stays until filled, cancelled or expired (`limit_order_cancelled`). | H, E, M, S |
+| `limit_order_create` (5) | `owner`, `orderid`, `amount_to_sell`, `min_to_receive`, `fill_or_kill`, `expiration` | One side PIXA and the other PXS; expiration within 28 days; `fill_or_kill` fails if not filled at once ([`ops.cpp:596-614`][order-val], [`ev_tr:588-613`][order-ev]). | Trades against the book, the best price first and each time at the price of the order already there ([`database_market.cpp:226-321`][order-match]): `fill_order` for each match; the rest stays until filled, cancelled or expired (`limit_order_cancelled`). | H, E, M, S |
 | `limit_order_create2` (21) | `owner`, `orderid`, `amount_to_sell`, `exchange_rate`, `fill_or_kill`, `expiration` | The same, with a price instead of a minimum. | The same. | H, E, M, S |
 | `limit_order_cancel` (6) | `owner`, `orderid` | The order exists. | Returns the unsold amount; `limit_order_cancelled`. | H, E |
 
-The internal market exists because Hive's does. The app does not use it, and `market_history_api` showed no trades on 2026-10-08.
+The internal market exists because Hive's does. Its first match was in block 2,190,104, on 2026-11-19 at 14:16:09 UTC; by 2026-12-28 17:02 UTC there had been 27, for 4,824.283 PIXA and 43.644 PXS in all (`market_history_api.get_trade_history`).
+
+The app has traded there since 2026-12-28, from the wallet ([Wallet Basics](../08-guides/wallet-basics.md#market-conversion)):
+
+- **At the best offers:** `limit_order_create` with `fill_or_kill`. The whole amount trades at once, or nothing does.
+- **At a price the user sets:** `limit_order_create` without `fill_or_kill`. What finds no taker waits for up to 27 days, one less than the chain allows, because the app counts them from the user's clock and the chain from its head block ([`PixaWalletDialog.js:3082-3089`][app-order]).
+- **To take an offer back:** `limit_order_cancel` ([`PixaWalletDialog.js:3534-3561`][app-cancel]).
 
 ## Accounts and keys
 
@@ -267,7 +273,8 @@ The chain writes these itself when a rule applies. They have no signature and ca
 
 - **Code**, at commit [`48f75a2`](https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443) unless marked v1.30.0. Abbreviations: `ops.cpp` = `libraries/protocol/hive_operations.cpp`; `ev` = `libraries/chain/hive_evaluator.cpp`; `ev_acc`, `ev_soc`, `ev_tr` = `hive_evaluator_account.cpp`, `hive_evaluator_social.cpp`, `hive_evaluator_transfer.cpp`; `dhf` = `dhf_evaluator.cpp`. The operation list: [`operations.hpp:21-129`](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/include/hive/protocol/operations.hpp#L21-L129). Resource counting: [`resource_count.cpp:198-560` at v1.30.0](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/rc/resource_count.cpp#L198-L560).
 - **Hardfork 30:** [Protocol Upgrades](../07-governance/protocol-upgrades.md#hardfork-30) and [`1_30.hf`](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/protocol/hardfork.d/1_30.hf).
-- **Live chain**, 2026-10-08: `condenser_api.get_chain_properties` (fee 20.000 PIXA), `condenser_api.get_dynamic_global_properties`, `market_history_api.get_recent_trades`, and the `effective_comment_vote` of a 50-VESTS account's vote after HF30 (950,000 rshares).
+- **Live chain**, 2026-10-08: `condenser_api.get_chain_properties` (fee 20.000 PIXA), `condenser_api.get_dynamic_global_properties`, and the `effective_comment_vote` of a 50-VESTS account's vote after HF30 (950,000 rshares). On 2026-12-28, for the internal market: `market_history_api.get_trade_history` from genesis on, and `condenser_api.get_ops_in_block` for block 2,190,104.
+- **App:** [`pixagram-blockchain.github.io`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/tree/0744a75a0c7b64c4838b49ae22079138fd08193a) at commit `0744a75`, which pixagram.com has served since 2026-12-28 16:28 UTC.
 - [Hive developer portal](https://developers.hive.io/): "Broadcast Ops" and "Virtual Ops".
 
 [restricted]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2792
@@ -313,6 +320,9 @@ The chain writes these itself when a rule applies. They have no signature and ca
 [cconvert]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_transfer.cpp#L539-L586
 [order-val]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hive_operations.cpp#L596-L640
 [order-ev]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_transfer.cpp#L588-L642
+[order-match]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_market.cpp#L226-L321
+[app-order]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletDialog.js#L3082-L3089
+[app-cancel]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletDialog.js#L3534-L3561
 [create-val]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/protocol/hive_operations.cpp#L45-L66
 [create-ev]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_account.cpp#L156-L208
 [claim-acc]: https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_account.cpp#L402-L462
