@@ -1,6 +1,6 @@
 # What Is Pixagram
 
-> **Status: Live.** Mainnet has run since 2026-09-04. Minting and trading artworks as NFTs is part of hardfork 31, dated 2026-12-21; it is not in force yet, and the app has no screen for it. Checked against the app at commit `ca1d157` and the chain on 2026-10-05; the app's prices against commit `67bb2e5` on 2026-11-03.
+> **Status: Live.** Mainnet has run since 2026-09-04. Minting and trading artworks as NFTs is part of hardfork 31, dated 2026-12-21; it is not in force yet, and the app has no screen for it. Checked against the app at commit `ca1d157` and the chain on 2026-10-05; the app's prices against commit `0744a75` on 2026-12-28.
 
 Pixagram is a social network for pixel art that runs on its own public blockchain, the Pixa chain. This page explains what you can do there today, what makes it different, and what is not built yet.
 
@@ -70,7 +70,7 @@ The loaned stake is enough to publish several artworks a day, and since hardfork
 - **Buying and selling artworks.** The chain's rules for it are part of hardfork 31, dated 2026-12-21: an author mints a post as an NFT in numbered copies and sells them at a fixed price ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). On 2026-12-12 the app's NFT tab was still a preview.
 - **Payout choices.** You cannot yet decline rewards or take them entirely as Pixa Power. Every post uses the default split. The chain supports both options; the app does not set them yet.
 - **Tipping** is not a separate feature; you can send a transfer from the other person's wallet page.
-- **Market prices in the app.** PIXA has traded on one market since 2026-10-15, but the app does not read it yet: the fiat values it shows use a fixed placeholder price ([Wallet Basics](../08-guides/wallet-basics.md#open-your-wallet)).
+- **Past prices.** The wallet values your tokens at PIXA's current market price and has no earlier ones, so its tax reports value every transaction at the price of the day you export them ([Wallet Basics](../08-guides/wallet-basics.md#history-and-taxes)).
 
 ## Who runs it
 

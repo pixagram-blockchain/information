@@ -1,6 +1,6 @@
 # Account Settings
 
-> **Status: Live.** Described from the app's code of 2026-10-04 (commit `ca1d157`). One setting, *Preferred Payout*, is stored but has no effect yet.
+> **Status: Live.** Described from the app's code of 2026-10-04 (commit `ca1d157`), and the source of PIXA's price from the code of 2026-12-28. One setting, *Preferred Payout*, is stored but has no effect yet.
 
 The app has two kinds of setting that look alike on screen but live in different places. Everything under *Settings* is kept in the browser and never leaves it: language, currency, how artworks are drawn, what is filtered, which node is used. Everything under *Edit profile* is written to the chain, in the account's `posting_json_metadata`, where any program can read it. This page lists both, says where each is stored and what it does, and notes where the app's behaviour differs from what its labels suggest.
 
@@ -24,7 +24,7 @@ Open them with the gear in the toolbar, or at `https://pixagram.com/+settings`. 
 | Control (label) | Choices | Default | Stored as | Effect |
 |---|---|---|---|---|
 | **Languages** | 51 locale codes, served by 27 language files; a locale without a file falls back to English | The browser's language | `locales` | The app's text. Posts are not translated. |
-| **Currency** | 34 currencies | From the locale | `currency` | The currency the wallet converts to, through Frankfurter's rates; PIXA itself has a placeholder price ([Wallet Basics](../08-guides/wallet-basics.md#open-your-wallet)) |
+| **Currency** | 34 currencies | From the locale | `currency` | The currency the wallet converts to, through Frankfurter's rates; PIXA's own price comes from Pixa Markets ([Wallet Basics](../08-guides/wallet-basics.md#open-your-wallet)) |
 | **Rendering Engine** | Square (`square`), Hexagon (`hexagon`), Retro (`crt`), Painting (`xbrz`), Painting (Fast) (`tri`) | Painting | `renderer` | How pixel art is scaled on screen; the stored image is unchanged |
 | **Disable GPU Optimization** | on, off | **on** (`mode: "CPU"`); off stores `GPU` | `mode` | Draws with the processor instead of WebGL. The default is the processor; turning the switch off enables the GPU path. |
 | **Download File Format** | PNG, WebP, JPEG | WebP | `format` | The format of a downloaded artwork |

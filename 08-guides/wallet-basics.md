@@ -1,6 +1,6 @@
 # Wallet Basics
 
-> **Status: Live.** PXS promises no price, and the wallet values PIXA at a fixed placeholder price: it does not read the market where PIXA has traded since 2026-10-15. Described from the app's code of 2026-10-04, its prices from the code of 2026-11-01, and its conversions from the code of 2026-12-28. Last checked 2026-11-03, the conversions on 2026-12-28.
+> **Status: Live.** PXS promises no price. The amounts in your currency are estimates, made from PIXA's market price. Described from the app's code of 2026-10-04, and its prices and conversions from the code of 2026-12-28. Last checked 2026-11-03, the prices and conversions on 2026-12-28.
 
 The wallet holds your three balances: PIXA, Pixa Power and PXS ([Tokens at a Glance](../04-tokens-and-economy/tokens-at-a-glance.md)). This guide covers sending tokens, staking, savings, conversions and rewards. Every action here except claiming rewards needs your active key ([Keys and Recovery](keys-and-recovery.md)). None can be undone once it is in a block, though you can stop a power-down, a savings withdrawal, a delegation, a recurring transfer or an offer that waits on the market.
 
@@ -18,7 +18,7 @@ On your profile, click the wallet icon: in the sidebar on a computer, or in the 
 
 The app writes PIXA as PXA and Pixa Power as PXP.
 
-**About the amounts in your currency.** The wallet does not read PIXA's market. It values PIXA and Pixa Power at a fixed placeholder of 0.12 USD, and one PXS at that placeholder times the witnesses' median feed ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). The rate to your currency comes from Frankfurter, and you choose the currency in Settings. These amounts are not prices anyone has paid.
+**About the amounts in your currency.** They are estimates, not offers. The wallet takes PIXA's price from [Pixa Markets](https://pixa.markets): the average price paid over the last day of trading, on every market it follows. It values Pixa Power at the same price, and one PXS at that price times the median feed at which the chain converts PXS ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). "Priced at …", on the Pixa and Supra tabs, shows the price in use. On a day without a trade, it comes from Pixa Markets' own estimate. When Pixa Markets does not answer, the wallet keeps the last price it read, or a fixed 0.025 USD if it has read none yet, and does not say so. The rate to your currency comes from Frankfurter, and you choose the currency in Settings.
 
 ## Send tokens
 
@@ -83,7 +83,7 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 ## History and taxes
 
 - **History** lists incoming and outgoing transfers, your own operations and rewards, with a filter for each. **Hide dust** hides rows under 1.
-- **Taxes**, on the overview, exports your history as CSV, JSON or PDF for the dates and the country you choose. It values every transaction at today's placeholder price, whatever its date, so its amounts are not market values.
+- **Taxes**, on the overview, exports your history as CSV, JSON or PDF for the dates and the country you choose. It values every transaction at the wallet's price when you export, whatever the transaction's date, so its amounts are not what the tokens were worth at the time.
 
 ## If something goes wrong
 
@@ -99,7 +99,7 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 
 - **The wallet and its tabs:** [`PixaWalletDialog.js`][wallet]; the addresses, [`Profile.js:293-313`][profile] and [`constants.js:30`][const-30].
 - **Actions:** sending, [`PixaWalletSendDialog.js`][send]; delegating, [`PixaWalletDelegateDialog.js`][delegate]; savings, [`PixaWalletSavingsDialog.js`][savings]; conversions, at commit `0744a75` (2026-12-28), [`PixaWalletSwapDialog.js`][swap], what they send, [`PixaWalletDialog.js:3041-3136`][convert-send], and taking an offer back, [`PixaWalletDialog.js:3534-3561`][offer-cancel]; the operations and their keys, [`pixaproxyapi.js:5842-6103`][api-5842] and [`pixaproxyapi.js:6651-6786`][api-6651].
-- **Values in your currency,** at commit `67bb2e5` (2026-11-01): the placeholder price, the market switch that is off and the exchange-rate source, [`pixaproxyapi.js:4391-4480`][api-4391]; the value of PXS from the median feed, [`pixaproxyapi.js:4674-4710`][api-4674]. At `ca1d157`: [`3814-3845`][api-3814] and [`4193-4214`][api-4193].
+- **Values in your currency,** at commit `0744a75` (2026-12-28): where PIXA's price is read and what each figure means, [`pixaproxyapi.js:4796-4831`][api-4796]; what replaces it, [`pixaproxyapi.js:4932-4982`][api-4932], and the fixed 0.025 USD, [`pixaproxyapi.js:4744-4752`][api-4744]; the value of PXS from the median feed, [`pixaproxyapi.js:5047-5083`][api-5047]; the exchange rate, [`pixaproxyapi.js:5147-5177`][api-5147]; the one price of the tax export, [`PixaWalletTaxesDialog.js:238-274`][taxes-238].
 - **Taxes:** [`PixaWalletTaxesDialog.js`][taxes].
 - **English text:** [`en.js:1655-2045`][en-1655]; the convert dialog's, at `0744a75`, [`en.js:3404-3446`][en-3404].
 - **Chain:** power-down, delegation return and the 30-day wait, [Chain Parameters](../21-reference/chain-parameters.md#pixa-power-staking); conversions, [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#sources); PXS printing on 2026-12-28, `pxs_print_rate` in `condenser_api.get_dynamic_global_properties`.
@@ -115,10 +115,12 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 [offer-cancel]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletDialog.js#L3534-L3561
 [api-5842]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L5842-L6103
 [api-6651]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L6651-L6786
-[api-3814]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L3814-L3845
-[api-4193]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/api/pixaproxyapi.js#L4193-L4214
-[api-4391]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/67bb2e5edf9b8c4a07545cc186e24c6b2e1e596b/src/js/utils/api/pixaproxyapi.js#L4391-L4480
-[api-4674]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/67bb2e5edf9b8c4a07545cc186e24c6b2e1e596b/src/js/utils/api/pixaproxyapi.js#L4674-L4710
+[api-4744]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/utils/api/pixaproxyapi.js#L4744-L4752
+[api-4796]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/utils/api/pixaproxyapi.js#L4796-L4831
+[api-4932]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/utils/api/pixaproxyapi.js#L4932-L4982
+[api-5047]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/utils/api/pixaproxyapi.js#L5047-L5083
+[api-5147]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/utils/api/pixaproxyapi.js#L5147-L5177
+[taxes-238]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/components/PixaWalletTaxesDialog.js#L238-L274
 [taxes]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PixaWalletTaxesDialog.js
 [en-1655]: https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/locales/en.js#L1655-L2045
 [en-3404]: https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75a0c7b64c4838b49ae22079138fd08193a/src/js/locales/en.js#L3404-L3446
