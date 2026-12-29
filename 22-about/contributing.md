@@ -35,7 +35,7 @@ Open an issue in this repository. Name the page and the sentence, and say what t
 ## How changes are reviewed
 
 - **The checks run on every pull request** and on every push to `main` ([`check.yml`](../.github/workflows/check.yml)).
-- **Owners review their paths.** [`CODEOWNERS`](../.github/CODEOWNERS) asks the owner to review every change, and the chain maintainer to review changes to `09-developers`, `10-node-operators`, `11-protocol-reference`, `12-api-reference`, `18-infrastructure`, `19-economics-lab` and `21-reference` as well. Where two owners are listed, the approval of either satisfies the rule.
+- **Owners review their paths.** [`CODEOWNERS`](../.github/CODEOWNERS) asks the owner to review every change. Where two owners are listed for a path, the approval of either satisfies the rule.
 - **Approval becomes binding** when `main` is protected with "Require a pull request before merging" and "Require review from Code Owners". That is a setting of the repository, not of these files.
 
 ## What never goes into a page, an issue or a pull request

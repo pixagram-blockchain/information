@@ -127,7 +127,7 @@ The [Style Guide](22-about/style-guide.md) has the rest.
 
 ## Review
 
-[`.github/CODEOWNERS`](.github/CODEOWNERS) routes each change to its reviewers. The pages on PXS, distribution, the legal entities and legal text need the owner's approval; chain facts are also checked by the chain maintainer. To make that approval binding, protect `main` with **Require a pull request before merging** and **Require review from Code Owners**.
+[`.github/CODEOWNERS`](.github/CODEOWNERS) routes each change to its reviewers. The pages on PXS, distribution, the legal entities and legal text need the owner's approval, and the owner reviews every other change too. To make that approval binding, protect `main` with **Require a pull request before merging** and **Require review from Code Owners**.
 
 ## Licence
 
