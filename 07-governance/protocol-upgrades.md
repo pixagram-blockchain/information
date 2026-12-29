@@ -1,14 +1,15 @@
 # Protocol Upgrades
 
-> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.31.1. Last checked 2026-12-28.
+> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.31.1. Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](hardfork-32.md)). Last checked 2026-12-29.
 
-Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29, 30 and 31 changed, and who takes part.
+Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29 to 32 change, and who takes part.
 
 ## Three kinds of change
 
 | Kind | Examples | Who decides | How |
 |---|---|---|---|
 | Witness parameters | Account creation fee, maximum block size, subsidy for account tickets | The scheduled witnesses | Each publishes values; the chain uses their median |
+| Account lists, from hardfork 32 | Which accounts may not move value out, or may not vote | The 21 counting witnesses | Each publishes its own two lists; an account that 17 of them name is restricted ([Hardfork 32](hardfork-32.md#the-two-witness-lists)) |
 | The price feed | PIXA per PXS | The scheduled witnesses | The chain takes the median feed once an hour, and conversions use the median of the last 84 hourly samples |
 | Software outside consensus | API nodes, the indexer behind communities and feeds (Hivemind, and Pixamind from release 1.31.1), the app, the feed software | Whoever runs it | Each operator updates its own software; the chain is unaffected |
 | Consensus rules | Issuance, rewards, limits, what each operation does | The witnesses, by running a new version | A hardfork |
@@ -74,7 +75,13 @@ Tagged on 2026-10-15 as "Bastion Anchor" (commit `7191f18`), 1.30.1 merges upstr
 
 **What it changed.** NFTs minted and traded by the chain; a full vote at 3% of the mana bar and a recharge of 15% a day; an author reward curve that pays the most-voted posts more; and the five consensus changes of upstream Hive's hardfork 29. [Hardfork 31](hardfork-31.md) has each of them, the activation rule and what witnesses, node operators and applications had to do.
 
-**One number, not two.** Until release 1.31.0 Pixa's own changes were written as hardfork 32, next to a hardfork 31 that held only Hive's. They were folded into hardfork 31 before either was scheduled.
+**One number, not two.** Until release 1.31.0 Pixa's own changes were written as hardfork 32, next to a hardfork 31 that held only Hive's. They were folded into hardfork 31 before either was scheduled. The hardfork 32 below is a different one.
+
+## Hardfork 32
+
+Release 1.32.1 names hardfork 32 for 2026-12-31 12:00 UTC. It starts then if at least 17 of the 21 scheduled witnesses run that release, and otherwise as soon as the seventeenth does. It does not start earlier, because the release votes for no other time. Every node needs release 1.32.1 before it: a node on 1.31.1 stops at the hardfork.
+
+**What it changes.** Conversions between PIXA and PXS are limited by the Pixa Power an account holds. The PXS part of author rewards, and the pay of proposals, shrink from a debt ratio of 10% and end at 15%, where new PIXA → PXS conversions are refused too. Witnesses get two lists, and an account that 17 of them name can no longer move value out, or no longer vote. [Hardfork 32](hardfork-32.md) has each of them, and what witnesses, node operators and applications have to do.
 
 ## Hardforks 1 to 28
 
@@ -109,7 +116,7 @@ rpc condenser_api.get_witness_schedule '[]'        # hardfork_required_witnesses
 | | Steem / Hive | Pixa |
 |---|---|---|
 | Hardfork quorum | a fixed supermajority of 21 witnesses | a supermajority of the scheduled witnesses |
-| Hardforks applied | Hive: 28 by 2026 | 31: 1 to 28 at block 1, 29 at block 402,205, 30 at block 949,330, 31 at block 3,107,583 |
+| Hardforks applied | Hive: 28 by 2026 | 31: 1 to 28 at block 1, 29 at block 402,205, 30 at block 949,330, 31 at block 3,107,583; 32 is set for 2026-12-31 |
 | Signalling and activation | Versions and votes in block headers; activation at a fixed time | same |
 
 ## Sources

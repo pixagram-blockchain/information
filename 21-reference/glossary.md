@@ -22,7 +22,7 @@ Each term has one entry. Older names, and names inherited from Steem and Hive, p
 | block producer, delegate | [Witness](#witness) |
 | bandwidth | [Resource Credits](#resource-credits-rc) |
 | voting power, the voting bar | [Voting mana](#voting-mana) |
-| hardfork 32 | [Hardfork 31](#hardfork-31): the NFTs, the voting bar and the reward curve were written as hardfork 32 until release 1.31.0 |
+| hardfork 32, in a text from before 2026-12-10 | [Hardfork 31](#hardfork-31): the NFTs, the voting bar and the reward curve were written as hardfork 32 until release 1.31.0. Later texts mean [Hardfork 32](#hardfork-32) |
 | `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` | The images up to 1.30.1. From 1.31.1 they are `pixarex/pixacore`, `pixarex/haf` and `pixarex/pixamind`, named after their repositories. The second repository is now `paf`, and its images after 1.31.1 are `pixarex/paf` |
 | the repositories `witness` and `pixagram-node` | `pixa-node-witness` and `pixa-node-api`, the witness setup and the API node's, renamed in December 2026 ([Run a Node](../10-node-operators/run-a-node.md)) |
 | the services `pixagram`, `pixagram_haf`, `hivemind` | `pixacore`, `paf` and `pixamind`. They took their repositories' names at 1.31.1, and the second, `haf` at first, followed its repository to `paf` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) |
@@ -63,7 +63,7 @@ A ticket for opening an account, paid with [Resource Credits](#resource-credits-
 The value of all PIXA divided by the value of the PXS held outside the treasury, with both valued at the [median feed](#median-feed). The [haircut](#haircut) is calculated from it.
 
 ### Collateralized conversion
-Turning PIXA into PXS. You lock twice the value in PIXA and receive the PXS at once, minus a 5% fee. The conversion settles after 3.5 days, and any excess collateral comes back to you. The chain refuses it if PXS would grow past its limit ([limits](chain-parameters.md#pixa-supra-pxs-and-the-price-feed)).
+Turning PIXA into PXS. You lock twice the value in PIXA and receive the PXS at once, minus a 5% fee. The conversion settles after 3.5 days, and any excess collateral comes back to you. The chain refuses it if PXS would grow past its limit ([limits](chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). From [hardfork 32](#hardfork-32) it also needs [conversion power](#conversion-power), and Pixa Power worth more than the PXS the account holds.
 
 ### Comment
 The operation behind every post and reply. A post is a comment with no parent; a reply names its parent. On Pixagram, an artwork is a post whose body is a [data URI](#data-uri).
@@ -75,7 +75,13 @@ A group of posts with its own moderators, run by [Hivemind](#hivemind). Its name
 A parameter of the reward curves, written *s*. Pixa sets it to 2,500, far below Hive's, to suit this chain's scale.
 
 ### Conversion
-Turning PXS into PIXA. It settles after 3.5 days at the [median feed](#median-feed), reduced by the [haircut](#haircut) if one applies.
+Turning PXS into PIXA. It settles after 3.5 days at the [median feed](#median-feed), reduced by the [haircut](#haircut) if one applies. From [hardfork 32](#hardfork-32) it needs [conversion power](#conversion-power) and never pays more PIXA than the PXS were worth when it was asked for. A conversion that waits at that hardfork pays no PIXA, and its PXS come back on its normal date ([Hardfork 32](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)).
+
+### Conversion power
+From [hardfork 32](#hardfork-32), how much an account can still convert: in any 7 days, PXS worth 10% of its Pixa Power when it creates them, or 5% when it turns them into PIXA. What is used returns after 7 to 8 days ([Hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power)).
+
+### Counting witness
+From [hardfork 32](#hardfork-32), one of the 21 witnesses whose lists decide whether an account is restricted: those with the most votes that have an active signing key and votes of at least 1% of all Pixa Power.
 
 ### Curation
 Voting on posts. Voters share 40% of each post's reward. Early votes earn more than later votes of equal weight, and the reward falls further for votes cast more than 24 hours, and again more than 72 hours, after the post was published ([curve and windows](chain-parameters.md#voting-and-curation)).
@@ -87,7 +93,7 @@ An operation that carries arbitrary JSON for apps, such as follows, community ac
 Text of the form `data:image/webp;base64,…` that contains a whole image. On Pixagram, an artwork post's body is exactly one data URI holding a lossless [WebP](#webp) image, so the image itself is stored in the block.
 
 ### Debt ratio
-The value of the PXS held outside the treasury, as a share of that PXS plus all PIXA. At 20%, new PXS stops being printed. Above 30%, the [haircut](#haircut) applies.
+The value of the PXS held outside the treasury, as a share of that PXS plus all PIXA. At 20% the chain stops printing new PXS; from [hardfork 32](#hardfork-32) it prints less from 10%, and none from 15%. Above 30%, the [haircut](#haircut) applies.
 
 ### Decentralized Pixa Fund (DPF)
 The on-chain fund that pays for proposals the community votes for. It is held by the keyless account [`pixa.omnibus`](#pixaomnibus) and receives a share of every block's [issuance](#issuance). It is the counterpart of Hive's DHF ([how it pays](system-accounts.md#the-treasury-pixaomnibus)).
@@ -123,10 +129,13 @@ A factor, at most 1, applied when PXS converts to PIXA. It is 1 while the [colla
 One numbered copy of an [NFT](#nft). An NFT has 1 to 10,000 of them, numbered from 1, each with one owner. These pages also say *copy*.
 
 ### Hardfork
-A protocol upgrade. It activates once enough of the scheduled witnesses run the new version and vote for it. Hardforks 29 (2026-09-18) and 30 (2026-10-07) are the two made for Pixa so far ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
+A protocol upgrade. It activates once enough of the scheduled witnesses run the new version and vote for it. Pixa's own began with 29 (2026-09-18), 30 (2026-10-07) and 31 (2026-12-21), and 32 is set for 2026-12-31 ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
 
 ### Hardfork 31
 The upgrade active since block 3,107,583 (2026-12-21 12:00 UTC): [NFTs](#nft), a costlier vote with a slower recharge, and an author reward curve that pays the most-voted posts more. It needs release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md)).
+
+### Hardfork 32
+The upgrade set for 2026-12-31 12:00 UTC: conversions between PIXA and PXS follow the account's Pixa Power, new PXS end at a debt ratio of 15%, and witnesses get a [transfer blacklist](#transfer-blacklist) and a [vote blacklist](#vote-blacklist). It needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md)).
 
 ### Hivemind
 The social indexer behind feeds, follows and communities on API nodes up to release 1.30.1. The `bridge.*`, `follow_api.*` and `tags_api.*` API methods are answered by it. From release 1.31.1 [Pixamind](#pixamind) takes its place and answers the same methods; pages checked before that release say Hivemind.
@@ -202,13 +211,13 @@ Powering up turns PIXA into Pixa Power at once. Powering down turns it back into
 A witness's published statement of how many PIXA one PXS references: one Big Mac in the witness's country, divided by PIXA's [fair value](#fair-value) in the same currency, with `bigmac-feed` v1.6.0. Witnesses publish about once an hour; feeds older than 7 days are ignored ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md)).
 
 ### Print rate
-The share of the PXS part of author rewards that is actually paid in PXS. It is 100% while the [debt ratio](#debt-ratio) is under 20% and 0 at or above it; when it is 0, those rewards are paid in PIXA instead.
+The share of the PXS part of author rewards that is actually paid in PXS. It is 100% while the [debt ratio](#debt-ratio) is under 20% and 0 from there. What is not paid to authors in PXS is paid in PIXA instead. From [hardfork 32](#hardfork-32) it is 100% up to 10%, falls in a straight line to 0 at 15%, and applies to proposal pay too.
 
 ### Proof-of-Brain
 Paying for contributions according to stake-weighted votes. Authors are rewarded for what they publish, and curators for finding it early. The chain records the votes; people supply the judgement.
 
 ### Proposal
-A request for money from the DPF, with a receiver, a daily amount, start and end dates. It is funded while it has more votes than the [return proposal](#return-proposal), up to the fund's daily budget.
+A request for money from the DPF, with a receiver, a daily amount, start and end dates. It is funded while it has more votes than the [return proposal](#return-proposal), up to the fund's daily budget. From [hardfork 32](#hardfork-32) its pay is multiplied by the [print rate](#print-rate).
 
 ### Proxy
 Handing your governance votes to another account. It then votes your stake for witnesses and on DPF proposals, and your own proposal votes are ignored while the proxy is set.
@@ -226,7 +235,7 @@ Rebuilding a node's state by re-applying every block of its own [block log](#blo
 The stake-based allowance that pays for operations instead of fees. Every operation spends credits, bigger transactions spend more, and credits recharge fully in 5 days.
 
 ### Restricted account
-[`pixa.rex`](#pixarex) or [`pixa.team`](#pixateam). These two accounts may only move VESTS and update their own keys ([rules](system-accounts.md#restricted-accounts-pixarex-and-pixateam)).
+[`pixa.rex`](#pixarex) or [`pixa.team`](#pixateam). These two accounts may only move VESTS and update their own keys ([rules](system-accounts.md#restricted-accounts-pixarex-and-pixateam)). An account that the witnesses restrict, which the protocol allows from [hardfork 32](#hardfork-32), is something else: see [transfer blacklist](#transfer-blacklist) and [vote blacklist](#vote-blacklist).
 
 ### Return proposal
 A DPF proposal that pays back to the fund itself, so it sets the bar: only proposals with more votes are paid. On Pixa it is proposal 2.
@@ -250,10 +259,13 @@ Reward shares: the weight of a vote in the reward calculation. It is the mana th
 Balances that can only be withdrawn after a 3-day delay, which gives you time to react if your active key is stolen. Savings earn no interest on Pixa.
 
 ### Signing key
-The key a witness registers on chain and keeps on its server to sign blocks. It is separate from the account's [keys](#keys). Besides blocks, it can only update the witness's own settings, such as its URL, price feed and parameter votes; it cannot move funds ([Become a Witness](../10-node-operators/become-a-witness.md#the-two-keys)).
+The key a witness registers on chain and keeps on its server to sign blocks. It is separate from the account's [keys](#keys). Besides blocks, it can only update the witness's own settings, such as its URL, price feed and parameter votes, and from [hardfork 32](#hardfork-32) its two lists of accounts; it cannot move funds ([Become a Witness](../10-node-operators/become-a-witness.md#the-two-keys)).
 
 ### TGE
 Token generation event: the creation of the genesis allocation at block 0, on 2026-09-04. The operator, Pixa Rex S.A., initiated it.
+
+### Transfer blacklist
+From [hardfork 32](#hardfork-32), a list of accounts that each witness can publish. An account that 17 of the 21 [counting witnesses](#counting-witness) name can no longer move value out: no transfers, conversions, market orders or NFT trades. It can still receive, post and power up or down for itself ([Hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists)).
 
 ### Timeshare witness
 The 21st slot of a full witness round, which rotates among witnesses that are not in the top 20. It exists only once more than 20 witnesses are active.
@@ -266,6 +278,9 @@ See [`pixa.omnibus`](#pixaomnibus).
 
 ### VESTS
 The on-chain unit of [Pixa Power](#pixa-power-pxp), with six decimals. On Pixa, 1 VESTS has stayed worth about 1 PIXA since genesis.
+
+### Vote blacklist
+From [hardfork 32](#hardfork-32), a list of accounts that each witness can publish. An account that 17 of the 21 [counting witnesses](#counting-witness) name can no longer vote on posts, for witnesses or on proposals ([Hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists)).
 
 ### Voting mana
 How much voting an account can do. Since [hardfork 31](#hardfork-31), a full-strength vote spends 3% of the full mana bar, however much is left, and the bar recharges by 15% a day. Before, it was 2% and 20%.
@@ -316,7 +331,7 @@ The range of states a system returns to after a disturbance. Over-collateralisat
 Staying inside a band rather than pinned to a single point, the way living systems persist. PXS aims for this instead of a defended price.
 
 ### Corridor
-The design notes' band of collateral ratios, roughly 3 to 10, inside which no haircut applies. The chain does not enforce it: printing stops at a ratio of 4, and the haircut starts below 7/3 ([the two compared](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain)).
+The design notes' band of collateral ratios, roughly 3 to 10, inside which no haircut applies. The chain does not enforce it: printing stops at a ratio of 4 (5.67 from [hardfork 32](#hardfork-32)), and the haircut starts below 7/3 ([the two compared](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain)).
 
 ### Disintermediation
 Removing the layers of an issuer, custodian, reserve and redemption desk, so that holder and base meet directly. Here they meet through consensus rather than through a counterparty.

@@ -1,6 +1,6 @@
 # Differences from Hive
 
-> **Status: Live.** Compared with hived 1.28.7, the release Pixa forks. Checked against the Pixa code at tag `v1.30.0`, the gateway at commit `4a271e8` and the public nodes on 2026-10-05 and 2026-10-08. Release 1.31.1, which nodes run since hardfork 31 (2026-12-21), changed the node's field names and replaced Hivemind with Pixamind; those points were checked against `pixacore` at tag `v1.31.1` and the gateway at commit `669f60a` on 2026-12-12, when the public nodes still ran 1.30.1.
+> **Status: Live.** Compared with hived 1.28.7, the release Pixa forks. Checked against the Pixa code at tag `v1.30.0`, the gateway at commit `4a271e8` and the public nodes on 2026-10-05 and 2026-10-08. Release 1.31.1, for hardfork 31 (2026-12-21), changed the node's field names and replaced Hivemind with Pixamind; those points were checked against `pixacore` at tag `v1.31.1` and the gateway at commit `669f60a` on 2026-12-12, when the public nodes still ran 1.30.1. Hardfork 32 (2026-12-31) needs release 1.32.1 ([From release 1.32](#from-release-132)).
 
 Pixa runs Hive's code and speaks Hive's JSON-RPC, so Hive's documentation applies here with PIXA for HIVE and PXS for HBD. This page lists everything else that changes how you write code: the chain's identity, what the public API does to requests and responses, what Hivemind reports, and the protocol rules that differ. Every protocol value is on [Chain Parameters](../21-reference/chain-parameters.md); this page says what the values mean for a program.
 
@@ -12,6 +12,7 @@ Pixa runs Hive's code and speaks Hive's JSON-RPC, so Hive's documentation applie
 | Public API | A gateway renames 28 field names in responses and 19 in requests, and routes social calls to the indexer: Hivemind, and Pixamind from release 1.31.1 | [The public API](#the-public-api) |
 | Your own node | Up to 1.30.1, Hive's field names, and Pixa's ignored without an error; from 1.31, Pixa's names, and Hive's still read | [Talking to hived directly](#talking-to-hived-directly) |
 | Release 1.31 and hardfork 31 | 16 operation fields renamed, NFTs, the cost of a vote, the author reward curve | [From release 1.31](#from-release-131) |
+| Release 1.32 and hardfork 32 (2026-12-31) | Conversions limited by Pixa Power, a print rate between 0 and 100%, accounts that can be restricted, two virtual operations | [From release 1.32](#from-release-132) |
 | Hivemind | Vote rshares a million times the chain's for votes before block 905,693; reputation not computed; 20 results per `bridge` call; community names start with `portal-` | [Hivemind](#hivemind) |
 | Protocol | No interest, no stake reward, restricted genesis accounts, a vote dust threshold a thousand times smaller than Hive's since hardfork 30 | [Protocol rules that change code](#protocol-rules-that-change-code) |
 | Libraries | Hive libraries sign amounts with Hive's symbol bytes | [Libraries](#libraries) |
@@ -144,6 +145,21 @@ Release 1.31.1 is the node for hardfork 31, active since block 3,107,583 (2026-1
 | Delegation return | 7 days | Read `delegation_return_period`. |
 | NFTs | `nft_operation` and the virtual operations 93 and 94 | An account-history reader meets three new operation types ([Operations Reference](../11-protocol-reference/operations-reference.md#nfts)). A minted post can no longer be edited or deleted. |
 | Offer end dates | "never" reads `1969-12-31T23:59:59` in the node's JSON | Treat a time before 1970 as that time plus 4,294,967,296 seconds. |
+
+## From release 1.32
+
+Release 1.32.1 is the node for [hardfork 32](../07-governance/hardfork-32.md), which is set for 2026-12-31 12:00 UTC. A node that runs it earlier answers the new methods and fields, and follows the old rules until the hardfork starts. No name of an existing field changes.
+
+| Rule | From hardfork 32 | What it means for code |
+|---|---|---|
+| Conversions | Each account has a weekly conversion power | Read `conversion_power_limit` and `conversion_power_used` from `database_api.find_accounts` before you offer one, and apply them only once `last_hardfork` in `get_hardfork_properties` is 32: a 1.32.1 node fills them earlier. Converting PXS into PIXA uses twice its value. |
+| A settled conversion | Can use fewer PXS than were asked for | Read `amount_in` of `fill_convert_request`, and credit `convert_request_returned` (95) to the owner. A ledger that skips it ends up short of PXS. |
+| Conversions of PXS into PIXA that wait at the hardfork | Not paid; the PXS come back when the 3.5 days of the request are over | The same operation 95 for the whole amount, without a `fill_convert_request`. |
+| Print rate | Any value from 0 to 10000 | Use `pxs_print_rate` as a share, not as on or off, and read `pxs_start_percent` and `pxs_stop_percent` instead of assuming 20%. |
+| Proposal pay | Multiplied by the print rate | A proposal's income is not `daily_pay` × days. Sum its `proposal_pay` operations. |
+| Restricted accounts | Any operation that moves value, or any vote, can fail | Read `transfer_restricted` and `vote_restricted` from `database_api.find_accounts`, and follow `account_restriction_changed` (96). |
+| Witness votes | Removed when a vote restriction starts, without an operation of their own | An indexer of witness votes deletes them on operation 96. |
+| Number of witnesses for a restriction | 17, fixed | Read `required` from `database_api.get_blacklist_witnesses`. The quorum of a hardfork still scales. |
 
 ## Protocol rules that change code
 

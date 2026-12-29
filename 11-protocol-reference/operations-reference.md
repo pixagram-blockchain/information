@@ -1,6 +1,6 @@
 # Operations Reference
 
-> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08, those of the internal market on 2026-12-28. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them since hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`.
+> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08, those of the internal market on 2026-12-28. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them since hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`. Release 1.32.1 adds the virtual operations 95 and 96, and hardfork 32, set for 2026-12-31 12:00 UTC, changes the rules of some operations ([From hardfork 32](#from-hardfork-32)).
 
 Every change to the Pixa chain is one of 50 operations, signed by an account and carried in a transaction ([Transaction Lifecycle](transaction-lifecycle.md)). Where PXS appears below, PXS promises no price: it is a unit the chain converts to PIXA at the witnesses' median feed, and nothing defends its value. This page lists them all: what each does, which key signs it, its fields and limits, what it changes, what it costs in Resource Credits, and where Pixa differs from Hive. It ends with the 43 virtual operations the chain writes itself. Constants are quoted from [Chain Parameters](../21-reference/chain-parameters.md), which wins if they disagree.
 
@@ -12,6 +12,7 @@ Every change to the Pixa chain is one of 50 operations, signed by an account and
   - `pixa.rex` and `pixa.team` are restricted to transferring VESTS and updating their own keys and metadata; every other operation they sign fails with `This account is restricted to VESTS transfers only.` ([`database.cpp:2762-2792`][restricted], [System Accounts](../21-reference/system-accounts.md#restricted-accounts-pixarex-and-pixateam)).
   - Interest on PXS is 0 and cannot be set otherwise ([`hive_operations.hpp:432`][ops-hpp-432]).
   - `custom`, `custom_json` and `custom_binary` payloads may be 65,536 bytes, eight times Hive's 8,192 ([`config.hpp:484`][cfg-484]).
+- **From hardfork 32 (2026-12-31)** conversions, proposal pay and `witness_set_properties` follow other rules, and an account can be restricted. These rules are collected in [From hardfork 32](#from-hardfork-32) and not repeated in the rows.
 - Hive's names are kept everywhere on a 1.30 node: in operation and field names (`hbd_amount` for a PXS amount, `reward_hive` for PIXA), in error texts and in `get_config`. From release 1.31 the node writes 16 of those fields under Pixa's names (`pxs_amount`, `reward_pixa`) and still reads Hive's ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)); this page keeps the names of 1.30. The public nodes' gateway renames some fields on the way in and out ([Differences from Hive](../09-developers/differences-from-hive.md#field-renames)).
 
 ## The 50 operations
@@ -252,16 +253,50 @@ The chain writes these itself when a rule applies. They have no signature and ca
 | 88 | `collateralized_convert_immediate_conversion` | A `collateralized_convert` issues PXS at once |
 | 89 | `escrow_approved` | Both parties approved an escrow; the agent is paid |
 | 90 | `escrow_rejected` | An escrow was rejected or its deadline passed |
-| 91 | `proxy_cleared` | A proxy is removed by the chain, at vote expiry or when voting rights are declined |
+| 91 | `proxy_cleared` | A proxy ends: the user changes or clears it with `account_witness_proxy`, its votes expire, voting rights are declined or, from hardfork 32, a vote restriction starts (then directly before operation 96) |
 | 92 | `declined_voting_rights` | A decline takes effect |
 | 93 | `nft_sold` | From hardfork 31: a copy of an NFT is bought. Fields: `seller`, `buyer`, `author`, `permlink`, `edition`, `price`, `royalty` |
 | 94 | `nft_royalty` | From hardfork 31: a purchase pays a royalty to the author. Fields: `creator`, `seller`, `buyer`, `permlink`, `edition`, `royalty` |
+| 95 | `convert_request_returned` | From hardfork 32: PXS come back from a PXS → PIXA conversion at the end of its 3.5 days, because it was asked for before the hardfork, because its owner is on the transfer blacklist as it settles, or because PIXA fell and part of the PXS was not needed. Fields: `owner`, `requestid`, `amount` in PXS |
+| 96 | `account_restriction_changed` | From hardfork 32: 17 counting witnesses name an account on the same list, or the restriction ends. Fields: `account`, `blacklist` (`transfer` or `vote`), `restricted` |
+
+## From hardfork 32
+
+Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Until it starts, none of the rules in this section holds. It adds no operation that users sign, and the two virtual operations 95 and 96 in the table above. The numbers of all others stay.
+
+**Rules that change**
+
+| Operation | From hardfork 32 |
+|---|---|
+| `convert` (8) | Uses conversion power worth twice the PXS, at the median of the request; fails if the account has less left in these 7 days. Settles at the median 3.5 days later, but pays at most the PIXA measured at the request. `fill_convert_request` then shows only the PXS that were used, and operation 95 directly after it returns the rest. A conversion that waits at the hardfork pays no PIXA: operation 95 returns all its PXS on its normal date, without `fill_convert_request` ([Hardfork 32](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)). |
+| `collateralized_convert` (48) | Uses conversion power worth the new PXS. Fails from a debt ratio of 15%, if it would reach 15%, or if the account's own Pixa Power would not be worth more than the PXS it holds afterwards. |
+| `delegate_vesting_shares` (40) | Conversion power already used moves with the lent stake, so the same stake cannot be used twice. |
+| `create_proposal` (44) and the hourly pay | `proposal_pay` is the pay of the hour multiplied by the PXS print rate. What is cut is not paid later. |
+| `witness_set_properties` (42) | Takes four more keys, below. |
+
+**The four keys of the witness lists:** `transfer_blacklist_add`, `transfer_blacklist_remove`, `vote_blacklist_add` and `vote_blacklist_remove`. Each value is a set of account names in binary form: the count, then each name with its length. Each name has to be an existing account, and one operation adds and removes at most 400 names on each list, of which a witness holds at most 5,000. `props` is a sorted map, so its keys are signed in the order of their bytes. Two traps:
+
+- **A misspelt key is ignored,** without an error. Read the list back with `database_api.list_witness_blacklist` after sending it.
+- **What is sent before hardfork 32 is ignored too.** The node accepts it, but it has to be sent again after the hardfork.
+
+Adding a name costs Resource Credits, as state the node has to keep. When several witnesses publish in one transaction, the witness of the first operation pays for all names.
+
+**What a restricted account cannot send**
+
+| List | Fails |
+|---|---|
+| Transfer blacklist | `transfer`, `recurrent_transfer` (except with amount 0, which cancels one), `convert`, `collateralized_convert`, `limit_order_create` and `limit_order_create2`, `transfer_to_vesting`, `transfer_to_savings` and `transfer_from_savings` to another account, `escrow_transfer`, `set_withdraw_vesting_route` to another account, also to change or remove (percent 0) an existing route, a new or larger `delegate_vesting_shares`, `account_create`, `claim_account` and `create_claimed_account`, `create_proposal`, `comment_options` with beneficiaries, in `nft_operation` everything but withdrawing an offer, and any other operation that is not expressly left possible, such as `decline_voting_rights` |
+| Vote blacklist | `vote`, `account_witness_vote`, `account_witness_proxy`, `update_proposal_votes`, and a new or larger `delegate_vesting_shares` |
+
+The errors begin with `Account <name> is on the transfer blacklist of the witnesses` and `Account <name> is on the vote blacklist of the witnesses`.
+
+**Known operations with a new cause.** For a sender on the transfer blacklist, `fill_transfer_from_savings` returns the money to the sender, `failed_recurrent_transfer` is written for each payment that fell due (after ten in a row the recurrent transfer is deleted), `limit_order_cancelled` when one of its orders would have been filled (the order that met it goes on to the next ones in the book; a `fill_or_kill` order fails only if those cannot fill it, and the restricted order then stays), and `fill_vesting_withdraw` pays the account itself instead of its routes. When a vote restriction starts, the account's witness votes disappear without an operation of their own; an indexer removes them on operation 96.
 
 ## Compared with Hive
 
 | | Hive | Pixa |
 |---|---|---|
-| Operation list | 50 operations, 43 virtual | identical up to 1.30.1; from release 1.31, number 37 is `nft_operation` and there are 45 virtual operations |
+| Operation list | 50 operations, 43 virtual | identical up to 1.30.1; from release 1.31, number 37 is `nft_operation` and there are 45 virtual operations; 47 from release 1.32 |
 | Custom payloads | 8,192 bytes, flat cost | 65,536 bytes; cost grows with size since HF30 |
 | Vote dust threshold | 50,000,000 rshares, about 1.6 Hive Power | 50,000 rshares since HF30, 2.5 Pixa Power; before HF30 the same 50,000,000, 2,500 Pixa Power |
 | VESTS in `transfer` | never | from `pixa.rex` and `pixa.team` only |

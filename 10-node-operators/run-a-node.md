@@ -1,6 +1,6 @@
 # Run a Node
 
-> **Status: Live.** For release 1.31.1 (`pixarex/pixacore:1.31.1`) and the `pixa-node-witness` repository at commit `c709729`, which names the node's service `pixacore`; up to 1.30.1 the service was `pixagram` and the image `pixadock/pixagram`. The commands were run on 2026-10-05 with 1.30.0. The start, the sync over P2P and the upgrade from 1.30.1 were run with 1.31.1 by the repository's own check on 2026-12-12; the log lines are quoted from the hived source.
+> **Status: Live.** For release 1.32.1 (`pixarex/pixacore:1.32.1`) and the `pixa-node-witness` repository, which names the node's service `pixacore`; up to 1.30.1 the service was `pixagram` and the image `pixadock/pixagram`. The commands were run on 2026-10-05 with 1.30.0. The start, the sync over P2P and the upgrade from 1.30.1 were run with 1.31.1 by the repository's own check on 2026-12-12; the log lines are quoted from the hived source.
 
 A node is a copy of hived that downloads every block, checks it against the rules and keeps the chain's state. Run one to have your own endpoint, to answer your own queries, or as the base of a witness or an API node. This page sets up a node that follows the chain, explains its plugins and data, and covers replays, upgrades and errors.
 
@@ -71,7 +71,7 @@ cd pixa-node
 grep 'image: pixarex/pixacore' docker-compose.yml
 ```
 
-Expected output: the line `image: pixarex/pixacore:1.31.1`, indented. The service that runs it is called `pixacore`, after the node's repository. The directory that holds its data is still `pixagram/`.
+Expected output: the line `image: pixarex/pixacore:1.32.1`, indented. The service that runs it is called `pixacore`, after the node's repository. The directory that holds its data is still `pixagram/`.
 
 Start only the node, not the price feed:
 
@@ -176,7 +176,7 @@ docker compose up -d pixacore
 
 ## Upgrade to a new hived version
 
-A new version arrives as a new image tag in the repository's `docker-compose.yml`. hived records its build in `shared_memory.bin` and refuses a state file written by another version, with `Blockchain config from shared memory file mismatch current version of app.` The first start on the new image is therefore a forced replay of your block log:
+A new version arrives as a new image tag in the repository's `docker-compose.yml`. hived records its build in `shared_memory.bin` and refuses a state file written by another version, with `Blockchain config from shared memory file mismatch current version of app.` or, when the new version adds indexes as 1.32.1 does, with `Inconsistency occurs. A new index is created …`. The first start on the new image is therefore a forced replay of your block log:
 
 ```bash
 git pull
@@ -187,9 +187,11 @@ HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --n
 docker compose up -d pixacore
 ```
 
-The one-off container rebuilds the state and exits; the last line starts the node normally. If the pull fails, stop there: the old node is still running and nothing has changed.
+The one-off container rebuilds the state and exits; the last line starts the node normally. On a witness end with `docker compose up -d` instead, because `down` has stopped the price feed as well. If the pull fails, stop there: the old node is still running and nothing has changed.
 
-**The move to 1.31.1, for hardfork 31.** These are the steps for it. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC), so a node still on 1.30.1 has stopped following the chain until it makes this move ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Two things are particular to this release:
+**The move to 1.32.1, for hardfork 32.** Hardfork 32 is set for 2026-12-31 12:00 UTC ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Every node needs 1.32.1 before it: a node on 1.31.1 stops at the hardfork. The steps are the ones above, and the new tag is `pixarex/pixacore:1.32.1`. A 1.32.1 node follows the old rules until the hardfork starts, so there is no reason to wait. The replay reads the block log on your own disk: for 3.3 million blocks it took one minute on a server with 4 cores, and up to three on a busy one, so a witness misses one to three blocks. `database_api.get_version` then answers `"blockchain_version":"1.32.1"`. You can go back to 1.31.1, also with one replay, until the hardfork, and not after it. After the hardfork the same steps bring back a node that has stopped. A node still on 1.30.1 goes straight to 1.32.1, and reads the two points on 1.31.1 below as well.
+
+**The move to 1.31.1, for hardfork 31.** These are the steps for it. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC), so a node still on 1.30.1 has stopped following the chain. It now goes straight to 1.32.1 with the same commands ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Two things are particular to this release:
 
 - **The service is renamed** from `pixagram` to `pixacore`. After `git pull` the compose file no longer has a service called `pixagram`, so `docker compose stop pixagram` finds nothing. `docker compose down --remove-orphans` is what stops the old container; without `--remove-orphans` it keeps running and holds port 2001. A script or a monitor that calls `docker compose … pixagram` or `docker logs witness_pixagram_container` has to say `pixacore` and `witness_pixacore_container`. So does a `docker-compose.override.yml` written for the old name, such as the one above for port 7777: head its section `pixacore:`, or Compose stops with `service "pixagram" has neither an image nor a build context specified`.
 - **The replay takes about a minute** on two cores, for 2.8 million blocks. In the repository's check on 2026-12-12 a node running 1.30.1 followed the head of the chain again as 1.31.1 34 seconds after the upgrade began.
@@ -206,9 +208,9 @@ A node that already runs the 1.31.0 binaries takes 1.31.1 without a replay. Earl
 |---|---|---|
 | `Permission denied` at start | The data directory is not owned by the container's user | `sudo chown -R 1000:1000 ./pixagram` |
 | `Error: Headblock and statefile are inconsistent …` | The state file does not match the block log | [Replay](#replay-and-resync) |
-| `Inconsistency occurs. A new index is created …` | A plugin was added and the old state file kept | Delete `shared_memory.bin`, then replay |
+| `Inconsistency occurs. A new index is created …` | The image changed version (1.31.1 to 1.32.1 gives this message), or a plugin was added, and the old state file was kept | After a version change the [forced replay](#upgrade-to-a-new-hived-version); after adding a plugin delete `shared_memory.bin`, then replay |
 | `Blockchain config from shared memory file mismatch current version of app.` | The image changed version | The [forced replay](#upgrade-to-a-new-hived-version) |
-| `no such service: pixagram` | The repository is at 1.31.1, where the service is `pixacore` | Use `pixacore` in the command |
+| `no such service: pixagram` | The repository is at 1.31.1 or later, where the service is `pixacore` | Use `pixacore` in the command |
 | `docker compose up -d` says port 2001 is already allocated | The container of the old service is still running | `docker compose down --remove-orphans`, then `docker compose up -d pixacore` |
 | No *Syncing* lines, head block stuck at 0 | The node cannot reach a peer | Check that `p2p-seed-node = api.pixagram.com:2001` is in `config.ini` and that outbound port 2001 is open |
 | `unable to parse private key` | A `private-key =` line is present but empty | Fill it in, or comment it out ([Become a Witness](become-a-witness.md#2-set-up-the-node)) |

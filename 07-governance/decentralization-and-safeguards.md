@@ -46,12 +46,15 @@ The chain is five weeks old, and nearly all of its stake still comes from the ge
 | Conversions use the median of 3.5 days of feeds | A short-lived false feed moving conversions | [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed) |
 | Rule changes need a supermajority of the witnesses | A minority of witnesses changing the rules | [Protocol Upgrades](protocol-upgrades.md) |
 | The fund has no keys and a daily limit of 1% | Anyone spending it without votes, or emptying it quickly | [Decentralized Pixa Fund](decentralized-pixa-fund.md) |
+| From hardfork 32, conversions are limited to a weekly share of the account's Pixa Power | One holder turning a large amount of PXS into new PIXA at once | [Hardfork 32](hardfork-32.md#conversions-follow-pixa-power) |
+| From hardfork 32, restricting an account takes 17 witnesses, and every list is public | A few witnesses stopping an account, or one being stopped without a public record | [Hardfork 32](hardfork-32.md#the-two-witness-lists) |
 | An account can give up its voting rights for good | Doubt about custodians: an exchange can prove it will never vote with its customers' stake | [Pixa Power](../04-tokens-and-economy/pixa-power.md#giving-up-voting-rights) |
 
 ## What the safeguards do not do
 
 - **They do not spread stake.** Only distribution, rewards and new participants do that.
 - **They do not separate the people.** When the same accounts elect the witnesses and set the funding threshold, the separation of powers depends on those accounts' restraint.
+- **They do not stop 17 witnesses from restricting an account,** which the protocol allows from hardfork 32. As long as the same few accounts elect the witnesses, those accounts stand behind this power too, and an account on the vote blacklist cannot vote against the witnesses who put it there ([Hardfork 32](hardfork-32.md#what-this-changes-about-the-chain)).
 - **They do not cover the services most people use.** The app at pixagram.com and its account service are run by the operator, Pixa Rex S.A. The chain does not depend on them, and anyone can run a node or build another app ([Who Does What](../01-start-here/who-does-what.md)).
 
 ## What should change the figures

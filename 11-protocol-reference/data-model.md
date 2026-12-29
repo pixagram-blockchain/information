@@ -1,6 +1,6 @@
 # Data Model
 
-> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08. Release 1.31.1 and hardfork 31 (2026-12-21) added NFT records to the state, renamed 16 operation fields and replaced Hivemind with Pixamind ([from release 1.31](#from-release-131)); the rest of the page describes 1.30.
+> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08. Release 1.31.1 and hardfork 31 (2026-12-21) added NFT records to the state, renamed 16 operation fields and replaced Hivemind with Pixamind ([from release 1.31](#from-release-131)). Release 1.32.1, for hardfork 32 (2026-12-31), adds the fields in [from release 1.32](#from-release-132); the rest of the page describes 1.30.
 
 The Pixa chain stores one thing: blocks. Everything else, from an account's balance to a trending feed, is computed from them by some program, and each program keeps its own tables. This page lays out the three layers: the **canonical** data in the blocks, the **derived** state that hived, PAF and Hivemind compute from it, and the **application-only** data that exists in the Pixagram app's conventions and in a user's browser. It names the objects and fields a developer meets and says where each one lives, so that nobody mistakes an app convention for a rule of the chain.
 
@@ -133,6 +133,21 @@ hived keeps the current state in `shared_memory.bin` as indexed objects ([Chain 
 - **"A post is a post" gains one exception.** The chain still knows no artwork, licence record or deletion. From hardfork 31 it does know which posts are minted, and refuses to edit or delete those.
 - **Operation fields carry Pixa's names** as a 1.31 node writes them, and Hive's as a 1.30 node wrote them. PAF stores the JSON the node wrote when it synced the block, so a database kept through the upgrade holds both ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
 - **Pixamind takes Hivemind's place** as the derived layer. It keeps Hivemind's tables under the same schema names and adds its own under `pixamind`, among them the NFTs (`pixamind.nfts`, `pixamind.nft_editions`, `pixamind.nft_events`). Its vote `rshares` are the chain's for every block once a node has synced anew, and it follows irreversible blocks only.
+
+## From release 1.32
+
+Release 1.32 is the node for [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31). The new fields are served by `database_api`. A node on 1.32.1 fills the conversion fields before the hardfork too, but the chain enforces the limit only from the hardfork on, when `last_hardfork` in `get_hardfork_properties` is 32.
+
+| Where | New fields | Meaning |
+|---|---|---|
+| Account (`find_accounts`, `list_accounts`) | `conversion_power_limit`, `conversion_power_used` | What the account can convert into PXS in 7 days, and how much of it is used, both in PIXA. Converting PXS into PIXA uses twice its value. |
+| | `conversion_power_returns` | When used power comes back, a list of `time` and `amount`, oldest first, at most 8 entries |
+| | `transfer_restricted`, `vote_restricted` | Whether the account is restricted by the witnesses' lists |
+| Conversion request (`find_pxs_conversion_requests`, `list_pxs_conversion_requests`) | `max_payout` | The most PIXA the request can pay; missing for a request from before the hardfork |
+| Witness (`find_witnesses`, `list_witnesses`) | `transfer_blacklist_size`, `vote_blacklist_size` | How many names each of its lists holds |
+| Global properties | `pxs_start_percent`, `pxs_stop_percent` | 1000 and 1500 from the hardfork, 2000 and 2000 before; `pxs_print_rate` can then be any value from 0 to 10000 |
+
+The lists themselves, and which accounts are restricted, are read with four methods ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-132)).
 
 ## Application-only: what the Pixagram app defines
 

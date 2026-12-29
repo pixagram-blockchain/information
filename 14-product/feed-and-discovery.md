@@ -64,7 +64,7 @@ A follow is a `custom_json` operation with id `follow`, signed with the posting 
 | `["blog"]` | Follow | The follow button on a profile |
 | `[]` | Unfollow, or unmute | The same button, pressed again |
 | `["ignore"]` | Mute: the account's posts leave your feed and are hidden in lists for you | Not offered; the app writes only `blog` and `[]` |
-| `["blacklist"]`, `["follow_blacklist"]`, `["follow_muted"]`, `["reset_…"]` | Hive's blacklist and list-following features | Not offered |
+| `["blacklist"]`, `["follow_blacklist"]`, `["follow_muted"]`, `["reset_…"]` | Hive's blacklist and list-following features, which only filter what a reader sees. They have nothing to do with the witnesses' two lists of [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) | Not offered |
 
 The chain stores the operation and nothing else: no follower count, no feed. Hivemind keeps `hive_follows` and the counts that `bridge.get_profile` and `condenser_api.get_follow_count` return. A follow appears in the feed once Hivemind has processed the block, a few seconds after it is included.
 

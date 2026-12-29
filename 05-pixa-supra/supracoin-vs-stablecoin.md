@@ -68,7 +68,7 @@ Applied to the running chain:
 |---|---|
 | Peg | None. No code targets a PXS price. The feed is an input to conversions, not a target. |
 | Reserve | None. The treasury's 249,266.219 PXS are PXS, spent on proposals, not assets held behind PXS. |
-| Defence | None. The chain never buys or sells PXS. When PXS grows large, it stops printing at a debt ratio of 20%, then cuts what each PXS delivers above 30% ([thresholds](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). It adjusts; it does not defend. |
+| Defence | None. The chain never buys or sells PXS. When PXS grows large, it stops printing at a debt ratio of 20%, then cuts what each PXS delivers above 30% ([thresholds](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). From [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) it prints less from 10% and nothing from 15%, and each account converts only a share of its Pixa Power a week. It adjusts; it does not defend. |
 | Issuer | None in the protocol. PXS is created by fixed rules: author rewards, the fund's share of issuance and conversions. The 245,098.039 PXS seeded at genesis were set by the chain's code. No account can change these rules alone: a change needs a hardfork that the witnesses adopt, and on 2026-10-05 six accounts, five of them with stake, had elected all nine witnesses ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)). |
 
 The protocol has no issuer; who elects the witnesses decides how far that holds in practice.

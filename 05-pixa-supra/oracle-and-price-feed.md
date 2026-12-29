@@ -101,7 +101,7 @@ The design notes call the two medians *variety attenuators*: the first, across w
 - **About 42 hours of delay.** The median changes only once about half of its 84 samples have changed. A change that every witness makes at once reaches conversions after about 42 hours, and a change that lasts less than that never reaches them.
 - **The software adds no brake of its own.** `bigmac-feed` publishes each hour what its markets and the price file give. Its protections act on what it reads: an order book's fair value cannot leave the spread, a spread wider than 25% gives no value, the pool counts only while its bridge is open and covered, and a round without any market publishes nothing. The superseded agnostic feed also limited each publish to ±50% of the witness's current feed; `bigmac-feed` has no such limit.
 
-These delays protect conversions from a false or sudden reading. They also mean that a real fall in PIXA's value reaches the median late: for up to about two days after it, conversions still use the older value.
+These delays protect conversions from a false or sudden reading. They also mean that a real fall in PIXA's value reaches the median late: for up to about two days after it, conversions still use the older value. From [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) a fall during the 3.5 days no longer raises what a conversion out of PXS pays: the PIXA it was worth at the request is the most it can deliver.
 
 ## What it reads today
 

@@ -30,8 +30,10 @@ flowchart LR
 
 1. **Once an hour**, the chain counts the votes on every active proposal and ranks them.
 2. **The budget** is 1% of the fund's balance per day, spread over the hours: about 2,493 PXS a day on 2026-10-05.
-3. **Payment runs down the ranking.** Each proposal receives its daily pay for the hour, starting with the most-voted, until the budget runs out.
+3. **Payment runs down the ranking.** Each proposal receives its daily pay for the hour, starting with the most-voted, until the budget runs out. From hardfork 32 this pay is cut while the debt ratio is above 10% (below).
 4. **The return proposal sets the threshold.** Proposal 2 pays its receiver, the fund itself, and asks for 1,000,000 PXS a day, so it takes whatever budget is left. Any proposal with fewer votes than it receives nothing. Its vote total is therefore the funding threshold. Its payments to the fund, 25,946.984 PXS so far, cancel out.
+
+**From [hardfork 32](hardfork-32.md) (2026-12-31) pay follows the debt ratio.** Up to 10% proposals are paid in full. From there their pay falls in a straight line, by the same share as author rewards in PXS, and from 15% nothing is paid. What is not paid stays in the fund and is not made up later. The ranking and the budget are worked out as before, so a cut does not move money to proposals further down. `pxs_print_rate` in `get_dynamic_global_properties` shows the share that is paid, 10000 being all of it. Until hardfork 32 proposals are paid in full at any debt ratio. On 2026-12-28 the ratio was about 25%; at such a ratio no proposal is paid from hardfork 32 on.
 
 The fund cannot be spent any other way. No person, company or foundation holds its keys ([System Accounts](../21-reference/system-accounts.md#the-treasury-pixaomnibus)).
 
@@ -46,9 +48,9 @@ The fund cannot be spent any other way. No person, company or foundation holds i
 | Votes | 11.217 million VESTS, from 4 accounts | 7.761 million VESTS, from 1 account with stake |
 | State | **Funded** | Threshold |
 
-- **Proposal 1** had received 1,232.827 PXS by 15:00 UTC, paid as 4.583 PXS every hour. Its pay is about 4% of the daily budget. The rest of the budget returns to the fund.
+- **Proposal 1** had received 1,232.827 PXS by 15:00 UTC, paid as 4.583 PXS every hour. Its pay was about 4% of the daily budget. The rest of the budget returned to the fund.
 - **Proposal 0**, a one-day proposal in September 2026, has expired.
-- **The fund is shrinking slowly.** Since hardfork 30 it receives about 78 PXS a day (57.6 before) and pays out 110, so it shrinks by about 32 PXS a day while proposal 1 runs.
+- **The fund was shrinking slowly.** After hardfork 30 it received about 78 PXS a day (57.6 before) and paid out 110, so it shrank by about 32 PXS a day while proposal 1 was paid in full.
 
 ## Proposing
 
@@ -66,12 +68,12 @@ The fund cannot be spent any other way. No person, company or foundation holds i
 
 - **How.** In the app, use the proposals tab under Governance → Viability Management ([step by step](../08-guides/take-part-in-governance.md#vote-on-proposals)). Directly, broadcast `update_proposal_votes` with your active key. It covers up to 5 proposals at a time, all approved or all unapproved.
 - **Weight.** The same governance weight as witness votes: your own Pixa Power, less stake still in its 30-day wait, plus any proxied to you ([Witnesses and DPoS](witnesses-and-dpos.md#how-witnesses-are-elected)). If you have named a proxy, your proxy's proposal votes count for you and your own do not.
-- **Limits.** You cannot vote for a proposal that has ended. Votes lapse with 365 days of governance inactivity.
+- **Limits.** You cannot vote for a proposal that has ended. From hardfork 32 an account on the witnesses' transfer blacklist cannot create a proposal, and the votes of one on the vote blacklist do not count. Votes lapse with 365 days of governance inactivity.
 
 ## What to keep in mind
 
 - **Few voters.** On 2026-10-05, four accounts voted for the funded proposal, and a single account set the threshold ([Decentralization and Safeguards](decentralization-and-safeguards.md)).
-- **The fund pays in PXS.** PXS promises no price. A recipient who converts PXS receives PIXA at the median feed in force 3.5 days later, less any haircut. On 2026-11-03 that median still rested on a placeholder price for PIXA ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today), [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)). PXS paid out of the fund also counts in the debt ratio, which the fund's own PXS does not ([why it matters](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands)).
+- **The fund pays in PXS.** PXS promises no price. From hardfork 32 a recipient can convert, in any 7 days, only PXS worth 5% of its Pixa Power. A recipient who converts PXS receives PIXA at the median feed in force 3.5 days later, less any haircut. From hardfork 32 that is never more PIXA than the PXS were worth at the request, and PXS not needed for it come back. On 2026-11-03 that median still rested on a placeholder price for PIXA ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today), [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)). PXS paid out of the fund also counts in the debt ratio, which the fund's own PXS does not ([why it matters](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands)).
 - **A proposal is a public promise, not a contract.** The chain pays a proposal while it ranks above the threshold. It does not check that the work is done. Stakeholders can withdraw their votes at any hour.
 
 ## Inherited → changed
@@ -85,6 +87,7 @@ The fund cannot be spent any other way. No person, company or foundation holds i
 | Return proposal | id 0 | id 2 |
 | Seed at launch | Hive: Steem's treasury balance, plus the balances of 328 excluded accounts | 245,098.039 PXS |
 | Budget, fee, voting rules | 1% a day; 10 + 1 a day beyond 60; 5 proposals per vote | same |
+| Pay when the debt ratio is high | in full | from hardfork 32, less from 10% and nothing from 15% |
 
 ## Sources
 

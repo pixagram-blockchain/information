@@ -29,9 +29,9 @@ Every value, with its source in the code, is on [Chain Parameters](../21-referen
 
 Until that block a 1.31 node followed the old rules, so a node could move to it at any time before.
 
-**Two releases carry it.** 1.31.0 was tagged on 2026-12-10. Its full build, the one the Docker image makes, did not compile, so it has binaries and no image. 1.31.1, tagged on 2026-12-12, is 1.31.0 with that build fixed and nothing else changed; both vote for the same hardfork. Operators run 1.31.1.
+**Two releases carry it.** 1.31.0 was tagged on 2026-12-10. Its full build, the one the Docker image makes, did not compile, so it has binaries and no image. 1.31.1, tagged on 2026-12-12, is 1.31.0 with that build fixed and nothing else changed; both vote for the same hardfork. 1.31.1 follows the chain until [hardfork 32](hardfork-32.md) (2026-12-31 12:00 UTC), which needs 1.32.1.
 
-**The name.** Until release 1.31.0, the NFTs, the voting bar and the reward curve were written as a separate hardfork 32. They were folded into hardfork 31 before either was scheduled, so the chain has no hardfork 32. An older text that names hardfork 32 means this one.
+**The name.** Until release 1.31.0, the NFTs, the voting bar and the reward curve were written as a separate hardfork 32. They were folded into hardfork 31 before either was scheduled, so a text from before 2026-12-10 that names hardfork 32 means this one. The number now belongs to a different upgrade, [Hardfork 32](hardfork-32.md) of release 1.32.1.
 
 Check the state yourself:
 
@@ -39,12 +39,12 @@ Check the state yourself:
 rpc() { curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   -d "{\"jsonrpc\":\"2.0\",\"method\":\"$1\",\"params\":$2,\"id\":1}"; }
 
-rpc database_api.get_hardfork_properties '{}'   # last_hardfork: 31
+rpc database_api.get_hardfork_properties '{}'   # last_hardfork: 31 or higher
 rpc condenser_api.get_witness_schedule '[]'     # majority_version, hardfork_required_witnesses
 rpc condenser_api.get_witness_by_account '["nodeprime"]'   # running_version, hardfork_version_vote, hardfork_time_vote
 ```
 
-A witness that has upgraded reports `running_version` 1.31.1, `hardfork_version_vote` 1.31.0 and `hardfork_time_vote` 2026-12-21T12:00:00 after its next block.
+A witness on 1.31.1 reports `running_version` 1.31.1, `hardfork_version_vote` 1.31.0 and `hardfork_time_vote` 2026-12-21T12:00:00.
 
 ## Native NFTs
 

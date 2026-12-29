@@ -1,6 +1,6 @@
 # Run an API Node
 
-> **Status: Live.** For the `pixa-node-api` repository at commit `c60587d`: the node and PAF 1.31.1, the release for hardfork 31, and Pixamind 1.0.0, the indexer that replaces Hivemind. Its services are named after their repositories; up to 1.30.1 they were `pixagram`, `pixagram_haf` and `hivemind_*`, and `paf` was `haf` until December 2026 ([below](#the-service-haf-becomes-paf)). An API node that still runs 1.30.1 has been off the chain since 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). The repository's own check started this stack from nothing and upgraded a running 1.30.1 stack on 2026-12-12, and the move from `haf` to `paf` was run on a synced stack on 2026-12-26. On 2026-12-28 `api.pixagram.com` ran 1.31.1 (`database_api.get_version`).
+> **Status: Live.** For the `pixa-node-api` repository: the node and PAF 1.32.1, the release for hardfork 32, and Pixamind 1.1.0, the indexer that replaced Hivemind. Its services are named after their repositories; up to 1.30.1 they were `pixagram`, `pixagram_haf` and `hivemind_*`, and `paf` was `haf` until December 2026 ([below](#the-service-haf-becomes-paf)). An API node on 1.31.1 has to upgrade before 2026-12-31 12:00 UTC. One that still runs 1.30.1 has been off the chain since 2026-12-21 12:00 UTC and goes straight to 1.32.1 ([below](#upgrade-to-1321-for-hardfork-32)). The repository's own check started this stack from nothing and upgraded a running 1.30.1 stack on 2026-12-12, and the move from `haf` to `paf` was run on a synced stack on 2026-12-26. On 2026-12-28 `api.pixagram.com` ran 1.31.1 (`database_api.get_version`).
 
 An API node serves the chain to apps: balances, history, feeds, communities. The Pixagram app works only through API nodes, so each new one adds capacity and a place to fail over to, and a node near its users makes the app faster for them. This page sets one up, explains what each part does, and covers its ports, upgrades and the gateway's behaviour. An API node produces no blocks; for that, see [Become a Witness](become-a-witness.md).
 
@@ -13,16 +13,16 @@ Internet → Caddy (TLS) → Jussi (routing, renames) → hived  (chain calls)
 
 | Service | Image | Job |
 |---|---|---|
-| `pixacore` | `pixarex/pixacore:1.31.1` | hived with the chain API plugins and account history |
-| `paf` | `pixarex/haf:1.31.1` | PAF, Pixagram's fork of HAF: a second hived that writes every block into PostgreSQL |
-| `pixamind_setup` | `pixarex/pixamind:1.0.0` | Creates the indexer's schemas and roles, once |
-| `pixamind_sync` | `pixarex/pixamind:1.0.0` | Indexes blocks from PAF |
-| `pixamind` | `pixarex/pixamind:1.0.0` | Serves `bridge.*`, `follow_api.*`, `tags_api.*`, and Pixamind's own `pixamind_*` namespaces, the NFTs among them |
+| `pixacore` | `pixarex/pixacore:1.32.1` | hived with the chain API plugins and account history |
+| `paf` | `pixarex/paf:1.32.1` | PAF, Pixagram's fork of HAF: a second hived that writes every block into PostgreSQL |
+| `pixamind_setup` | `pixarex/pixamind:1.1.0` | Creates the indexer's schemas and roles, once |
+| `pixamind_sync` | `pixarex/pixamind:1.1.0` | Indexes blocks from PAF |
+| `pixamind` | `pixarex/pixamind:1.1.0` | Serves `bridge.*`, `follow_api.*`, `tags_api.*`, and Pixamind's own `pixamind_*` namespaces, the NFTs among them |
 | `jussi` | `openresty/openresty:alpine` | Routes each call and renames fields ([Differences from Hive](../09-developers/differences-from-hive.md#the-public-api)) |
 | `ssl-proxy` | `caddy:alpine` | TLS, certificates, compression |
 | `init_permissions` | `alpine:3.20` | Fixes file ownership, once |
 
-Each of the first five services is named after the repository its image is built from: [`pixacore`](https://github.com/pixagram-blockchain/pixacore), [`paf`](https://github.com/pixagram-blockchain/paf) and [`pixamind`](https://github.com/pixagram-blockchain/pixamind). One image keeps the name its repository had: `paf` was `haf` when 1.31.1 was published, so the service `paf` runs `pixarex/haf:1.31.1`, and the images after it are `pixarex/paf` ([PAF](../21-reference/glossary.md#paf)). Three older names remain on purpose. The data directories are still `pixagram/` and `pixagram-haf/`, because they hold the block log and the database of nodes that are running. Inside PostgreSQL Pixamind keeps Hivemind's role, `hivemind`, and its schemas, `hivemind_app` and `hivemind_endpoints`, so that Hivemind's clients and tools still work. And PAF keeps what HAF named there, the database `haf_block_log`, the role `haf_admin` and the schemas `hive` and `hafd`, so that applications written for HAF run unchanged.
+Each of the first five services is named after the repository its image is built from: [`pixacore`](https://github.com/pixagram-blockchain/pixacore), [`paf`](https://github.com/pixagram-blockchain/paf) and [`pixamind`](https://github.com/pixagram-blockchain/pixamind). Up to 1.31.1 the image of `paf` was `pixarex/haf`, the name its repository had until December 2026 ([PAF](../21-reference/glossary.md#paf)). Three older names remain on purpose. The data directories are still `pixagram/` and `pixagram-haf/`, because they hold the block log and the database of nodes that are running. Inside PostgreSQL Pixamind keeps Hivemind's role, `hivemind`, and its schemas, `hivemind_app` and `hivemind_endpoints`, so that Hivemind's clients and tools still work. And PAF keeps what HAF named there, the database `haf_block_log`, the role `haf_admin` and the schemas `hive` and `hafd`, so that applications written for HAF run unchanged.
 
 [Chain Architecture](../09-developers/chain-architecture.md) explains how a call travels through them.
 
@@ -132,7 +132,7 @@ curl -s -X POST https://api.example.com -H 'Content-Type: application/json' \
     -d '{"jsonrpc":"2.0","method":"pixamind_api.get_info","params":{},"id":1}'
   ```
 
-  Expected output: a result whose `name` is `pixamind` and whose `version` begins with `1.0.0`. An answer `Could not find API pixamind_api` means the call reached hived: the gateway's configuration is older than 1.31.1.
+  Expected output: a result whose `name` is `pixamind` and whose `version` begins with `1.1.0` (`1.0.0` before the move to 1.32.1). An answer `Could not find API pixamind_api` means the call reached hived: the gateway's configuration is older than 1.31.1.
 - The indexer's own progress is in PostgreSQL, under the schema name Pixamind keeps from Hivemind. On a healthy node it equals the head block:
 
   ```bash
@@ -163,9 +163,51 @@ docker compose restart jussi              # if bridge.* calls return 502
 
 A new hived version needs a replay of the consensus node, and PAF and the indexer rebuilt from scratch, because PAF cannot replay into a database that already holds blocks. The whole chain resyncs in minutes. Pull the new images first, while the old stack still serves, and stop it only afterwards.
 
+### Upgrade to 1.32.1 for hardfork 32
+
+Every API node has to make this move before 2026-12-31 12:00 UTC: a node on 1.31.1 stops at the hardfork, and what it still answers is old ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Until the hardfork starts, a 1.32.1 node follows the old rules, so there is no reason to wait. After it the same steps bring back a node that has stopped. The move brings new images for the node, for PAF, now `pixarex/paf`, and for Pixamind.
+
+```bash
+git pull                                   # the 1.32.1 images, and Pixamind 1.1.0
+grep image: docker-compose.yml             # must show 1.32.1. If it does not, stop here
+
+# if docker-compose.override.yml has a section headed haf:, head it paf: now
+
+# 1. the new images, while the old stack still serves. If this fails, stop here: nothing has changed
+docker compose pull
+
+# 2. stop the whole stack
+docker compose down --remove-orphans
+
+# 3. hived: rebuild the state from the block log
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+
+# 4. PAF and Pixamind: drop their derived data; they sync again together
+sudo rm -rf pixagram-haf/haf_db_store pixagram-haf/blockchain pixagram-haf/logs pixagram-haf/p2p
+
+# 5. start everything
+docker compose up -d
+```
+
+- **The social API is away for about a quarter of an hour,** until Pixamind has caught up. If your node serves an application, bring the new stack up on a second machine first, or point the application to another node until then.
+- **A node whose service is still called `haf`** gets the new name with the same commands. The [section below](#the-service-haf-becomes-paf) is then done too.
+- **The `rm -rf` line keeps** `pixagram-haf/haf_postgresql_conf.d/`, and the block log in `pixagram/` is not touched.
+- **If `grep` still shows 1.31.1 after a clean `git pull`,** and `git diff docker-compose.yml` shows no change of yours, the new images are not in the repository yet. Nothing has changed on your node: run `git pull` again later, and in time for 2026-12-31 12:00 UTC.
+- **If `git pull` refuses, or you put the 1.31.1 images back by hand before,** look at `git diff docker-compose.yml`. Move settings of yours, for example ports bound to 127.0.0.1, to `docker-compose.override.yml` ([Close the local ports](#close-the-local-ports)). Then run `git checkout docker-compose.yml` and `git pull` again. If git names `pixagram/config.ini`, keep a copy, run `git checkout pixagram/config.ini`, pull, and put your change back in.
+- **A node that already runs 1.32.1,** because you set the images by hand, needs neither the replay nor the `rm -rf`: after the pull, run `docker compose down --remove-orphans` and `docker compose up -d`.
+
+Then run the three calls of [Check that it serves](#check-that-it-serves), and one that only 1.32 answers:
+
+```bash
+curl -s -X POST https://your-host -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"database_api.get_blacklist_witnesses","params":{},"id":1}'
+```
+
+It answers `"required":17` and the names of the counting witnesses. Until the hardfork starts, the list of names is empty.
+
 ### Upgrade to 1.31.1 for hardfork 31
 
-Every API node had to make this move before 2026-12-21 12:00 UTC: a node left on 1.30.1 stopped at the hardfork ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). The steps below also bring back one that missed it. The move changes four things at once: the images, the indexer (Pixamind replaces Hivemind), the gateway's routes, and the services' names.
+This is the record of that upgrade. The repository now pins 1.32.1: a node still on 1.30.1 goes straight there with the [section above](#upgrade-to-1321-for-hardfork-32), and the points below on the renamed services and on `docker-compose.override.yml` apply to it too. Every API node had to make this move before 2026-12-21 12:00 UTC, when a node left on 1.30.1 stopped at the hardfork ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). The move changes four things at once: the images, the indexer (Pixamind replaces Hivemind), the gateway's routes, and the services' names.
 
 ```bash
 git pull                                   # the 1.31.1 images, Pixamind, the new service names and routes
@@ -197,10 +239,11 @@ Then run the three calls of [Check that it serves](#check-that-it-serves). Clien
 
 ### The service `haf` becomes `paf`
 
-Pixagram's HAF is named [PAF](../21-reference/glossary.md#paf) since December 2026, and the service follows its repository: `haf` is `paf`, and its container `haf_container` is `paf_container`. The image, the data directory, the database and the ports stay as they are, so nothing is replayed or synced again. A node already on 1.31.1 takes the new name like this:
+Pixagram's HAF is named [PAF](../21-reference/glossary.md#paf) since December 2026, and the service follows its repository: `haf` is `paf`, and its container `haf_container` is `paf_container`. The image, the data directory, the database and the ports stay as they are, so nothing is replayed or synced again. A node already on 1.31.1 takes the new name like this, as long as `grep image: docker-compose.yml` still shows 1.31.1 after the pull. **If it shows 1.32.1, stop here** and use [the upgrade to 1.32.1](#upgrade-to-1321-for-hardfork-32) instead: the new images refuse the old state files, and that upgrade brings the new name as well.
 
 ```bash
 git pull                                   # the compose file with the service under its new name
+grep image: docker-compose.yml             # 1.31.1, or stop here
 
 # if docker-compose.override.yml has a section headed haf:, head it paf: now
 

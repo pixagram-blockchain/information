@@ -62,10 +62,20 @@ PXS promises no price. On the Pixa tab, click **Convert** to turn PIXA into PXS;
 
 The chain converts, at the witnesses' median feed, reduced by a haircut when collateral is thin ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)). **You cannot cancel this conversion** once it is sent.
 
-- **PIXA to PXS.** The PIXA you convert is locked as collateral, and PXS arrives at once: half the collateral converted at the feed, less a 5% fee. 3.5 days later, the chain takes what the PXS cost at the market median then, plus the fee, and returns the rest of the collateral. If the median has more than doubled by then, meaning PIXA has lost more than half its value against a Big Mac, the chain keeps all the collateral. The chain refuses this conversion while PXS printing is stopped, as it was on 2026-12-28; the card then says "Suspended", and the app takes the market instead ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pixa-into-pxs)).
+- **PIXA to PXS.** The PIXA you convert is locked as collateral, and PXS arrives at once: half the collateral converted at the feed, less a 5% fee. 3.5 days later, the chain takes what the PXS cost at the market median then, plus the fee, and returns the rest of the collateral. If the median has more than doubled by then, meaning PIXA has lost more than half its value against a Big Mac, the chain keeps all the collateral. The chain refuses this conversion while PXS printing is stopped: at a debt ratio of 20% or more, and from hardfork 32 at 15% or more. On 2026-12-28 the ratio was about 25%. The card then says "Suspended", and the app takes the market instead ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pixa-into-pxs)).
 - **PXS to PIXA.** The PXS leaves your balance at once, and the PIXA arrives 3.5 days later, at the median feed of that moment. There is no fee ([details](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)).
 
 "Receive" shows an estimate. For PIXA to PXS, it is the PXS that arrives at once, without the collateral that comes back. For PXS to PIXA, it is what the median would pay now; the amount is fixed only when the conversion settles.
+
+**A conversion of PXS into PIXA that is still waiting at hardfork 32 pays no PIXA.** The hardfork is set for 2026-12-31 12:00 UTC, and a conversion takes 3.5 days, so this concerns every one asked for after 2026-12-28 00:00 UTC and before the hardfork. Its PXS stay locked until its 3.5 days are over. Then they come back to your balance whole, and you can ask again ([details](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)).
+
+**From hardfork 32** both directions depend on your Pixa Power ([Hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power)). Until then they do not:
+
+- **A weekly limit.** In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. What you used comes back after 7 to 8 days. If you power up the PIXA you received, your limit grows at once.
+- **PXS to PIXA has a ceiling.** You never receive more PIXA than your PXS were worth when you asked. If PIXA fell in the meantime, part of your PXS comes back instead.
+- **PIXA to PXS needs cover.** Your own Pixa Power has to stay worth more than all the PXS you hold.
+
+You need no Pixa Power to receive, hold or send PXS, or to trade it on the market below.
 
 ### Market conversion
 
@@ -94,6 +104,8 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 | "The market has moved: nothing was converted. Please try again." | The offers were taken or withdrawn before your conversion reached the chain. Your balance has not changed: look at the price again. |
 | "Not available on another user's wallet" | Open your own wallet. On someone else's, you can only send to them or delegate to them. |
 | "Permission required for … action" | Your session does not hold the key this action needs. Give your active key, or your master key. |
+| A conversion is refused, from hardfork 32 | The amount is above what your Pixa Power allows this week: convert less, or wait until used power returns. PIXA → PXS is also refused, at any amount, while the debt ratio is 15% or more, and when the conversion would bring it to 15% or leave you with PXS worth as much as your own Pixa Power or more. The market has none of these limits. |
+| Every transfer, conversion and order is refused, from hardfork 32 | Your account may be on the witnesses' transfer blacklist. Which witnesses name it is public ([the two lists](../07-governance/hardfork-32.md#the-two-witness-lists)). |
 
 ## Sources
 

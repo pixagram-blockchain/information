@@ -21,7 +21,7 @@ The design orders the parts causally. Without the Atlas, there is nothing for th
 The design states one law for the whole: "Pixa never defends; Pixa adjusts." On chain this means three things:
 
 - **The chain never trades.** No code buys or sells PXS or PIXA, and the protocol has no account that trades.
-- **When PXS grows large against PIXA, the chain adjusts in two steps.** At a debt ratio of 20% it stops paying authors in PXS and refuses new PIXA → PXS conversions. Above 30% it lowers what each PXS converts into: the haircut ([Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md)). The fund's share of issuance still arrives as PXS, and approved proposals are still paid from the fund, so the PXS outside the treasury can keep growing.
+- **When PXS grows large against PIXA, the chain adjusts in two steps.** First it creates less PXS. Until [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) this step comes at a debt ratio of 20%, all at once: the chain stops paying authors in PXS and refuses new PIXA → PXS conversions, while proposals are paid in full. From hardfork 32 it pays authors less in PXS and more in PIXA between 10% and 15%, and cuts proposal pay by the same share. From 15% it pays authors no PXS and proposals nothing, and refuses new PIXA → PXS conversions. Above 30% it lowers what each PXS converts into: the haircut ([Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md)). The fund's share of issuance still arrives as PXS, in the treasury.
 - **Both steps are automatic,** and they apply to every holder at once. The thresholds are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed).
 
 ## Oracle: the sensor
@@ -65,16 +65,16 @@ The design states one law for the whole: "Pixa never defends; Pixa adjusts." On 
 
 | Flow | Effect | Rule |
 |---|---|---|
-| Author rewards, the PXS half | creates PXS instead of PIXA | only while printing is on, under a debt ratio of 20% |
+| Author rewards, the PXS half | creates PXS instead of PIXA | only while printing is on, under a debt ratio of 20%; from hardfork 32 in full up to 10%, then less, none from 15% |
 | The fund's share of issuance | creates PXS in the treasury | every block, at the median feed |
-| PIXA → PXS (`collateralized_convert`) | creates PXS, burns PIXA | 5% fee; refused once printing stops |
-| PXS → PIXA (`convert`) | burns PXS, creates PIXA | at the median feed, less the haircut |
+| PIXA → PXS (`collateralized_convert`) | creates PXS, burns PIXA | 5% fee; refused once printing stops; from hardfork 32 also limited to a weekly share of the account's Pixa Power |
+| PXS → PIXA (`convert`) | burns PXS, creates PIXA | at the median feed, less the haircut; from hardfork 32 a weekly share of the account's Pixa Power, and never more PIXA than the PXS were worth at the request |
 | PIXA sent to the treasury | burns PIXA, creates PXS in the treasury | at once, at the median feed |
-| Proposal pay and proposal fees | move PXS out of and into the treasury | votes; at most 1% of the fund a day |
+| Proposal pay and proposal fees | move PXS out of and into the treasury | votes; at most 1% of the fund a day; from hardfork 32 pay shrinks and stops with the print rate |
 
 The totals since genesis are on [Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md#where-pixa-is-destroyed) and [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md#where-the-money-comes-from).
 
-**Where they differ.** The design treats the haircut as the single lever. The chain has two: the print stop at 20%, which closes the inflows from author rewards and collateralized conversions, and the haircut above 30%, which shrinks the flow out of PXS. The fund's share and proposal pay continue under both. Neither lever has acted since genesis.
+**Where they differ.** The design treats the haircut as the single lever. Until [hardfork 32](../07-governance/hardfork-32.md) the chain has two: the print stop at 20%, which closes the inflows from author rewards and collateralized conversions, and the haircut above 30%, which shrinks the flow out of PXS. The fund's share and proposal pay continue under both. By 2026-11-03 neither had acted; on 2026-12-16 both were in force ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)). From hardfork 32 the print limit begins at 10%, stops at 15% and closes proposal pay as well, and there is a third lever: each account can convert only a share of its Pixa Power a week, in both directions.
 
 ## The model against the chain
 
@@ -83,7 +83,7 @@ The totals since genesis are on [Supply, Inflation and Yield](../04-tokens-and-e
 | Oracle | a basket read by 21 elected witnesses; no outside feed | one good, read by up to 21 elected witnesses, 21 scheduled; outside sources for the Big Mac, PIXA's market and exchange rates; seven placeholder feeds still at the median |
 | Atlas | PIXA and Pixa Power, a creative economy | PIXA and Pixa Power; about two thirds still held by the allocation accounts |
 | Supra | a projection of the Atlas through the Oracle | PXS balances, settled only by conversion into new PIXA |
-| Macro | one lever, the haircut, over a corridor of 3 to 10 | two levers: the print stop at a collateral ratio of 4 and the haircut below 2.33 |
+| Macro | one lever, the haircut, over a corridor of 3 to 10 | two levers: the print stop at a collateral ratio of 4 and the haircut below 2.33; from hardfork 32 printing is reduced below 9 and stopped at 5.67, and a weekly limit on conversions is the third lever |
 | The rule | never defend, adjust | holds: the chain trades nothing and only changes rates and gates |
 
 ## Inherited → changed
@@ -93,7 +93,7 @@ The totals since genesis are on [Supply, Inflation and Yield](../04-tokens-and-e
 | How the debt token is described | a convertible note aimed at one US dollar, with interest | four components and one rule |
 | Sensor | witnesses' feeds of the liquid token's price in US dollars | witnesses' feeds of PIXA per Big Mac |
 | Collateral base | all HIVE | all PIXA |
-| Levers | print stop at 20%, haircut above 30% (Hive) | same |
+| Levers | print stop at 20%, haircut above 30% (Hive) | same; from hardfork 32 printing shrinks from 10% to 15%, and conversions follow the account's Pixa Power |
 
 ## Sources
 

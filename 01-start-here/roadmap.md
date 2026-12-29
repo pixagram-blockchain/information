@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Status:** Live items run on mainnet today. Last updated 2026-12-28.
+> **Status:** Live items run on mainnet today. Hardfork 32 is planned, and set for 2026-12-31 12:00 UTC. Last updated 2026-12-29.
 
 This page lists what exists, what is committed with a date, and what is only proposed. It replaces the dates in earlier articles, such as a pre-alpha "by May 2025", which have passed. It makes no statement about prices, exchanges or listings.
 
@@ -19,6 +19,12 @@ This page lists what exists, what is committed with a date, and what is only pro
 | Communities | 2026-09-12 | 12 communities, including the official Proposals, Governance and Development portals; blog posts within them |
 | Accounts | 2026-09 | Free sign-up after phone verification, funded by a DPF proposal through 2026-12-31 |
 | Account recovery | 2026-10-07 | The chain records owner-key history since hardfork 30, so a stolen owner key can be reversed through a recovery partner; the app has no screen for it yet ([Keys and Recovery](../08-guides/keys-and-recovery.md#if-your-keys-are-stolen)) |
+
+## Planned
+
+| When | What |
+|---|---|
+| 2026-12-31 12:00 UTC | Hardfork 32, with release 1.32.1: conversions between PIXA and PXS follow the Pixa Power of the account, the PXS part of author rewards and proposal pay shrink from a debt ratio of 10% and end at 15%, where new PIXA → PXS conversions end too, and 17 of the 21 witnesses can restrict an account ([Hardfork 32](../07-governance/hardfork-32.md)) |
 
 ## Scheduled by the protocol
 
@@ -43,6 +49,7 @@ Items move from *Proposed* to *Planned* only with a date, and from *Planned* to 
 ## Sources
 
 - Hardfork 31: release [`v1.31.1`](https://github.com/pixagram-blockchain/pixacore/releases/tag/v1.31.1) of `pixagram-blockchain/pixacore`; its activation from the `hardfork` operation in block 3,107,583 (`condenser_api.get_ops_in_block`).
+- Hardfork 32: release 1.32.1 of `pixagram-blockchain/pixacore`.
 - Chain milestones: `condenser_api.get_ops_in_block` for blocks 1 and 402,205; [Chain Parameters](../21-reference/chain-parameters.md).
 - First reward payout after hardfork 29: the `author_reward` operation at 2026-09-18 12:05:30 UTC (account history).
 - Communities: `bridge.list_communities`, read on 2026-10-05.

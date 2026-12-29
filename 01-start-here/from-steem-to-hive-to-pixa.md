@@ -86,7 +86,7 @@ Steem itself continued. Its hardfork 23, on 2020-05-20, cut the power-down to fo
 
 Hive's changes fall into three groups: safeguards against a second takeover (hardforks 24 and 25), a second unit that converts both ways within new debt limits (hardforks 25 and 26, described on [From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md#hbd-on-hive)), and changes to resources, transactions and authorities (hardforks 26 and 28).
 
-Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day `api.hive.blog` ran release 1.28.8, and hardfork 28 was still Hive's latest. Its whitepaper is dated 2020-09-28. Pixa's code started from hived 1.28.7, the Hive release that carries hardfork 28, and release 1.30.1 merged Hive's release 1.28.8; its nodes now run 1.31.1 ([Pixa, 2026](#pixa-2026)).
+Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day `api.hive.blog` ran release 1.28.8, and hardfork 28 was still Hive's latest. Its whitepaper is dated 2020-09-28. Pixa's code started from hived 1.28.7, the Hive release that carries hardfork 28, and release 1.30.1 merged Hive's release 1.28.8; its nodes run 1.31.1, and 1.32.1 for hardfork 32 ([Pixa, 2026](#pixa-2026)).
 
 ## Other branches
 
@@ -105,8 +105,9 @@ Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day
 | 2026-10-15 | Release 1.30.1 merges Hive's release 1.28.8. It changes no consensus rule in force on Pixa, so 1.30.0 and 1.30.1 nodes run side by side. |
 | 2026-11-03 | 21 witnesses are scheduled, the most a round allows: 20 elected and 1 in the shared slot. All 21 run 1.30.1. |
 | 2026-12-21 | Hardfork 31 applies at block 3,107,583: NFTs, a costlier vote, and a new author reward curve. |
+| 2026-12-31 | The date set for hardfork 32, 12:00 UTC: conversions follow Pixa Power, new PXS end at a debt ratio of 15%, and 17 witnesses can restrict an account ([Hardfork 32](../07-governance/hardfork-32.md)). |
 
-**Pixa's hardfork numbers are its own.** Hardforks 29 and 30 were written for Pixa. Hive's own hardfork 29, which ships in Hive 1.28.8, sits in Pixa's code as hardfork 31 ([merge notes](https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/doc/upstream-1.28.8-merge.md)). Release 1.31 schedules that hardfork for 2026-12-21 12:00 UTC and adds Pixa's own changes to it: NFTs, the voting bar and the author reward curve ([Hardfork 31](../07-governance/hardfork-31.md)).
+**Pixa's hardfork numbers are its own.** Hardforks 29, 30 and 32 were written for Pixa. Hive's own hardfork 29, which ships in Hive 1.28.8, sits in Pixa's code as hardfork 31 ([merge notes](https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/doc/upstream-1.28.8-merge.md)). Release 1.31 scheduled that hardfork for 2026-12-21 12:00 UTC and added Pixa's own changes to it: NFTs, the voting bar and the author reward curve ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 **Pixa is a fork of the code, not of the chain.** Hive and Blurt each began from Steem's account balances. Pixa began from Hive's software and a new genesis:
 
@@ -147,7 +148,9 @@ Block production, the schedule and irreversibility are described on [Consensus a
 | Treasury | none until HF21: the Steem Proposal System, 10% of issuance | Decentralized Hive Fund, 10% | Decentralized Pixa Fund, 15%, held by an account with no keys |
 | Governance safeguards | none | 30-day wait for new stake (HF24, 2020); votes expire after a year (HF25, 2021) | both, from genesis; the allocation accounts cannot vote |
 | Second unit | SBD, aimed at US$1; converts one way | HBD, aimed at US$1; converts both ways since HF25 | PXS: promises no price; its feed references one Big Mac |
-| Debt limits on the second unit | printing limited and a haircut from HF14 (2016) | printing stops at 20%, haircut above 30% (HF26, 2022) | same as Hive |
+| Debt limits on the second unit | printing limited and a haircut from HF14 (2016) | printing stops at 20%, haircut above 30% (HF26, 2022) | same as Hive; from HF32 printing shrinks from 10% and stops at 15% |
+| Limit on conversions per account | none | none | from HF32 (2026-12-31), a weekly share of its Pixa Power |
+| Restricting an account | done in 2020 with changed node software | not in the protocol | from HF32, by 17 of the 21 witnesses, in the protocol |
 | Interest | SBD interest set by witnesses | HBD interest on savings | none |
 | Artworks | Links in posts | Links in posts | Stored inside the post |
 | Commerce | Escrow operations from HF14 (2016); no marketplace | Escrow; marketplaces built by second-layer apps | Escrow on chain, not offered in the app; NFTs minted and sold by the chain itself since hardfork 31 (2026-12-21) |
@@ -165,7 +168,7 @@ The 2016 paper closed with what Steem would make possible, and Larimer's post of
 | Bandwidth instead of fees | 2016 paper | Resource Credits; three operations carry a fee ([Resource Credits](../04-tokens-and-economy/resource-credits.md)) | Live, with three fees |
 | Onboarding: earn tokens instead of buying them | 2016 paper | The operator pays each new account's fee and lends it stake, through a fund proposal ([What Is Pixagram](what-is-pixagram.md#how-an-account-starts)) | Live; the proposal runs until 2026-12-31 |
 | A unit merchants can price in, linked to the dollar | 2016 paper; Larimer's first phase | PXS promises no price. It is a Big Mac referenced supracoin and converts only into PIXA ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)) | Changed on purpose |
-| No single entity can censor what is on chain | 2016 paper | The chain keeps every valid operation that witnesses include, and apps choose what to show; a majority of witnesses could refuse operations ([Censorship Resilience and Moderation](../02-social-layer/censorship-resilience-and-moderation.md)) | Inherited, within the limits of elected producers |
+| No single entity can censor what is on chain | 2016 paper | The chain keeps every valid operation that witnesses include, and apps choose what to show; a majority of witnesses could refuse operations, and from hardfork 32 the protocol lets 17 of the 21 restrict an account's funds or votes ([Censorship Resilience and Moderation](../02-social-layer/censorship-resilience-and-moderation.md)) | Inherited, within the limits of elected producers |
 | Attribution: a public, timestamped record of who posted what | 2016 paper | The chain records the account, the time and the exact bytes of each artwork; it does not prove who made the work ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md#provenance)) | Live, narrower than the 2016 claim |
 | Escrow for trade between strangers | Hardfork 14 (2016); the July 2025 edition | The escrow operations are on chain; the app does not offer them ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)) | On chain, not in the app |
 | A marketplace | Larimer's second phase | Minting and selling artworks as NFTs in the protocol ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)) | Live since 2026-12-21 |

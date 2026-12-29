@@ -12,10 +12,10 @@ Pixagram already records each artwork on chain, with its author and its licence.
 | A licence record with rights and a royalty percentage, in the post's metadata | **Live** as metadata; not enforced, and not what an NFT's royalty is read from |
 | Escrow transfers with a third-party agent, inherited from Steem | **Live** on chain; not offered in the app, and not used by NFT sales |
 | Minting a post as an NFT, offers, purchases, gifts | **Live** since hardfork 31, in the node since release 1.31 |
-| An index of NFTs for applications: market summary, history, lists | **Live**, in Pixamind 1.0.0, which API nodes run since release 1.31.1 |
+| An index of NFTs for applications: market summary, history, lists | **Live**, in Pixamind, which API nodes run since release 1.31.1 |
 | The app's screens to mint, offer, buy and give | **Live** |
 
-Owning the account that posted an artwork is not the same as owning the artwork as an asset. Until hardfork 31 the post belongs to its author's account and nothing about it can be passed to anyone else.
+Owning the account that posted an artwork is not the same as owning the artwork as an asset. Until hardfork 31 the post belonged to its author's account and nothing about it could be passed to anyone else.
 
 ## What a post is and is not
 
@@ -29,7 +29,7 @@ The word "NFT" appears in the app and in the project's writing, so it is worth s
 | Rewardable for 7 days through votes | Unique by any rule: the same image can be posted again by anyone, and nothing marks the copy ([PAPH](../15-search-and-indexing/paph.md)) |
 | Readable by every program from the blocks | An asset in the sense of Hive-Engine or Ethereum tokens; the chain has no token standard |
 
-The data model says the same from the other side: the chain knows posts; "artwork", "NFT", "licence" and "deleted" are readings of the metadata that the app and this documentation define ([Data Model](../11-protocol-reference/data-model.md#application-only-what-the-pixagram-app-defines)). The table above describes a post that has not been minted, which is every post until hardfork 31. Minting adds the ownership record the right-hand column says is missing; it changes nothing else about the post, except that the post can no longer be edited or deleted.
+The data model says the same from the other side: the chain knows posts; "artwork", "NFT", "licence" and "deleted" are readings of the metadata that the app and this documentation define ([Data Model](../11-protocol-reference/data-model.md#application-only-what-the-pixagram-app-defines)). The table above describes a post that has not been minted, which was every post until hardfork 31. Minting adds the ownership record the right-hand column says is missing; it changes nothing else about the post, except that the post can no longer be edited or deleted.
 
 ## From hardfork 31
 
@@ -66,6 +66,10 @@ A mint of 10,000 copies therefore needs one offer, not 10,000. A copy the author
 ### Gifts and burning
 
 The owner can give a copy to another account. Nothing is paid, so no royalty is due, and any offer on the copy ends. A copy given to `null` is burned: it keeps its number, still counts among the copies of its NFT, and nobody can sign for it again.
+
+### Restricted accounts, from hardfork 32
+
+From [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31) an account on the witnesses' transfer blacklist cannot mint, offer, buy or give a copy. Its open offers stay visible but cannot be bought until the restriction ends, and it can still withdraw them. Royalties are still paid to it.
 
 ## What the chain does not do
 

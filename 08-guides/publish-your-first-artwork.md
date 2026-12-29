@@ -64,7 +64,7 @@ Click **Publish**. If your keys are locked, the app asks for your vault password
 Two things are not chosen here:
 
 - **A community.** An artwork is published under its first tag. Communities hold text posts written from the community's page ([Create a Community](create-a-community.md#post-in-your-community)).
-- **How rewards are paid.** The chain's default applies: the author's share is paid half in PXS and half in Pixa Power, after 7 days. The **Preferred Payout** choice in Settings has no effect yet ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#options-the-chain-offers)).
+- **How rewards are paid.** The chain's default applies: the author's share is paid half in PXS and half in Pixa Power, after 7 days. While the chain prints less PXS, or none, PIXA takes its place. The **Preferred Payout** choice in Settings has no effect yet ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#options-the-chain-offers)).
 
 ## After publishing
 
