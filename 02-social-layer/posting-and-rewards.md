@@ -60,7 +60,7 @@ An author can attach `comment_options` to a post. Each option can only make the 
 | `allow_curation_rewards` | true | When false, voters earn nothing from this post. |
 | `beneficiaries` | none | Up to 8 accounts, each with a share of the author reward |
 
-**The Pixagram app sets none of these today.** Every post it publishes uses the defaults, with no beneficiaries. Its "preferred payout" setting has no effect yet. Other apps, and any custom transaction, can use them.
+**The Pixagram app sets one of these.** Every new post and comment published from it names a beneficiary, an account of the project, with 10% of the author reward (read in the app's source on 2026-12-28). The other options keep their defaults, and the app's "preferred payout" setting has no effect yet. Other apps, and any custom transaction, can use them.
 
 ## Editing and deleting
 
