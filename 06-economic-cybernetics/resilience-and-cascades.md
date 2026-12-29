@@ -12,8 +12,8 @@ Walker, Holling, Carpenter and Kinzig (2004) gave resilience four aspects. Appli
 
 | Aspect | Meaning | PXS on chain |
 |---|---|---|
-| **Latitude** | How far the system can be pushed before it crosses a threshold | The collateral ratio can fall from about 804 to 4 before printing stops, and to 7/3 before the haircut starts |
-| **Resistance** | How hard it is to push | The 84-hour median and the 3.5-day delay slow every push. The 5% fee and the print stop limit how fast holders and rewards can add PXS. |
+| **Latitude** | How far the system can be pushed before it crosses a threshold | On 2026-10-06 the collateral ratio could fall from about 804 to 4 before printing stopped, and to 7/3 before the haircut started. From hardfork 32 printing shrinks from 9 and stops at 5.67. |
+| **Resistance** | How hard it is to push | The 84-hour median and the 3.5-day delay slow every push. The 5% fee and the print stop limit how fast holders and rewards can add PXS. From [hardfork 32](../07-governance/hardfork-32.md) each account converts only a weekly share of its Pixa Power. |
 | **Precariousness** | How close it already is to a threshold | Far on paper, but the distance is measured at a placeholder price, and 99.04% of all PXS sits in the treasury, outside the measure |
 | **Panarchy** | How the systems above and below shape it | Above: the markets PIXA trades on, the Big Mac prices its witnesses read, exchange rates, regulators. Below: the witnesses' operators, the app, the Hive codebase. |
 
@@ -23,7 +23,7 @@ The thresholds are on [Chain Parameters](../21-reference/chain-parameters.md#pix
 
 **A defended peg has two basins.** In one, the peg holds. In the other, it has broken, and returning from there is costly when it is possible at all.
 
-**PXS's conversion value has one.** Above a collateral ratio of 7/3, the haircut factor is 1. Below it, the factor falls in a straight line, and when the ratio recovers, it rises back along the same line. There is no separate state to fall into. The print stop is a step, not a slope, but it too reverses as soon as the debt ratio falls below 20%, because the chain recomputes the print rate in every block.
+**PXS's conversion value has one.** Above a collateral ratio of 7/3, the haircut factor is 1. Below it, the factor falls in a straight line, and when the ratio recovers, it rises back along the same line. There is no separate state to fall into. Until hardfork 32 (2026-12-31) the print stop is a step, not a slope, at a debt ratio of 20%. From then on it is a slope as well for the PXS part of author rewards and for proposal pay: full down to a collateral ratio of 9, zero from 5.67. For conversions into PXS it stays a step, at 5.67. All of it reverses as soon as the debt ratio falls again, because the chain recomputes the print rate in every block.
 
 **A market price is another matter.** What the protocol defines is the conversion value. A market can still leave it far behind: SBD closed at 13.76 US dollars on 2017-12-19 and at 0.52 on 2019-11-13, while its conversion delivered about a dollar and about 70 cents ([From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md#sbd-in-practice)). A market can also lose its buyers. PXS has traded on the chain's own order book since 2026-11-19, but little: 43.644 PXS in 27 matches by 2026-12-28, when the one order there that bought PXS was for 0.022 PXS.
 
@@ -53,13 +53,13 @@ The design draws a lesson from it: in a critical system you cannot prevent avala
 | The feed to outside sources | Big Mac prices, PIXA's markets, exchange rates | all nine feeds use the same index and placeholder | 14 of 21 feeds read PIXA's one market, each with its own country's Big Mac; seven keep the placeholder | the medians; the feed software leaves out a market it cannot read, and publishes nothing when it can read none |
 | The feeds to one another | Shared software and shared operators | one program; each update reached every witness then publishing within about a minute and a half | several programs; ten different feeds | the median, as far as the feeds are independent; every reading made with `bigmac-feed` reads the same two markets |
 | The witnesses to their voters | Elections | six voting accounts on 2026-10-05 ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)) | 23 voting accounts | the 30-day delay on new stake; votes that expire after a year |
-| The debt ratio to the treasury | PXS leaving the treasury enters the ratio | 99.04% of all PXS in the treasury | 95.11% | at most 1% of the fund a day, and only by vote |
+| The debt ratio to the treasury | PXS leaving the treasury enters the ratio | 99.04% of all PXS in the treasury | 95.11% | at most 1% of the fund a day, and only by vote; from hardfork 32, nothing from a debt ratio of 15% |
 | The app to its operator | The app and its account service | run by Pixa Rex S.A. ([Who Does What](../01-start-here/who-does-what.md)) | same | anyone can run a node or another app |
 
 ## Where the slope is steep
 
 - **Leaving the placeholder.** Every distance to a threshold is still computed mostly from an assumed price. PIXA has traded on one market since 2026-10-15, and on 2026-11-03 the witnesses' market readings ranged from 31.731 to 70.792 PIXA per PXS against a median of 51.000. Once most scheduled witnesses read the market, the median moves to their middle feed within about two days, and the collateral ratio by the same factor ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
-- **The treasury's PXS.** 95.11% of all PXS sat outside the ratios on 2026-11-03. Paid out to proposals and held, all of it would bring the collateral ratio to about 7.6 at that day's median, within a factor of two of the print stop at 4.
+- **The treasury's PXS.** 95.11% of all PXS sat outside the ratios on 2026-11-03. Paid out to proposals and held, all of it would bring the collateral ratio to about 7.6 at that day's median, within a factor of two of the print stop at 4. Under the limits of hardfork 32 that ratio already lies on the slope, where printing and proposal pay are cut.
 - **The allocations.** About 66.8% of all PIXA, on 2026-11-03, is stake that the two allocation accounts have still to distribute ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md)). How it reaches the market will shape PIXA's market value, and through it every ratio above.
 - **Correlated failure.** Until mid-October, one feed program, one placeholder and a small set of voters made the parts of the system fail together rather than independently. By 2026-11-03 the feeds came from several programs and countries, and 23 accounts voted for witnesses, but every market reading still reads one order book.
 
@@ -69,17 +69,18 @@ The design notes say the supra is "engineered not to be un-shockable, but to be 
 
 | The claim | What the chain shows |
 |---|---|
-| No cliff: below the floor, the unit degrades continuously and reversibly | Holds for the conversion value: the haircut is linear in the collateral ratio and lifts when it recovers. It does not hold for a market price, which can gap. The print stop is a step, though a reversible one. |
+| No cliff: below the floor, the unit degrades continuously and reversibly | Holds for the conversion value: the haircut is linear in the collateral ratio and lifts when it recovers. It does not hold for a market price, which can gap. The print stop is a step, though a reversible one; from hardfork 32 it is a slope for author rewards and proposal pay, and still a step for conversions into PXS. |
 | No chain of promises for a failure to travel down | Holds: there is no issuer, no reserve and no redemption desk. |
 | Loose coupling through three separate entities | The entities are separate legal persons. On chain, the couplings that matter are still tight: one market for PIXA, placeholder feeds at the median, and 23 voting accounts on 2026-11-03. |
-| Failures stay gradual and local | Not yet tested: no disturbance has reached the system. Dilution is limited per hour, not in total. |
+| Failures stay gradual and local | Little tested. On 2026-12-16 printing was off and the haircut applied ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)); the limits of hardfork 32 have no history yet. Dilution is limited per hour, not in total. |
 
 ## Inherited → changed
 
 | | Steem / Hive | Pixa |
 |---|---|---|
 | Below the threshold | the haircut, continuous since Steem's hardfork 14 | same |
-| Observed under stress | Steem, 2019-11-13: conversions delivered about 70% of a dollar, and SBD closed at about 52% | nothing yet |
+| Speed limit on conversions | none | from hardfork 32, a weekly share of each account's Pixa Power |
+| Observed under stress | Steem, 2019-11-13: conversions delivered about 70% of a dollar, and SBD closed at about 52% | 2026-12-16: printing off and the haircut applied, under the limits from before hardfork 32 |
 | Feed sources | many witnesses reading different exchanges | one market for PIXA, read by most witnesses since mid-October; the median still on the placeholder on 2026-11-03 |
 
 ## Sources

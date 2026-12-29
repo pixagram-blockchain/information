@@ -55,9 +55,10 @@ Pixagram keeps all three and sharpens the first two.
 - **The genesis allocations cannot vote.** They can only hand out stake ([restricted accounts](../21-reference/system-accounts.md#restricted-accounts-pixarex-and-pixateam)).
 - **The community fund has no keys.** It pays only proposals that stakeholders approve.
 - **Protocol changes need the witnesses.** A change activates only when enough elected witnesses run it.
+- **Restricting an account needs 17 witnesses,** from [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31). Each publishes its own list, and none can take the account's funds.
 - **Off chain, the work is split.** Development, stewardship and operation sit with three separate legal entities ([Who Does What](who-does-what.md)).
 
-**Still incomplete.** Separation on paper is not yet distribution in practice. On 2026-10-05, a handful of accounts held almost all of the stake that can vote ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
+**Still incomplete.** Separation on paper is not yet distribution in practice. On 2026-10-05, a handful of accounts held almost all of the stake that can vote, and so elected the witnesses who hold these powers ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
 
 ### 6. Serve the members
 

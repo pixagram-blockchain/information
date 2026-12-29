@@ -10,6 +10,7 @@ Every account has a bar of voting mana whose size equals its effective Pixa Powe
 
 - **The cost of a vote.** A full-strength (100%) vote costs 3% of the *full* bar, however much is left. Thirty-three full votes empty a full bar, and a vote's strength does not shrink as the bar runs down. A 50% vote costs half as much.
 - **Recharge.** The bar refills by 15% of its size each day, so it fills from empty in 6 days and 16 hours. Five full votes a day keep it steady.
+- **Who cannot vote,** from [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists): an account that 17 witnesses name on their vote blacklist. Its votes on posts, up or down, are refused.
 - **Downvotes** draw first on a separate pool, worth a quarter of the bar. They lower a post's payout and earn no curation reward.
 
 ### From hardfork 31

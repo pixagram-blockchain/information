@@ -38,7 +38,7 @@ The pending amount the app shows during the week is an estimate. It moves as vot
 | Beneficiaries | Their named share of the author's 60% | The same split as the author, except the fund, `pixa.omnibus`, which is paid entirely in PXS |
 | Curators | 40% | Pixa Power only, divided by curation weight |
 
-- **The print rate.** PXS promises no price. The print rate sets how much of the PXS half is created as PXS. It is 100% while PXS outside the treasury stays under 20% of the combined value. If PXS ever passed that line, the PXS half would be paid in liquid PIXA instead ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). On 2026-10-05 that share was about 0.12% (`condenser_api.get_dynamic_global_properties`).
+- **The print rate.** PXS promises no price. The print rate sets how much of the PXS half is created as PXS. Until [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) it is 100% while PXS outside the treasury is under 20% of the combined value, and zero from there. From hardfork 32 it is 100% up to 10%, and falls in a straight line to zero at 15%. What is not paid in PXS is paid in liquid PIXA instead ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). On 2026-10-05 that share was about 0.12%; on 2026-12-28 it was about 25%, and the whole PXS half was paid in PIXA (`condenser_api.get_dynamic_global_properties`).
 - **Unclaimed curation stays in the fund.** If no one curates a post, or its author switched curation off, the curators' 40% stays in the reward fund. It is not passed to the author.
 
 **A real payout.** On 2026-10-05, a post paid out 22.272 PXS-equivalent, valued at the placeholder median feed of 51.833 PIXA per PXS:
@@ -58,7 +58,7 @@ An author can attach `comment_options` to a post. Each option can only make the 
 | `percent_hbd` (`percent_pxs` through the public API) | 10000 | The share of the author's liquid half paid as PXS. `0` means everything is paid as Pixa Power. |
 | `allow_votes` | true | When false, upvotes are rejected; downvotes still work. |
 | `allow_curation_rewards` | true | When false, voters earn nothing from this post. |
-| `beneficiaries` | none | Up to 8 accounts, each with a share of the author reward |
+| `beneficiaries` | none | Up to 8 accounts, each with a share of the author reward. From hardfork 32 an account on the witnesses' transfer blacklist cannot name any |
 
 **The Pixagram app sets one of these.** Every new post and comment published from it names a beneficiary, an account of the project, with 10% of the author reward (read in the app's source on 2026-12-28). The other options keep their defaults, and the app's "preferred payout" setting has no effect yet. Other apps, and any custom transaction, can use them.
 

@@ -158,7 +158,7 @@ Three things to read off the table. B's vote is half the size of A's but, cast s
 | Curation share | 40% | [Voting and curation](../21-reference/chain-parameters.md#voting-and-curation) |
 | Age factors | ×1 to 24 h, ÷2 to 72 h, ÷8 after | [Voting and curation](../21-reference/chain-parameters.md#voting-and-curation) |
 | Minimum payout | 0.020 PXS | [Posts and comments](../21-reference/chain-parameters.md#posts-and-comments) |
-| Author's liquid half | paid as PXS while the print rate is 100%; the rounding remainder paid as PIXA since HF30 | [Pixa Supra (PXS) and the price feed](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed) |
+| Author's liquid half | paid as PXS while the print rate is 100%, that is under a debt ratio of 20%; from [hardfork 32](../07-governance/hardfork-32.md#new-pxs-end-sooner) in full up to 10% and in part from there to 15%; the rounding remainder paid as PIXA since HF30 | [Pixa Supra (PXS) and the price feed](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed) |
 
 ## Sources
 

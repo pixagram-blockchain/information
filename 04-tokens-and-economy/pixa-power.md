@@ -11,6 +11,7 @@ Pixa Power (PXP) is PIXA that has been staked. It is the weight behind everythin
 | **Voting on posts** | Your voting mana equals your effective Pixa Power. Votes direct rewards and earn curation rewards ([Voting and Curation](../02-social-layer/voting-and-curation.md)). |
 | **Resource Credits** | About 1,000,000 credits per Pixa Power, recharging 20% a day ([Resource Credits](resource-credits.md)) |
 | **Governance** | Votes for witnesses and on DPF proposals, weighted by your own Pixa Power. Stake you power up, or receive from the allocation accounts, counts after 30 days. |
+| **Converting**, from [hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power) | In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. New Pixa Power counts at once. |
 
 **What it does not give you.** Holding Pixa Power earns nothing by itself. Hive adds 15% of issuance to staked tokens; Pixa adds none. One VESTS has therefore stayed worth about one PIXA since genesis. Stake grows only through rewards, powering up, or transfers.
 
@@ -22,8 +23,10 @@ The chain counts slightly different amounts for different purposes:
 |---|---|---|---|
 | Voting mana and Resource Credits | yes | yes | no |
 | Witness and proposal votes | yes, after the 30-day wait where it applies | no | **yes: still yours** |
+| How much you can convert in 7 days, from hardfork 32 | yes, at once | yes | no |
+| The cover for new PXS, from hardfork 32 | yes, at once | no | **yes: still yours** |
 
-This week's power-down instalment no longer counts toward voting mana or Resource Credits. Your governance weight falls by each instalment as it is paid out.
+This week's power-down instalment no longer counts toward voting mana, Resource Credits or, from hardfork 32, the amount you can convert in 7 days. It still counts toward the cover for new PXS until it is paid out. Your governance weight falls by each instalment as it is paid out.
 
 ## Power up
 

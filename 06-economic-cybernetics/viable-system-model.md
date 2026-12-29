@@ -29,7 +29,7 @@ The model rests on Ashby's law of requisite variety: a regulator must be able to
 |---|---|---|---|
 | 1 · Operations | The Atlas: PIXA and Pixa Power, the activity that bears the load | `current_supply`; publishing, curating and producing blocks. Buying and selling artworks as NFTs since hardfork 31 (2026-12-21). | Exact for the base. The activity behind it is young. |
 | 2 · Coordination | The 13-week power-down; the block cadence and the median window damp clashing reports | 13 weekly instalments, 3-second blocks, the 84-sample median, the 3.5-day conversion delay | Exact |
-| 3 · Control | The haircut over a corridor; the audit is the chain's continuous reading of the collateral ratio | The print stop at a debt ratio of 20% and the haircut above 30%. The chain recomputes the debt ratio every block for printing and every hour for the haircut. | Exact in mechanism. The corridor is not in the code. |
+| 3 · Control | The haircut over a corridor; the audit is the chain's continuous reading of the collateral ratio | The print stop at a debt ratio of 20% (from hardfork 32 printing shrinks from 10% and stops at 15%), and the haircut above 30%. The chain recomputes the debt ratio every block for printing and every hour for the haircut. | Exact in mechanism. The corridor is not in the code. |
 | 4 · Intelligence | The Oracle reads the real-goods environment and reports which way to lean | The witnesses' feeds. Since mid-October most read PIXA's market and their own countries' Big Macs; on 2026-11-03 the median still rested on the placeholder that seven publish. | A signal in the feeds, not yet in the median |
 | 5 · Policy | Binding witness consensus holds the identity: PXS measures purchasing power, not a fiat number | The Big Mac reference lives in the feed software and the documentation. The code still names the unit HBD and accepts any feed. Rules change by hardfork. | Weakest: the identity is a convention, not a rule |
 | Algedonic alert | The haircut switching on at the corridor's edge | Each hour the haircut applies, the chain records a `system_warning` operation | Exact in mechanism: the chain emits the alarm itself, though below 7/3 rather than at the design's 3 |
@@ -51,12 +51,13 @@ Several rules damp oscillation, each at the price of a slower response:
 
 ### 3 · Control, and its audit
 
-Control has two instruments on chain, where the design names one:
+Control has two instruments on chain, and from [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) three, where the design names one:
 
-- **A gate.** At a debt ratio of 20%, PXS printing stops: author rewards stop creating PXS and new conversions into PXS are refused. The fund's share of issuance and proposal pay continue.
+- **A gate.** Until hardfork 32 it closes in one step, at a debt ratio of 20%: author rewards stop creating PXS and new conversions into PXS are refused, while proposal pay continues. From hardfork 32 it closes gradually between 10% and 15% for the PXS part of author rewards, and for proposal pay with it. For conversions into PXS it closes at once, at 15%. The fund's share of issuance continues in both cases.
 - **A rate.** Above 30%, the haircut lowers what each PXS converts into.
+- **A speed limit,** from hardfork 32. Each account converts at most a weekly share of its Pixa Power, whatever the debt ratio.
 
-Both thresholds are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed).
+The thresholds are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed).
 
 The audit channel, 3\*, is public. The chain recomputes the debt ratio in every block, after updating the median ([database.cpp:2349-2361][db-2349]), and anyone can read the inputs with `condenser_api.get_dynamic_global_properties`, `condenser_api.get_feed_history` and, for the treasury's balance, `condenser_api.get_accounts`.
 
@@ -104,7 +105,7 @@ The network in turn sits inside larger systems: the markets PIXA may trade on, t
 |---|---|---|
 | How the debt-style token is described | a convertible note aimed at one US dollar | a viable system of four parts |
 | Who corrects course under stress | in Steem's 2016 whitepaper, witnesses adjusting interest and feeds by hand; in the code since hardfork 14, an automatic limit | the automatic limit; there is no interest to adjust |
-| Control instruments | print limits and the haircut | the same, with Hive's 2022 thresholds |
+| Control instruments | print limits and the haircut | the same, with Hive's 2022 thresholds; from hardfork 32 earlier print limits and a weekly limit per account |
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Become a Witness
 
-> **Status: Live.** 21 witnesses scheduled on 2026-12-16; up to 21 elected, 1 required. For the `pixa-node-witness` repository with `pixarex/pixacore:1.31.1`, the release for hardfork 31, since commit `c709729`, and `pixarex/bigmac-feed:v1.6.0`, since its pull request 9. A witness that still runs 1.30.1 has been off the chain since 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). Steps 1 to 4 were run on 2026-10-05 with 1.30.0; the feed's dry runs on 2026-12-16 with v1.6.0; the start and the upgrade of the node with 1.31.1 by the repository's check on 2026-12-12. Commands that need a registered witness were not run.
+> **Status: Live.** 21 witnesses scheduled on 2026-12-16; up to 21 elected, 1 required. For the `pixa-node-witness` repository with `pixarex/pixacore:1.32.1`, the release for hardfork 32, and `pixarex/bigmac-feed:v1.6.0`, since its pull request 9. A witness on 1.31.1 has to upgrade before 2026-12-31 12:00 UTC. One that still runs 1.30.1 has been off the chain since 2026-12-21 12:00 UTC and goes straight to 1.32.1 ([below](#upgrade-to-1321-for-hardfork-32)). Steps 1 to 4 were run on 2026-10-05 with 1.30.0; the feed's dry runs on 2026-12-16 with v1.6.0; the start and the upgrade of the node with 1.31.1 by the repository's check on 2026-12-12. Commands that need a registered witness were not run.
 
 A witness runs a node that produces blocks in turn, publishes a price feed every hour and asks stakeholders for their votes. What witnesses decide, how they are elected and how they are paid is on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md). This page is the procedure: keys, node, registration, price feed and upkeep. pixa.org's [node operator guide](https://pixa.org/witness.html) walks through the same setup, together with an API node, from renting the server onward; this page pins the versions and gives the expected output of each step.
 
@@ -22,7 +22,7 @@ A witness runs a node that produces blocks in turn, publishes a price feed every
 
 | Key | Signs | Lives in |
 |---|---|---|
-| **Block-signing key**, new, made in step 1 | Blocks, and `witness_set_properties` updates to your witness's own settings (URL, price feed, parameter votes). It cannot move funds. | `pixagram/config.ini` on the witness server |
+| **Block-signing key**, new, made in step 1 | Blocks, and `witness_set_properties` updates to your witness's own settings (URL, price feed, parameter votes, and from hardfork 32 [your two lists of accounts](#your-two-lists-from-hardfork-32)). It cannot move funds. | `pixagram/config.ini` on the witness server |
 | **Active key** of your account | The registration (`witness_update`), the price feed (`feed_publish`) and every transfer | Your password manager, and the feed's `.env` file |
 
 - **Do not mix them up.** The active key in `config.ini` produces no blocks; the signing key in `.env` publishes no feed.
@@ -34,7 +34,7 @@ A witness runs a node that produces blocks in turn, publishes a price feed every
 Generate it offline, with the wallet inside the node image. Nothing is sent anywhere.
 
 ```bash
-docker run --rm -it --entrypoint /home/hived/bin/cli_wallet pixarex/pixacore:1.31.1 -o
+docker run --rm -it --entrypoint /home/hived/bin/cli_wallet pixarex/pixacore:1.32.1 -o
 ```
 
 At the `new >>>` prompt, type:
@@ -63,7 +63,7 @@ cd pixa-node-witness
 grep 'image: pixarex/pixacore' docker-compose.yml
 ```
 
-Expected output: the line `image: pixarex/pixacore:1.31.1`, indented. The repository pins every image version; this page describes its commit `c709729`. The node's service is called `pixacore`; its data directory is still `pixagram/`.
+Expected output: the line `image: pixarex/pixacore:1.32.1`, indented. The repository pins every image version. The node's service is called `pixacore`; its data directory is still `pixagram/`.
 
 **Fill in `pixagram/config.ini`.** Near the end, two lines ship commented out, because hived stops with `unable to parse private key` when `private-key =` is present but empty. Open the file with `nano pixagram/config.ini`, remove the `#` from both lines and fill them in:
 
@@ -237,13 +237,13 @@ It needs no placeholder price. If no market gives a fair value, it publishes not
 In the setup's directory:
 
 ```bash
-grep 'bigmac-feed:' docker-compose.yml
+grep 'image:.*bigmac-feed' docker-compose.yml
 ls docker-compose.override.yml
 ```
 
 Expected output: the line `image: pixarex/bigmac-feed:v1.6.0`, indented, then `ls: cannot access 'docker-compose.override.yml': No such file or directory`. The repository pinned v1.0.2 with a fixed 0.12 USD price for PIXA until 2026-10-30, then v1.3.0, and v1.5.0 from 2026-12-14.
 
-- **An older version** means an older copy of the repository: update it as in [step 2](#2-set-up-the-node), with `git pull`, then run `docker compose up -d bigmac-feed`. That pulls the new image and starts the feed again; the node keeps running.
+- **An older version** means an older copy of the repository: update it as in [step 2](#2-set-up-the-node), with `git pull`, then run `docker compose up -d --no-deps bigmac-feed`. That pulls the new image and starts the feed again; the node keeps running. Keep `--no-deps`: if the same `git pull` brought a new version of the node, Compose would otherwise restart the node on it, and it stops with an error until you have made the [upgrade with its replay](#upgrade-to-1321-for-hardfork-32).
 - **An override file** may hold a feed pinned by an earlier version of this page, `pixadock/bigmac-feed:v1.0.3` or `bigmac-feed-agnostic:local`, or an `image:` line you added to run a release before the repository did. It overrides the repository. Delete its `bigmac-feed` section, or only the `image:` line if the section also holds your settings.
 
 ### Try it without a key
@@ -311,11 +311,11 @@ An estimate is other countries' prices. Replace it with yours: read the price of
 ### Start it
 
 ```bash
-docker compose up -d bigmac-feed
+docker compose up -d --no-deps bigmac-feed
 docker compose logs -f bigmac-feed
 ```
 
-After any change to its settings, run `docker compose up -d bigmac-feed` again; `docker compose restart` keeps the old command. Expected output, once an hour, with your Big Mac and that hour's numbers; on 2026-12-16 at 22:09 UTC, after the warning about Coinstore's book:
+After any change to its settings, run `docker compose up -d --no-deps bigmac-feed` again; `docker compose restart` keeps the old command. Expected output, once an hour, with your Big Mac and that hour's numbers; on 2026-12-16 at 22:09 UTC, after the warning about Coinstore's book:
 
 ```text
 Big Mac in US = 6.22 USD (pick-up price as of 2026-09-30) | PIXA = 0.0103475 USD [pixa.markets WPIXA:SWAP.HIVE: …] → 1 PXS = 601.112 PIXA
@@ -354,12 +354,75 @@ Until your registration in step 4 is in a block, every publish fails with an err
   `total_missed` should stay flat; `running_version` should match the other witnesses.
 - **Short maintenance.** Restart right after your node has produced a block, with `docker compose restart pixacore`, so it is back within seconds.
 - **Longer maintenance: a standby node.** Run a second synced node with its **own** signing key. Move to it by running `register-witness.js` with the standby's public key, do the work, and move back the same way. Never let two nodes sign with the same key at the same time: that can harm the chain, not just you.
-- **Upgrades** follow [Run a Node](run-a-node.md#upgrade-to-a-new-hived-version). Running the new version is how your node signals support for its hardfork. The last one is [below](#upgrade-to-1311-for-hardfork-31).
+- **Upgrades** follow [Run a Node](run-a-node.md#upgrade-to-a-new-hived-version). Running the new version is how your node signals support for its hardfork. The one for hardfork 32 is [below](#upgrade-to-1321-for-hardfork-32).
 - **Back up keys, not the chain.** `config.ini`, `.env` and your key store cannot be downloaded again; the chain can.
+
+## Upgrade to 1.32.1 for hardfork 32
+
+Hardfork 32 is set for 2026-12-31 12:00 UTC. It starts then if at least 17 of the 21 scheduled witnesses run 1.32.1, and otherwise as soon as the seventeenth does ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). A node on 1.31.1 stops at the hardfork, and from then on the network refuses blocks signed by a witness on an older version. Until it starts, a 1.32.1 node follows the old rules, so upgrade now and don't wait for the day. You can go back to 1.31.1, also with one replay, until the hardfork, and not after it.
+
+```bash
+git pull                                   # pixarex/pixacore:1.32.1
+grep image: docker-compose.yml             # must show 1.32.1. If it does not, stop here
+docker compose pull pixacore               # the old node keeps producing while the image downloads
+docker compose stop pixacore
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+docker compose up -d                       # the node and the price feed
+```
+
+- **Do it right after one of your blocks.** The replay reads the block log on your own disk. For 3.3 million blocks it took one minute on a server with 4 cores, and up to three on a busy one, so a witness misses one to three blocks.
+- **If the pull fails, stop there.** The old node is still producing and nothing has changed.
+- **If `git pull` refuses, or the tag is not 1.32.1,** look at `git diff docker-compose.yml`. If only the tag of the `pixacore` image is changed, run `git checkout docker-compose.yml` and pull again. Move any other change, such as settings of the price feed, to `docker-compose.override.yml` first.
+- **Don't leave out the replay.** The new node refuses the state file of 1.31.1 and stops with ``Inconsistency occurs. A new index is created, but other indexes are found in `shared_memory_file` file. A replay is needed.`` If you see this, run the last three lines above, from `docker compose stop pixacore` on.
+- **Your files stay where they are:** `config.ini` with the signing key, `.env` and the block log are not touched.
+- **Keep the node running on 2026-12-31 around 12:00 UTC,** with the right time (NTP). If only 17 witnesses have upgraded, the hardfork waits for each one of them that is away.
+- **After the hardfork the same steps bring back a node left on 1.31.1.** It then fetches the blocks it missed, and your witness produces again once it has caught up.
+- **Coming from 1.30.1,** go straight to 1.32.1, and read the points of the [move to 1.31.1](#upgrade-to-1311-for-hardfork-31) first: use `docker compose down --remove-orphans` instead of `stop`.
+
+After your next block, check what your witness reports:
+
+```bash
+curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"condenser_api.get_witness_by_account","params":["your-account"],"id":1}' \
+  | grep -oE '"(running_version|hardfork_version_vote|hardfork_time_vote)":"[^"]*"'
+```
+
+Expected output:
+
+```text
+"running_version":"1.32.1"
+"hardfork_version_vote":"1.32.0"
+"hardfork_time_vote":"2026-12-31T12:00:00"
+```
+
+All three lines have to be there before the hardfork: a witness left on 1.31.1 is not counted toward the 17. The vote reads 1.32.0 because that is the version of the hardfork itself, not of the release. A node votes only until the hardfork starts, so a witness that upgrades afterwards keeps its earlier vote in the last two lines, and that does no harm.
+
+## Your two lists, from hardfork 32
+
+From hardfork 32 each witness can publish two lists of accounts. An account that 17 of the 21 counting witnesses name on the same list can no longer move value out (transfer blacklist), or no longer vote (vote blacklist). What each list stops, who counts and how a restriction ends is on [Hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists).
+
+- **It is your decision and your signature.** An empty list is a complete answer. Your lists are public, with every change, for good.
+- **Decide before the hardfork, publish after it.** The chain ignores a list that it gets before the hardfork, without an error, and it has to be sent again. The hardfork has started when `last_hardfork` in `database_api.get_hardfork_properties` is 32.
+- **The chain wants your block-signing key for it.** The app does not have that key, so it asks for your active key: one transaction sets a signing key made for the moment, publishes the list and puts your real key back, as a whole or not at all. Never give either key to anyone who offers to publish a list for you.
+- **Publish it in the app,** on your own witness page, once the hardfork has started. A program can do the same with `@pixagram/dpixa` 1.10.0.
+- **Or publish it with `cli_wallet`** and the signing key ([the command](cli-wallet.md#the-witness-lists-from-release-1321)). The wallet needs the plugin `wallet_bridge_api` on your node, which the repository's `config.ini` does not load: add it to the `plugin` line, best together with the upgrade, so that you restart the node only once ([Use it online](cli-wallet.md#use-it-online)).
+- **Check it afterwards, on another node than the one that took it,** and not before a minute has passed. A node shows a list as soon as it has received it, and one that has lost its connections keeps it to itself. The app and dpixa send through a public node, so ask your own node, with the second command, in the setup's directory. `cli_wallet` sends through your own, so ask a public node, with the first.
+
+  ```bash
+  curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
+    -d '{"jsonrpc":"2.0","method":"database_api.list_witness_blacklist","params":{"witness":"your-account","blacklist":"transfer","start":"","limit":1000},"id":1}'
+
+  docker compose exec pixacore wget -qO- http://127.0.0.1:7777 \
+    --post-data='{"jsonrpc":"2.0","method":"database_api.list_witness_blacklist","params":{"witness":"your-account","blacklist":"transfer","start":"","limit":1000},"id":1}'
+  ```
+
+- **17 names are enough, 18 are safer.** With exactly 17, each of these witnesses alone can free the account by taking the name off, even for the length of one transaction. With 18 it takes two.
+- **Taking a name off counts at once.** If fewer than 17 are left, the account is free in the same block. Don't take a name off to put it back a moment later: if one of the 21 has just dropped out, the account can stay free.
+- **Guard the signing key.** Whoever holds it can change your lists. If it leaks, register a new one with your active key ([step 4](#4-register-on-chain)), then look through both lists.
 
 ## Upgrade to 1.31.1 for hardfork 31
 
-Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). A node still on 1.30.1 stopped following the chain there, and the network refuses blocks signed by a witness on an older version. The steps below bring it back.
+This is the record of that upgrade. The repository now pins 1.32.1: a node still on 1.30.1 goes straight there with the [section above](#upgrade-to-1321-for-hardfork-32), and the points below on the renamed service and on `docker-compose.override.yml` apply to it too. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). A node on 1.30.1 stopped following the chain there, and the network refuses blocks signed by a witness on an older version.
 
 ```bash
 git pull                                   # pixarex/pixacore:1.31.1, and the service's new name

@@ -12,12 +12,13 @@ Witnesses are the accounts that produce the Pixa chain's blocks. They also publi
 | Make blocks final | A block becomes irreversible once a supermajority of the scheduled witnesses have confirmed it. |
 | Publish the price feed | PXS promises no price. Each witness publishes the price of one Big Mac in PIXA, the reference PXS is oriented toward, and is expected to update it every hour. It prices the Big Mac of its own country, in its own currency. Conversions use the median of the feeds over 3.5 days, and a feed older than 7 days stops counting ([rules](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed), [how the median is made](../05-pixa-supra/oracle-and-price-feed.md)). |
 | Set network parameters | Each witness publishes values for the account creation fee, the maximum block size and the subsidy for account tickets. The chain uses the median across the scheduled witnesses. |
+| Restrict accounts, from hardfork 32 | Each witness can publish two lists of accounts. An account that 17 of the 21 counting witnesses name on the same list cannot move value out, or cannot vote ([Hardfork 32](hardfork-32.md#the-two-witness-lists)). |
 | Approve upgrades | A witness approves a hardfork by running the new version and signalling for it ([Protocol Upgrades](protocol-upgrades.md)). |
 
 **What witnesses can and cannot do**
 
 - **One witness can delay a transaction, not block it.** A witness can leave a transaction out of the blocks it produces, but the next witness in the round can include it.
-- **A majority can do more.** Witnesses acting together can refuse operations of chosen kinds, or from chosen accounts. A majority of Steem's witnesses did this in 2020 ([From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md#the-2020-split)).
+- **A majority can do more.** Witnesses acting together can refuse operations of chosen kinds, or from chosen accounts. A majority of Steem's witnesses did this in 2020 ([From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md#the-2020-split)). From hardfork 32 (2026-12-31) the protocol itself gives 17 of them this power over single accounts, in the open: the lists are operations on the chain.
 - **Rule changes need most of them.** A change to the rules activates only when a supermajority of the witnesses run it. It reaches users only if the nodes and apps that serve them upgrade too.
 - **No witness can sign for your account.** No witness can spend the fund without votes, or change a parameter alone.
 
@@ -27,6 +28,7 @@ Witnesses are the accounts that produce the Pixa chain's blocks. They also publi
 - **The weight.** It is your own Pixa Power, including stake you have lent out, plus the weight of any accounts that named you as their proxy. Stake you power up, or receive from the allocation accounts, counts only after 30 days ([Pixa Power](../04-tokens-and-economy/pixa-power.md#effective-pixa-power)).
 - **Who cannot vote.** The allocation accounts `pixa.rex` and `pixa.team` cannot vote.
 - **Proxies.** You can name a proxy to vote for you on witnesses and on DPF proposals. Naming one replaces your own witness votes. A proxy can itself name a proxy, up to 4 levels deep.
+- **The vote blacklist,** from hardfork 32. An account on it loses its witness votes and its proxy, and cannot vote until the restriction ends. Its witness votes do not come back by themselves.
 - **Expiry.** An account's witness votes, proposal votes and proxy are cleared if it takes no governance action for 365 days. A governance action is voting for a witness, setting a proxy or voting on a proposal.
 - **The schedule.** Up to 21 witnesses are elected to produce blocks, and the chain needs only 1 to run ([Chain Parameters](../21-reference/chain-parameters.md#blocks-and-witnesses)).
 - **The approval floor.** Since hardfork 30, a witness is scheduled only once accounts holding at least 1% of all outstanding Pixa Power have voted for it.

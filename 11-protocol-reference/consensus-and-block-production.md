@@ -1,6 +1,6 @@
 # Consensus and Block Production
 
-> **Status: Live.** hived 1.30.1, under hardfork 30. On 2026-11-03 at block 1,722,917, 21 witnesses were scheduled out of 22 eligible, all running 1.30.1; every one of the last 128 slots had a block, and the last irreversible block was the head block. Last checked 2026-11-03. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md)); on 2026-12-28 the majority of the 21 scheduled witnesses ran 1.31.1.
+> **Status: Live.** hived 1.30.1, under hardfork 30. On 2026-11-03 at block 1,722,917, 21 witnesses were scheduled out of 22 eligible, all running 1.30.1; every one of the last 128 slots had a block, and the last irreversible block was the head block. Last checked 2026-11-03. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md)); on 2026-12-28 the majority of the 21 scheduled witnesses ran 1.31.1. Hardfork 32 is set for 2026-12-31 12:00 UTC ([Hardfork 32](../07-governance/hardfork-32.md)).
 
 This page specifies how the Pixa chain agrees on a single history: which witness may sign each 3-second slot, what a node checks before it accepts a block, how it chooses between competing blocks, when a block becomes irreversible, and how a hardfork is switched on. It is written for node operators and developers who need the rules as the code applies them. Elections, voters and pay are on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md), the constants on [Chain Parameters](../21-reference/chain-parameters.md#blocks-and-witnesses), and the path of a single transaction on [Transaction Lifecycle](transaction-lifecycle.md).
 
@@ -55,7 +55,7 @@ At each rebuild the scheduled witnesses are shuffled with a xorshift generator s
 
 - **One witness can delay, not exclude.** A witness can leave a transaction out of its own blocks; the next slot belongs to another witness, which can include it ([what witnesses can and cannot do](../07-governance/witnesses-and-dpos.md#what-witnesses-do)).
 - **Fewer ways around the elected witnesses.** Steem's whitepaper offered three ways around censorship by the elected witnesses: wait for the timeshared slot, win the proof-of-work slot, or acquire more stake. It held that censoring is "a good way for elected witnesses to lose their job" ([Steem whitepaper, March 2016 edition][wp2016], "Consensus in Steem"). On Pixa the mining slot does not exist, and the timeshared slot is open only to witnesses above the 1% floor. What remains is stake: votes that replace the witnesses.
-- **A majority can do more.** Witnesses acting together can refuse whatever they choose, and no rule of the protocol prevents it. The remedies are votes and, in the last resort, a fork ([Protocol Upgrades](../07-governance/protocol-upgrades.md#who-takes-part)).
+- **A majority can do more.** Witnesses acting together can refuse whatever they choose, and no rule of the protocol prevents it. From [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31) a rule of the protocol also gives 17 witnesses a defined way: they can restrict one account, by naming it on public lists. Every node then refuses that account's operations, in blocks as well. The remedies are votes and, in the last resort, a fork ([Protocol Upgrades](../07-governance/protocol-upgrades.md#who-takes-part)).
 
 ## Slots
 
@@ -169,6 +169,16 @@ The governance side is on [Protocol Upgrades](../07-governance/protocol-upgrades
 **On 2026-12-28** `last_hardfork` was 31 and `next_hardfork` 1.31.0, the current version (`database_api.get_hardfork_properties`). On 2026-12-12 none of the 21 scheduled witnesses voted for hardfork 31 yet; nine days later it applied at its compiled time.
 
 **On 2026-11-03** no hardfork was pending: `next_hardfork` was 1.30.0, the current version (`database_api.get_hardfork_properties`). Of the 21 scheduled witnesses, 8 still carried their vote for 1.30.0 at 2026-10-07 12:00; the 13 registered after hardfork 30 carried the default vote, 0.0.0, which the tally ignores.
+
+**Hardfork 32** is set for 2026-12-31 12:00 UTC. It comes with release 1.32.1 and is Pixa's own ([Hardfork 32](../07-governance/hardfork-32.md)). Its quorum is found as above.
+
+## The witnesses' lists, from hardfork 32
+
+Whether an account is restricted is part of the state, worked out by every node in the same way:
+
+1. **Who counts.** Once per round, when the schedule is built, the chain notes the 21 witnesses with the most votes among those with an active signing key and votes of at least 1% of all VESTS. The timeshare slot plays no part, so this set can differ from the scheduled witnesses by one.
+2. **When it starts.** An account is restricted as soon as 17 of them name it on the same list. The number is fixed: it does not scale with the witnesses producing, as the quorum of a hardfork does. With fewer than 17 counting witnesses no account can be restricted.
+3. **When it ends.** An account stays restricted as long as 17 witnesses name it that count now, or that counted within the last 7 days. If one of them removes the name and fewer than 17 are left, it ends at once. If only the counting witnesses changed, it ends 7 days later.
 
 ## Parameters the witnesses set
 

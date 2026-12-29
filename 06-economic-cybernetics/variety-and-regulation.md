@@ -38,12 +38,16 @@ A designer has three ways to satisfy the law:
 
 | Response | Triggered by | What it changes |
 |---|---|---|
-| **Stop printing** | a debt ratio of 20% | Author rewards stop creating PXS; conversions into PXS are refused. |
+| **Stop printing,** until hardfork 32 | a debt ratio of 20% | Author rewards stop creating PXS; conversions into PXS are refused. |
+| **Print less, then stop,** from hardfork 32 | a debt ratio of 10%; the stop at 15% | Author rewards create less PXS, then none, and proposal pay is cut by the same share. From 15% conversions into PXS are refused. |
 | **Haircut** | a debt ratio above 30% | Each PXS converts into less PIXA, in proportion to the shortfall. |
 | **Delay** | every conversion | 3.5 days, settled at the median at the end. |
 | **Fee** | every PIXA → PXS conversion | 5%. |
+| **Weekly limit,** from hardfork 32 | every conversion | An account converts at most a share of its Pixa Power in any 7 days. |
 
-The values are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed). On chain, then, the regulator has one switch, one continuous lever and two fixed frictions. Its further responses are made by people: witnesses change their software or their feeds, stakeholders change witnesses, and witnesses adopt hardforks that change the thresholds. Those responses take hours to weeks.
+The values are on [Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed). On chain, then, the regulator has one switch, one continuous lever and two fixed frictions until hardfork 32, and more after it. Its further responses are made by people: witnesses change their software or their feeds, stakeholders change witnesses, and witnesses adopt hardforks that change the thresholds. Those responses take hours to weeks.
+
+[Hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) gives the regulator more variety. It turns the switch into a second lever for the PXS part of author rewards and for proposal pay, which fall in a straight line between debt ratios of 10% and 15%. For conversions into PXS it stays a switch, at 15%. The weekly limit is a third friction. And there is a new response made by people: 17 witnesses together can stop a single account from moving value out or from voting.
 
 ## Attenuators
 
@@ -81,20 +85,20 @@ Third-order change is not peculiar to PXS: on any chain of this family the witne
 
 System dynamics separates stocks, which accumulate, from flows, which change them. The design notes hold that PXS acts only on a flow: "the Atlas is a stock and cannot be commanded, supply is a stock and is never minted or burned to chase a price, the Supra is definitional — only the Macro flows, and the haircut moves it."
 
-The chain bears this out. It never trades and never touches a balance to steer a price. The print stop closes the inflows from author rewards and conversions, and the haircut lowers the rate at which the flow out of PXS becomes PIXA; the fund's share and proposal pay continue under both. Every other change in the stocks comes from rules that do not aim at a price: issuance, rewards and conversions that holders choose to make.
+The chain bears this out. It never trades and never touches a balance to steer a price. The print stop closes the inflows from author rewards and conversions, and from hardfork 32 proposal pay as well. The haircut lowers the rate at which the flow out of PXS becomes PIXA; the fund's share continues under both, and until hardfork 32 proposal pay does too. Every other change in the stocks comes from rules that do not aim at a price: issuance, rewards and conversions that holders choose to make.
 
 ## What has been tested
 
 - **The sensor has only begun to pass variety.** Until mid-October the feed changed only with software updates. Since then individual feeds follow PIXA's market and their own countries' Big Macs, but on 2026-11-03 the median still rested on placeholder values ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
-- **The regulator has never acted.** Printing has been on since genesis, and no haircut has applied.
-- **So no disturbance has tested the system yet.** How it behaves under stress is known from its code and from the record of SBD and HBD, which ran the same machinery ([From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md)), not from its own history.
+- **By 2026-11-03 the regulator had never acted.** Printing had been on since genesis, and no haircut had applied. On 2026-12-16 printing was off and the haircut applied, under the limits from before hardfork 32 ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
+- **The limits of hardfork 32 have no history yet.** How the system behaves under stress is known from its code and from the record of SBD and HBD, which ran the same machinery without them ([From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md)), not from its own history.
 
 ## Inherited → changed
 
 | | Steem / Hive | Pixa |
 |---|---|---|
 | Essential variable | in the 2016 whitepaper, the debt token's price near one US dollar; in the code, the debt ratio | the collateral ratio; no target price |
-| Responses | interest set by witnesses, print limits, the haircut | print stop and haircut; no interest |
+| Responses | interest set by witnesses, print limits, the haircut | print stop and haircut; no interest; from hardfork 32 limits per account |
 | Independence of the feeds | each witness reads exchanges of its choice | each witness's own Big Mac and currency; one market for PIXA, which 14 of 21 witnesses read on 2026-11-03 |
 
 ## Sources

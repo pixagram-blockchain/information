@@ -7,6 +7,7 @@ Stakeholders elect the witnesses who produce blocks, and decide which proposals 
 ## Before you start
 
 - **Your weight is your Pixa Power.** Stake you power up counts for these votes after 30 days. Your votes and your proxy are cleared after 365 days without a vote or a change of proxy ([how witnesses are elected](../07-governance/witnesses-and-dpos.md#how-witnesses-are-elected)).
+- **Your account must be allowed to vote.** From hardfork 32 (2026-12-31) the chain refuses the votes of an account that 17 witnesses name on their vote blacklist ([the two lists](../07-governance/hardfork-32.md#the-two-witness-lists)).
 - **Every vote needs your active key.** If your session does not hold it, the app asks for it.
 
 ## Open Governance
@@ -31,7 +32,7 @@ Its four tabs are icons: **Viability Management**, **Attributes**, **Methods** a
 3. Tick the box in the **Voted** column to vote for a witness. Untick it to withdraw your vote.
 4. To vote for a witness that is not in the table, type its name under "@username" and click **Vote For Account**.
 
-You can vote for up to 30 witnesses, and each vote carries your full weight. If a box flips back, the vote did not go through: check that you have not named a proxy, then try again. The app cannot withdraw a vote for a witness that is not in the table; any Hive-compatible library can ([how to vote](../07-governance/witnesses-and-dpos.md#how-to-vote)).
+From hardfork 32 the witnesses also decide which accounts are restricted, so it is worth reading whom each of them lists. You can vote for up to 30 witnesses, and each vote carries your full weight. If a box flips back, the vote did not go through: check that you have not named a proxy, then try again. The app cannot withdraw a vote for a witness that is not in the table; any Hive-compatible library can ([how to vote](../07-governance/witnesses-and-dpos.md#how-to-vote)).
 
 ## Name a proxy
 
@@ -49,7 +50,7 @@ The app does not show your current proxy and cannot remove it. To remove it, bro
 3. Open a proposal to read it: what it requests in total, its **Daily Pay** and the days left. **View Proposal** opens its post.
 4. Tick **Vote** to support it, and untick it to withdraw your support. Each click votes on one proposal.
 
-The fund pays proposals in order of their votes, as far as its daily budget goes, and pays nothing to a proposal with fewer votes than the return proposal ([how it pays](../07-governance/decentralized-pixa-fund.md#how-it-pays)). A vote for the return proposal raises that bar for all of them. The app's "Paid Out" and "Remaining" figures are estimates from the dates and the daily pay, not payments read from the chain.
+The fund pays proposals in order of their votes, as far as its daily budget goes, and pays nothing to a proposal with fewer votes than the return proposal ([how it pays](../07-governance/decentralized-pixa-fund.md#how-it-pays)). From [hardfork 32](../07-governance/hardfork-32.md#new-pxs-end-sooner) it pays less while the chain's debt ratio is above 10%, and nothing from 15%. A vote for the return proposal raises that bar for all of them. The app's "Paid Out" and "Remaining" figures are estimates from the dates and the daily pay, not payments read from the chain.
 
 ## Submit a proposal
 

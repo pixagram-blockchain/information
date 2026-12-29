@@ -1,6 +1,6 @@
 # JSON-RPC Surface
 
-> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Since hardfork 31 (2026-12-21) nodes run release 1.31.1 and serve Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). On 2026-12-28 `api.pixagram.com` ran 1.31.1.
+> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Since hardfork 31 (2026-12-21) nodes serve Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). Hardfork 32 (2026-12-31) needs release 1.32.1, which adds four methods ([From release 1.32](#from-release-132)). On 2026-12-28 `api.pixagram.com` ran 1.31.1.
 
 The Pixa chain's API is Hive's JSON-RPC over HTTPS, so Hive's method documentation at [developers.hive.io](https://developers.hive.io/) applies with PIXA for HIVE and PXS for HBD. This page records what the public nodes actually serve: the endpoints, the namespaces and methods, how a call is routed, batches, limits, errors, the field renames, and what is not served. [Differences from Hive](../09-developers/differences-from-hive.md) explains the differences for a programmer; [Developer Quickstart](../09-developers/developer-quickstart.md) shows first calls.
 
@@ -109,6 +109,24 @@ NFTs exist from hardfork 31 ([NFTs and Marketplace](../17-marketplace/nfts-and-m
 curl -s https://api.example.com -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","method":"pixamind_nft.list_market","params":{"sort":"recent","limit":10},"id":1}'
 ```
+
+## From release 1.32
+
+Release 1.32.1, the node for [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31), adds four methods to `database_api`. The gateway sends that namespace to hived.
+
+| Method | Parameters | Returns |
+|---|---|---|
+| `get_blacklist_witnesses` | none | The witnesses that count now, and how many of them restrict an account: `{"witnesses":[…],"required":17}` |
+| `find_account_restrictions` | `accounts`, at most 100 names | For each account and list that a counting witness names it on: `restricted`, `count`, those `witnesses`, and `ends` while the last 7 days run |
+| `list_account_restrictions` | `blacklist` (`transfer` or `vote`), `start`, `limit` up to 1,000 | The same for every account that is restricted, or named by a counting witness |
+| `list_witness_blacklist` | `witness`, `blacklist`, `start`, `limit` up to 1,000 | One witness's own list |
+
+```bash
+curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"database_api.find_account_restrictions","params":{"accounts":["your-account"]},"id":1}'
+```
+
+An empty `restrictions` means that no counting witness names the account. Until hardfork 32 starts, `get_blacklist_witnesses` lists no witnesses and every list is empty. `database_api.find_accounts` gains five fields and `find_witnesses` two ([Data Model](../11-protocol-reference/data-model.md#from-release-132)). `condenser_api` does not serve them.
 
 ## Routing
 

@@ -20,7 +20,7 @@ Pixa Rex S.A. replaced Pixa Operations S.A. as operator in August 2026. The chai
 
 | Role | Who | What they decide |
 |---|---|---|
-| **Witnesses** | Elected block producers: up to 21 elected, 1 required, 21 scheduled on 2026-11-03 ([status page](https://pixagram.com/witness-status/)) | Which blocks are produced; the account creation fee and block size, through the median of their votes; the price feed; whether a new protocol version activates |
+| **Witnesses** | Elected block producers: up to 21 elected, 1 required, 21 scheduled on 2026-11-03 ([status page](https://pixagram.com/witness-status/)) | Which blocks are produced; the account creation fee and block size, through the median of their votes; the price feed; whether a new protocol version activates; from [hardfork 32](../07-governance/hardfork-32.md), which accounts are restricted |
 | **Stakeholders** | Every account with Pixa Power | Who the witnesses are; which DPF proposals are paid; where each day's rewards go, through their content votes |
 | **Community moderators** | Owners, admins and moderators of each community | What is pinned or muted within their community. Their actions are recorded on chain as `custom_json` operations; the indexer and the app apply them. |
 | **Node operators** | Anyone | Whether to serve the chain's data. Six public API nodes run on 2026-10-05. |
@@ -34,6 +34,8 @@ Pixa Rex S.A. replaced Pixa Operations S.A. as operator in August 2026. The chai
 | Vote with the genesis allocations | Nobody. `pixa.rex` and `pixa.team` cannot vote. |
 | Move the genesis allocations | Only all three signers of each account together, and only as direct transfers of Pixa Power |
 | Delete a post from the chain | Nobody. An app can stop showing a post, but the original stays in its block. |
+| Stop an account from moving value out, or from voting | Until hardfork 32 (2026-12-31), nobody. From then on 17 of the 21 counting witnesses together, each on its own public list ([Hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists)). |
+| Take an account's funds | Nobody but the holder of its keys. |
 | Set the price PXS converts at | No one alone. PXS promises no price: conversions use the median of the witnesses' feeds, reduced by the haircut when the network is stretched. Each witness prices the Big Mac of its own country; on 2026-11-03, 14 of the 21 read PIXA's market, and the median still rested on the placeholder price the other seven publish ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). |
 | Print PIXA outside issuance | Nobody. New PIXA comes only from the issuance rule and from conversions. |
 

@@ -1,6 +1,6 @@
 # CLI Wallet
 
-> **Status: Live.** The `cli_wallet` inside `pixadock/pixagram:1.30.0` (revision `d986a23`). Every command on this page was run on 2026-10-05 with the 1.29.0 image and the start-up checked again with 1.30.0 on 2026-10-08; online use was tested against a local node, and no transaction was broadcast. The wallet of release 1.31.1, in `pixarex/pixacore:1.31.1`, is the same program with Pixa's names ([below](#names-in-release-1311)). The start-up below is that of 1.31.1, run on 2026-12-13 with `suggest_brain_key` and `about`; the other outputs on this page are those of 1.30.0.
+> **Status: Live.** The `cli_wallet` inside `pixadock/pixagram:1.30.0` (revision `d986a23`). Every command on this page was run on 2026-10-05 with the 1.29.0 image and the start-up checked again with 1.30.0 on 2026-10-08; online use was tested against a local node, and no transaction was broadcast. From release 1.31.1 it is the same program with Pixa's names ([below](#names-in-release-1311)), and the wallet in `pixarex/pixacore:1.32.1`, the release for hardfork 32, adds one command ([below](#the-witness-lists-from-release-1321)). The start-up below is that of 1.31.1, run on 2026-12-13 with `suggest_brain_key` and `about`; the other outputs on this page are those of 1.30.0.
 
 `cli_wallet` is hived's command-line wallet. It ships in the node image, needs no installation, and defaults to Pixa's chain ID and `PIX` keys. It has two modes: **offline**, for generating keys and inspecting transactions, and **online**, connected to a node that serves its API, for signing and broadcasting. The public API nodes do not serve that API, so online use needs your own node.
 
@@ -22,10 +22,10 @@ Offline, a signing command stops with `Online mode is required in order to perfo
 ```bash
 mkdir -p wallet
 docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD/wallet:/wallet" -w /wallet \
-  --entrypoint /home/hived/bin/cli_wallet pixarex/pixacore:1.31.1 -o
+  --entrypoint /home/hived/bin/cli_wallet pixarex/pixacore:1.32.1 -o
 ```
 
-Expected output:
+Expected output, here from 1.31.1; 1.32.1 prints its own version and revision:
 
 ```text
 STARTING PIXA WALLET
@@ -137,13 +137,33 @@ The wallet speaks to hived directly, so with a 1.30 image it uses **Hive's names
 
 ### Names in release 1.31.1
 
-From release 1.31 the node and its wallet use Pixa's names. The wallet in `pixarex/pixacore:1.31.1`, which the start-up above runs, differs from 1.30.0 in three points (up to 1.30.1 the image was `pixadock/pixagram:<version>` and the banner said `STARTING HIVE WALLET`):
+From release 1.31 the node and its wallet use Pixa's names. The wallet in `pixarex/pixacore:1.31.1`, whose start-up is shown above, differs from 1.30.0 in three points (up to 1.30.1 the image was `pixadock/pixagram:<version>` and the banner said `STARTING HIVE WALLET`):
 
 - **Commands.** `convert_pxs`, `convert_pixa_with_collateral` and `estimate_pixa_collateral` are the commands; `convert_hbd`, `convert_hive_with_collateral` and `estimate_hive_collateral` remain as aliases, so existing scripts keep working.
 - **Fields.** Operations print `pxs_interest_rate`, `pxs_amount`, `reward_pxs` and the other renamed fields ([Differences from Hive](../09-developers/differences-from-hive.md#from-release-131)).
 - **No NFT commands.** The wallet cannot mint or buy; send `nft_operation` with a library ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
 
-Inside a node set up from the `pixa-node-witness` repository at 1.31.1, the node's service is `pixacore`, as the commands above write it; up to 1.30.1 it was `pixagram`. Every command that ends in `bool broadcast` signs, and broadcasts only when that last argument is `true`.
+Inside a node set up from the `pixa-node-witness` repository at 1.31.1 or later, the node's service is `pixacore`, as the commands above write it; up to 1.30.1 it was `pixagram`. Every command that ends in `bool broadcast` signs, and broadcasts only when that last argument is `true`.
+
+## The witness lists, from release 1.32.1
+
+The wallet in `pixarex/pixacore:1.32.1` has one new command, for the two lists that each witness can publish from [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31):
+
+```text
+update_witness_blacklist <witness> <transfer|vote> <names to add> <names to remove> <broadcast>
+```
+
+For example, this puts `account-one` and `account-two` on the transfer blacklist of `your-account`, and the second line takes `account-two` off again:
+
+```text
+update_witness_blacklist "your-account" "transfer" ["account-one","account-two"] [] true
+update_witness_blacklist "your-account" "transfer" [] ["account-two"] true
+```
+
+- **It signs with the witness's block-signing key,** which has to be in the wallet (`import_key`). The wallet has to be unlocked and connected to a node ([Use it online](#use-it-online)).
+- **At most 400 names in one command,** added and removed together, and at most 5,000 on each list. Every name has to be an existing account.
+- **It refuses until hardfork 32 has started,** because the chain would ignore the list.
+- With `false` as the last argument it only shows the signed transaction.
 
 ## Sources
 

@@ -38,6 +38,10 @@ There was no liquid PIXA at genesis, no airdrop and no mining. All liquid PIXA s
 
 These balances were written straight into the initial state ([database_init.cpp:386-421][init-386]). No operation records them, so tools that rebuild balances by adding up operations will not see them.
 
+## The witnesses' lists, from hardfork 32
+
+From [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31) 17 of the 21 counting witnesses can restrict an account. `pixa.omnibus`, `steem.dao`, `null`, `temp` and `miners` cannot be named on these lists. Every other account can.
+
 ## Restricted accounts: pixa.rex and pixa.team
 
 The protocol locks both allocation accounts down to one job: holding stake and handing it out.
@@ -92,6 +96,7 @@ These are commitments stated by the operator. The protocol does not enforce them
 
 - Once an hour it pays active proposals in order of their votes.
 - Payouts stop at a daily budget of 1% of the treasury balance.
+- From [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) each payout is multiplied by the PXS print rate: in full up to a debt ratio of 10%, nothing from 15%. The rest stays in the treasury.
 - Proposals ranked below the return proposal (id 2 on this chain) receive nothing. That proposal sends its pay straight back to the treasury.
 - Proposal votes are cast with Pixa Power.
 

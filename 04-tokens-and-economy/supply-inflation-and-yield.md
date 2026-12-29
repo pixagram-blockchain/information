@@ -94,7 +94,7 @@ The multiples are relative to the supply at genesis. 85% of nominal issuance bec
 | Authors | 60% of a post's payout, minus any beneficiaries | publishing work that others vote for |
 | Curators | 40% of a post's payout | voting early for work that others vote for later. A full vote counts from 2.5 Pixa Power since hardfork 30 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)). |
 | Witnesses | the witness share of issuance | producing blocks and publishing the price feed ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) |
-| Proposal workers | pay from the DPF | work that stakeholders vote to fund ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md)) |
+| Proposal workers | pay from the DPF; from hardfork 32 less from a debt ratio of 10% and nothing from 15% | work that stakeholders vote to fund ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md)) |
 
 **Holding without taking part dilutes your share.** Supply grows in every block. Take an account that holds 1% of all PIXA and does nothing for a year. At the end of the year it holds about 0.9%.
 

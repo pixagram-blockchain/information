@@ -1,6 +1,6 @@
 # Network Timeline
 
-> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-12-16.
+> **Status: Live.** Dated from the chain's blocks, the repositories' commits and the published documents. Last entry 2026-12-21.
 
 Every dated fact about the Pixa network in one place: what happened, when, and where the date comes from. Each entry is a block timestamp, a commit, a release or a document, so it can be checked. Events that are only planned are on the [Roadmap](../01-start-here/roadmap.md); the Steem and Hive history that leads up to genesis is on [From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md).
 
@@ -82,8 +82,9 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-12-14 17:59 | | The `pixa-node-witness` repository moves from `pixarex/bigmac-feed:v1.3.0` to `v1.5.0` | [`pixa-node-witness` commit `1ef85bc`](https://github.com/pixagram-blockchain/pixa-node-witness/commit/1ef85bcc9f5fb4ac4d062362e57cb8036b718c54) |
 | 2026-12-15 10:38 | | `bigmac-feed` v1.6.0 prices the Big Mac of a country or territory without a row in the price file at the median of its region | [`bigmac-feed` commit `474e3a0`](https://github.com/pixagram-blockchain/bigmac-feed/commit/474e3a0522e81c746acb892aaad0445eebdace53) |
 | 2026-12-16 22:09 | 2,975,821 | 21 witnesses scheduled, 14 on 1.31.1 and 7 on 1.30.1. Their feeds take 14 values, from 51.000 to 2,221.474 PIXA per PXS, and three are still the placeholder. The median of the samples is 1,558.010; the debt limit is passed, so conversions use 1,121.857 and PXS printing is off | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
+| 2026-12-21 12:00 | 3,107,583 | **Hardfork 31.** Artworks can be minted and traded as NFTs; a full vote costs 3% of the mana bar and the bar recharges 15% a day; the author reward curve pays the most-voted posts more | [Protocol Upgrades](../07-governance/protocol-upgrades.md#hardfork-31) |
 
-What hardfork 31 changed is on [Hardfork 31](../07-governance/hardfork-31.md).
+What hardfork 31 changed is on [Hardfork 31](../07-governance/hardfork-31.md). [Hardfork 32](../07-governance/hardfork-32.md) is set for 2026-12-31 12:00 UTC.
 
 ## Figures over time
 

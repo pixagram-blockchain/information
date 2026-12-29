@@ -85,6 +85,14 @@ npm install @pixagram/dpixa@1.7.0
 
 Nothing else on this page was run again with 1.7.0: the examples and the quirks below are those of 1.5.4.
 
+### For hardfork 32
+
+[Hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) adds no operation that users sign, so a library that signs today goes on signing. It changes three things a program may rely on:
+
+- **Two virtual operations,** 95 and 96. A library that refuses unknown virtual operations in blocks or in an account's history has to know them ([Operations Reference](../11-protocol-reference/operations-reference.md#from-hardfork-32)).
+- **Four keys of `witness_set_properties`,** for the witnesses' lists. `@pixagram/dpixa` publishes and reads the lists from version 1.10.0. An older version, or a library without a serializer for these keys, cannot publish one; `cli_wallet` of 1.32.1 can ([CLI Wallet](../10-node-operators/cli-wallet.md#the-witness-lists-from-release-1321)).
+- **New reads** in `database_api`. Any library that can send a raw JSON-RPC call reaches them.
+
 ### Quirks in 1.5.4
 
 Each was reproduced on 2026-10-05.
@@ -185,7 +193,7 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 
 | Package | Version | What it does | Licence |
 |---|---|---|---|
-| `dpixa` | 1.5.4 on 2026-10-05; 1.7.0 since 2026-12-11 | The chain client ([above](#dpixa)) | BSD-3-Clause-No-Military-License |
+| `dpixa` | 1.5.4 on 2026-10-05; 1.7.0 on 2026-12-11; 1.10.0 for hardfork 32 | The chain client ([above](#dpixa)) | BSD-3-Clause-No-Military-License |
 | `lacerta-db` | 0.16.0 | On-device database on IndexedDB, with indexes and encryption | MIT |
 | `turboserial` | 0.5.2 | Binary serialization of JavaScript values, including typed arrays, `BigInt`, `Map`, `Set` and circular references | MIT |
 | `turbobase64` | 1.0.1 | Base64 encoding and decoding | MIT |
@@ -206,10 +214,10 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 
 | Tool | What it does | Where |
 |---|---|---|
-| `cli_wallet` | Generates keys offline; signs and broadcasts through a node that serves `wallet_bridge_api` | Inside the node image, `pixadock/pixagram:1.30.0` and `pixarex/pixacore:1.31.1`; [CLI Wallet](../10-node-operators/cli-wallet.md) |
+| `cli_wallet` | Generates keys offline; signs and broadcasts through a node that serves `wallet_bridge_api` | Inside the node image, `pixarex/pixacore:1.32.1`; `pixadock/pixagram` up to 1.30.1; [CLI Wallet](../10-node-operators/cli-wallet.md) |
 | `witness-status` | The [witness status page](https://pixagram.com/witness-status/), and a command-line check: `npx github:pixagram-blockchain/witness-status#a376149 --check` exits 0 (healthy), 1 (warning), 2 (critical) or 3 (could not fetch) | [github.com/pixagram-blockchain/witness-status](https://github.com/pixagram-blockchain/witness-status) |
 | Price feed | `bigmac-feed` v1.6.0: a local Big Mac from Pixa's own price file and PIXA's fair value on two markets, published every hour; it supersedes the agnostic feed | [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed), [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#the-feed-software) |
-| Docker images | From release 1.31.1, named after their repositories: `pixarex/pixacore:1.31.1`, `pixarex/haf:1.31.1` and `pixarex/pixamind:1.0.0`, with `pixarex/bigmac-feed:v1.6.0`, for `linux/amd64`. `pixarex/haf` is PAF's image: its repository was `haf` when 1.31.1 was published, and the releases after it are published as `pixarex/paf`. Up to 1.30.1: `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` and `pixadock/bigmac-feed` | [Run a Node](../10-node-operators/run-a-node.md), [Become a Witness](../10-node-operators/become-a-witness.md#check-the-version) |
+| Docker images | For hardfork 32: `pixarex/pixacore:1.32.1`, `pixarex/paf:1.32.1` and `pixarex/pixamind:1.1.0`, with `pixarex/bigmac-feed:v1.6.0`, for `linux/amd64`. They are named after their repositories, as are those of hardfork 31: `pixarex/pixacore:1.31.1`, `pixarex/haf:1.31.1` and `pixarex/pixamind:1.0.0`. `pixarex/haf` is PAF's image: its repository was `haf` when 1.31.1 was published, and the releases after it are published as `pixarex/paf`. Up to 1.30.1: `pixadock/pixagram`, `pixadock/pixagram-haf`, `pixadock/hivemind` and `pixadock/bigmac-feed` | [Run a Node](../10-node-operators/run-a-node.md), [Become a Witness](../10-node-operators/become-a-witness.md#check-the-version) |
 
 ## Sources
 

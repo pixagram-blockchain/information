@@ -49,7 +49,7 @@ Hardfork 14 reversed the whitepaper's plan. Where the whitepaper would have give
 
 ## What Pixa kept and changed
 
-**Kept, unchanged.** Conversion into the liquid token after 3.5 days at the median, less the haircut; the haircut above a debt ratio of 30% and the print stop at 20% (Hive's hardfork 26); collateralized conversion from the liquid token (hardfork 25); hourly samples and their 84-sample median; the treasury's exclusion from both ratios ([Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md)).
+**Kept, unchanged.** Conversion into the liquid token after 3.5 days at the median, less the haircut; the haircut above a debt ratio of 30% (Hive's hardfork 26); collateralized conversion from the liquid token (hardfork 25); hourly samples and their 84-sample median; the treasury's exclusion from both ratios. The print stop at 20%, also from Hive's hardfork 26, is kept until hardfork 32 ([Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md)).
 
 **Changed:**
 
@@ -57,6 +57,7 @@ Hardfork 14 reversed the whitepaper's plan. Where the whitepaper would have give
 - **The feed quorum** is a quorum of the scheduled witnesses, rather than Hive's fixed number.
 - **Genesis** set a median of 102 PIXA per PXS and seeded the treasury with 245,098.039 PXS ([System Accounts](../21-reference/system-accounts.md#genesis-allocation)).
 - **The reference** is one Big Mac instead of one US dollar, priced by each witness in its own country's currency, so no currency is privileged. It lives in the witnesses' feed software, not in the chain's code. Until mid-October 2026 every feed divided by an agreed placeholder price for PIXA; since then most witnesses read PIXA's market, though on 2026-11-03 the median still rested on the placeholder ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
+- **The limits,** from [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31). Printing shrinks from a debt ratio of 10% and stops at 15%, as Steem's did between two values. An account converts at most a weekly share of its Pixa Power, and a conversion out of PXS never pays more PIXA than it was worth when it was asked for. Neither Steem nor Hive limits conversions per account.
 - **The words.** The unit is called Pixa Supra, it is described without a peg, and the haircut is presented as the mechanism itself rather than as a failure of it ([Style Guide](../22-about/style-guide.md#writing-about-pxs)).
 
 **The design's account.** The PXS design notes describe two "mutations" of the inherited machinery. The first, "the reference moves from a fiat unit to a purchasing-power ideal", is real, and it lives in the feed software. The second, "peg-defence is replaced by honest signalling — the fixed debt cap becoming a continuous haircut over a corridor", describes Hive's code as it already was. The continuous haircut dates from Steem's hardfork 14, and the corridor of 3× to 10× is not in Pixa's code.
@@ -69,7 +70,8 @@ Hardfork 14 reversed the whitepaper's plan. Where the whitepaper would have give
 | Into the liquid token | after a week | after a week; 3.5 days from hardfork 16 | after 3.5 days | after 3.5 days |
 | From the liquid token | not possible | not possible | with collateral and a 5% fee | same as Hive |
 | Interest | set by witnesses | set by witnesses | savings only, set by witnesses | none, fixed by consensus |
-| Printing limit | none in the code | reduced from 2% to 5%; from 9% to 10% after hardfork 20 | stops at 20% | stops at 20% |
+| Printing limit | none in the code | reduced from 2% to 5%; from 9% to 10% after hardfork 20 | stops at 20% | until hardfork 32, stops at 20%; from then on, reduced from 10% to 15% |
+| Limit on conversions per account | none | none | none | from hardfork 32, a weekly share of its Pixa Power |
 | Haircut | none in the code | above 10% | above 30% | above 30% |
 | Feeds needed for a sample | 7 | 7 | 7 | a quorum of the scheduled witnesses |
 

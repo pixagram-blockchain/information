@@ -34,7 +34,7 @@ flowchart LR
 - send PIXA or PXS, including recurring transfers
 - stake (power up) and unstake (power down)
 - lend stake to another account (delegate)
-- convert between PIXA and PXS
+- convert between PIXA and PXS, from [hardfork 32](../07-governance/hardfork-32.md) within a weekly limit set by your Pixa Power
 - use savings
 - produce tax reports for 26 jurisdictions
 

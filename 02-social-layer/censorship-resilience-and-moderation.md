@@ -6,7 +6,7 @@ Two layers decide what you see on Pixagram, and they follow different rules. The
 
 ## What the chain guarantees
 
-- **Inclusion.** Any valid, signed operation can be included in a block. Witnesses take turns producing blocks, so one witness refusing a transaction only delays it until the next slot. This guarantee weakens if a coordinated majority of the scheduled witnesses refuses. On 2026-10-05 the schedule had 9 witnesses (`condenser_api.get_witness_schedule`).
+- **Inclusion.** Any valid, signed operation can be included in a block. Witnesses take turns producing blocks, so one witness refusing a transaction only delays it until the next slot. This guarantee weakens if a coordinated majority of the scheduled witnesses refuses. From hardfork 32 (2026-12-31) there is also a rule for it: 17 of the 21 witnesses can stop one account from moving value out, or from voting ([Hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists)). Neither list stops an account from posting, and neither removes anything. On 2026-10-05 the schedule had 9 witnesses (`condenser_api.get_witness_schedule`).
 - **Permanence.** A block that has become irreversible is never rewritten. Every edit and every "deletion" is a new operation added to the history; the original stays.
 - **Publicity.** Everything on chain is readable by anyone running a node or calling an API: posts, votes, transfers, balances and profile data. Only memos encrypted with a memo key keep their content private.
 
@@ -30,7 +30,7 @@ Two layers decide what you see on Pixagram, and they follow different rules. The
 
 **Not available yet:**
 
-- muting or blacklisting users
+- muting or blacklisting users in the app. The witnesses' two blacklists of hardfork 32 are a rule of the chain, about funds and votes, and hide nothing
 - reporting a post to community moderators (Hivemind supports flags; the app does not send them yet)
 - any automated check for plagiarism
 
@@ -50,7 +50,7 @@ Any website or app can read the chain and apply its own rules. If Pixagram's app
 
 | | Steem / Hive | Pixa |
 |---|---|---|
-| Chain-level censorship resistance | Rotating witnesses; no deletion | same; fewer witnesses today |
+| Chain-level censorship resistance | Rotating witnesses; no deletion | same; from hardfork 32, 17 witnesses can restrict an account's funds or votes, not its posts |
 | Main front-end safety tools | Varied by front-end | On-device NSFW and toxicity models, sanitizer, community mutes |
 | Content the chain stores in full | Text | Text, and the artwork itself |
 

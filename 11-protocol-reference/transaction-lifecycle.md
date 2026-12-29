@@ -109,7 +109,7 @@ The node applies the transaction to a private copy of its state, in this order. 
 | 6 | TaPoS | `ref_block_prefix` matches the block at `ref_block_num` | `transaction_tapos_exception` |
 | 7 | Operation validity | Each operation's `validate()`: field formats, limits, symbols | The operation's own message, such as `Title size limit exceeded.` |
 | 8 | Authority | Stage 3's rules | `Missing Posting Authority …` |
-| 9 | State rules | Each operation's evaluator: balances, intervals, existence of accounts and posts | The evaluator's message, such as `You may only post once every 5 minutes.` |
+| 9 | State rules | Each operation's evaluator: balances, intervals, existence of accounts and posts; from [hardfork 32](../07-governance/hardfork-32.md) also the weekly conversion power and the witnesses' lists | The evaluator's message, such as `You may only post once every 5 minutes.` |
 | 10 | Resource Credits | The paying account holds the credits the transaction costs ([Resource Credits](../04-tokens-and-economy/resource-credits.md)) | `Account: <name> has <n> RC, needs <m> RC. Please wait to transact or power up HIVE.` |
 
 Since hardfork 31 the Resource Credit check is part of consensus like the others: a block that holds a transaction its payer lacks the credits for is invalid ([Hardfork 31](../07-governance/hardfork-31.md)). Until then a node enforced it only on transactions it received from clients, and one that reached a witness by another route and was put in a block was valid even if the payer lacked credits ([`rc_utility.cpp:539-575`][rc]). The error text still says `HIVE`: hived's messages are Hive's.
