@@ -6,14 +6,14 @@
 
 *                                                    @vipertechofficial
 
-# Chain facts: also checked by the chain maintainer
-/09-developers/                                      @vipertechofficial @MatusKysel
-/10-node-operators/                                  @vipertechofficial @MatusKysel
-/11-protocol-reference/                              @vipertechofficial @MatusKysel
-/12-api-reference/                                   @vipertechofficial @MatusKysel
-/18-infrastructure/                                  @vipertechofficial @MatusKysel
-/19-economics-lab/                                   @vipertechofficial @MatusKysel
-/21-reference/                                       @vipertechofficial @MatusKysel
+# Chain facts
+/09-developers/                                      @vipertechofficial
+/10-node-operators/                                  @vipertechofficial
+/11-protocol-reference/                              @vipertechofficial
+/12-api-reference/                                   @vipertechofficial
+/18-infrastructure/                                  @vipertechofficial
+/19-economics-lab/                                   @vipertechofficial
+/21-reference/                                       @vipertechofficial
 
 # PXS, distribution, entities and legal text: owner approval only.
 # Add counsel here once they have a GitHub account.
