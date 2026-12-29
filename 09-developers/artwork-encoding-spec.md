@@ -22,7 +22,7 @@ An artwork is a top-level post: one `comment` operation, signed with the author'
 
 **Slug rule.** The app lowercases the title, replaces every run of characters other than `a–z` and `0–9` with a hyphen, trims hyphens from both ends, keeps the first 24 characters and appends `-` and `Date.now()`. Readers must not rely on this form; any permlink of lowercase letters, digits and hyphens is valid.
 
-**Payout options.** The app sends no `comment_options`, so every artwork has the chain's defaults: rewards allowed, curation allowed, `percent_pxs` 10000 (Hive's `percent_hbd`), maximum payout 1,000,000.000 PXS and no beneficiaries ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#options-the-chain-offers)).
+**Payout options.** The app sends a `comment_options` in the same transaction as a new post, with one beneficiary, an account of the project, at a weight of 1000 (10% of the author reward; read in the app's source on 2026-12-28). Everything else has the chain's defaults: rewards allowed, curation allowed, `percent_pxs` 10000 (Hive's `percent_hbd`) and a maximum payout of 1,000,000.000 PXS ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#options-the-chain-offers)).
 
 **Timing.** An account can publish one top-level post every 5 minutes ([Chain Parameters](../21-reference/chain-parameters.md#posts-and-comments)).
 
