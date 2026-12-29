@@ -1,6 +1,6 @@
 # FAQ
 
-> **Status: Live.** Short answers, each linking to the page that explains it. Last checked 2026-10-08; the answer on what PIXA is worth on 2026-12-28, and the answers on selling art and on hardfork 31 on 2026-12-12.
+> **Status: Live.** Short answers, each linking to the page that explains it. Last checked 2026-10-08; the answer on what PIXA is worth on 2026-12-28, and the answers on selling art and on hardfork 31 on 2026-12-28.
 
 ## Using Pixagram
 
@@ -37,10 +37,10 @@ No. Posts, votes, transfers and balances are public. Only memos encrypted with a
 Only if you choose it. If you accept the AI conversion, your picture is sent to a Hugging Face Space run by the project. Otherwise conversion happens in your browser ([Pixel Art On Chain](../03-art-on-chain/pixel-art-on-chain.md)).
 
 **Can I sell my art?**
-Not yet. From hardfork 31, dated 2026-12-21, the chain lets an author mint a post as an NFT in 1 to 10,000 copies and sell them at a fixed price in PXS, with a royalty of up to 25% on later sales ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). On 2026-12-12 the app had no screen for it yet.
+Yes, since hardfork 31 (2026-12-21). The chain lets an author mint a post as an NFT in 1 to 10,000 copies and sell them at a fixed price in PXS, with a royalty of up to 25% on later sales ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). The app has screens for minting, selling and buying.
 
-**What does hardfork 31 change for me?**
-Your account, keys and balances are untouched, and you have nothing to install. From 2026-12-21 a full vote uses 3% of your voting mana instead of 2% and the bar refills more slowly, so you sustain 5 full votes a day where you sustained 10; the most-voted posts are paid more and the others less; and posts can be minted as NFTs ([Hardfork 31](../07-governance/hardfork-31.md)).
+**What did hardfork 31 change for me?**
+Your account, keys and balances were not touched. Since 2026-12-21 a full vote uses 3% of your voting mana instead of 2% and the bar refills more slowly, so you sustain 5 full votes a day where you sustained 10; the most-voted posts are paid more and the others less; and posts can be minted as NFTs ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 ## Tokens
 

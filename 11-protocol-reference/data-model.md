@@ -1,6 +1,6 @@
 # Data Model
 
-> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08. Release 1.31.1 and hardfork 31 (2026-12-21) add NFT records to the state, rename 16 operation fields and replace Hivemind with Pixamind ([from release 1.31](#from-release-131)); the rest of the page describes 1.30.
+> **Status: Live.** Describes hived 1.30.0, Hivemind at commit `5765e21` and the app's code of 2026-10-04; the `oc` and `ai` keys, the app's code of 2026-11-15. Field names were checked against `api.pixagram.com` on 2026-10-08. Release 1.31.1 and hardfork 31 (2026-12-21) added NFT records to the state, renamed 16 operation fields and replaced Hivemind with Pixamind ([from release 1.31](#from-release-131)); the rest of the page describes 1.30.
 
 The Pixa chain stores one thing: blocks. Everything else, from an account's balance to a trending feed, is computed from them by some program, and each program keeps its own tables. This page lays out the three layers: the **canonical** data in the blocks, the **derived** state that hived, PAF and Hivemind compute from it, and the **application-only** data that exists in the Pixagram app's conventions and in a user's browser. It names the objects and fields a developer meets and says where each one lives, so that nobody mistakes an app convention for a rule of the chain.
 

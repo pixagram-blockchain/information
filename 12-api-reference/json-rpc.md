@@ -1,6 +1,6 @@
 # JSON-RPC Surface
 
-> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Nodes move to release 1.31.1 before hardfork 31 (2026-12-21); such a node serves Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). On 2026-12-12 `api.pixagram.com` still ran 1.30.1.
+> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Since hardfork 31 (2026-12-21) nodes run release 1.31.1 and serve Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). On 2026-12-28 `api.pixagram.com` ran 1.31.1.
 
 The Pixa chain's API is Hive's JSON-RPC over HTTPS, so Hive's method documentation at [developers.hive.io](https://developers.hive.io/) applies with PIXA for HIVE and PXS for HBD. This page records what the public nodes actually serve: the endpoints, the namespaces and methods, how a call is routed, batches, limits, errors, the field renames, and what is not served. [Differences from Hive](../09-developers/differences-from-hive.md) explains the differences for a programmer; [Developer Quickstart](../09-developers/developer-quickstart.md) shows first calls.
 

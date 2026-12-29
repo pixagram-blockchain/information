@@ -1,6 +1,6 @@
 # Become a Witness
 
-> **Status: Live.** 21 witnesses scheduled on 2026-12-16; up to 21 elected, 1 required. For the `pixa-node-witness` repository with `pixarex/pixacore:1.31.1`, the release for hardfork 31, since commit `c709729`, and `pixarex/bigmac-feed:v1.6.0`, since its pull request 9. Witnesses that still run 1.30.1 have to move before 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). Steps 1 to 4 were run on 2026-10-05 with 1.30.0; the feed's dry runs on 2026-12-16 with v1.6.0; the start and the upgrade of the node with 1.31.1 by the repository's check on 2026-12-12. Commands that need a registered witness were not run.
+> **Status: Live.** 21 witnesses scheduled on 2026-12-16; up to 21 elected, 1 required. For the `pixa-node-witness` repository with `pixarex/pixacore:1.31.1`, the release for hardfork 31, since commit `c709729`, and `pixarex/bigmac-feed:v1.6.0`, since its pull request 9. A witness that still runs 1.30.1 has been off the chain since 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). Steps 1 to 4 were run on 2026-10-05 with 1.30.0; the feed's dry runs on 2026-12-16 with v1.6.0; the start and the upgrade of the node with 1.31.1 by the repository's check on 2026-12-12. Commands that need a registered witness were not run.
 
 A witness runs a node that produces blocks in turn, publishes a price feed every hour and asks stakeholders for their votes. What witnesses decide, how they are elected and how they are paid is on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md). This page is the procedure: keys, node, registration, price feed and upkeep. pixa.org's [node operator guide](https://pixa.org/witness.html) walks through the same setup, together with an API node, from renting the server onward; this page pins the versions and gives the expected output of each step.
 
@@ -354,12 +354,12 @@ Until your registration in step 4 is in a block, every publish fails with an err
   `total_missed` should stay flat; `running_version` should match the other witnesses.
 - **Short maintenance.** Restart right after your node has produced a block, with `docker compose restart pixacore`, so it is back within seconds.
 - **Longer maintenance: a standby node.** Run a second synced node with its **own** signing key. Move to it by running `register-witness.js` with the standby's public key, do the work, and move back the same way. Never let two nodes sign with the same key at the same time: that can harm the chain, not just you.
-- **Upgrades** follow [Run a Node](run-a-node.md#upgrade-to-a-new-hived-version). Running the new version is how your node signals support for its hardfork. The one due now is [below](#upgrade-to-1311-for-hardfork-31).
+- **Upgrades** follow [Run a Node](run-a-node.md#upgrade-to-a-new-hived-version). Running the new version is how your node signals support for its hardfork. The last one is [below](#upgrade-to-1311-for-hardfork-31).
 - **Back up keys, not the chain.** `config.ini`, `.env` and your key store cannot be downloaded again; the chain can.
 
 ## Upgrade to 1.31.1 for hardfork 31
 
-Hardfork 31 is dated 2026-12-21 12:00 UTC and applies once 17 of the 21 scheduled witnesses run release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Upgrade before that time: once it applies, a node on 1.30.1 stops following the chain, and the network refuses blocks signed by a witness on an older version. Until it applies, a 1.31.1 node follows today's rules, so there is no reason to wait.
+Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). A node still on 1.30.1 stopped following the chain there, and the network refuses blocks signed by a witness on an older version. The steps below bring it back.
 
 ```bash
 git pull                                   # pixarex/pixacore:1.31.1, and the service's new name

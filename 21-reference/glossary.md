@@ -96,7 +96,7 @@ The on-chain fund that pays for proposals the community votes for. It is held by
 Stake that is powered up, or received from the allocation accounts, counts in witness and proposal votes only after 30 days; rewards count at once. This blocks quick governance takeovers with freshly bought stake.
 
 ### Delegation
-Lending [Pixa Power](#pixa-power-pxp) to another account. The borrower gets its weight for voting on posts and its Resource Credits. You keep ownership, and witness and proposal votes still count the stake as yours. When you take a delegation back, the stake reaches you 5 days later, and 7 days later from [hardfork 31](#hardfork-31).
+Lending [Pixa Power](#pixa-power-pxp) to another account. The borrower gets its weight for voting on posts and its Resource Credits. You keep ownership, and witness and proposal votes still count the stake as yours. When you take a delegation back, the stake reaches you 7 days later; until [hardfork 31](#hardfork-31) it was 5.
 
 ### Downvote
 A vote that lowers a post's payout. Downvotes spend a separate pool of mana worth a quarter of your voting mana.
@@ -126,7 +126,7 @@ One numbered copy of an [NFT](#nft). An NFT has 1 to 10,000 of them, numbered fr
 A protocol upgrade. It activates once enough of the scheduled witnesses run the new version and vote for it. Hardforks 29 (2026-09-18) and 30 (2026-10-07) are the two made for Pixa so far ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
 
 ### Hardfork 31
-The upgrade dated 2026-12-21 12:00 UTC: [NFTs](#nft), a costlier vote with a slower recharge, and an author reward curve that pays the most-voted posts more. It applies once 17 of the 21 scheduled witnesses run release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md)).
+The upgrade active since block 3,107,583 (2026-12-21 12:00 UTC): [NFTs](#nft), a costlier vote with a slower recharge, and an author reward curve that pays the most-voted posts more. It needs release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 ### Hivemind
 The social indexer behind feeds, follows and communities on API nodes up to release 1.30.1. The `bridge.*`, `follow_api.*` and `tags_api.*` API methods are answered by it. From release 1.31.1 [Pixamind](#pixamind) takes its place and answers the same methods; pages checked before that release say Hivemind.
@@ -157,7 +157,7 @@ An authority that needs several signatures. [`pixa.rex`](#pixarex) and [`pixa.te
 Numeric Asset Identifier, the code each token carries on the wire: PIXA `@@000000021`, PXS `@@000000013`, VESTS `@@000000037`.
 
 ### NFT
-From [hardfork 31](#hardfork-31), a root post that its author has minted: a record on the chain of who owns each of its numbered copies, with a royalty and a licence text fixed at minting. Copies are offered at a fixed price in PXS, bought, or given, all with one operation, `nft_operation` ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)).
+Since [hardfork 31](#hardfork-31), a root post that its author has minted: a record on the chain of who owns each of its numbered copies, with a royalty and a licence text fixed at minting. Copies are offered at a fixed price in PXS, bought, or given, all with one operation, `nft_operation` ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)).
 
 ### Node
 A computer running hived, the chain's software. A follower node validates and stores the chain; a witness node also produces blocks; an API node also serves apps ([Run a Node](../10-node-operators/run-a-node.md)).
@@ -268,7 +268,7 @@ See [`pixa.omnibus`](#pixaomnibus).
 The on-chain unit of [Pixa Power](#pixa-power-pxp), with six decimals. On Pixa, 1 VESTS has stayed worth about 1 PIXA since genesis.
 
 ### Voting mana
-How much voting an account can do. Since hardfork 28, a full-strength vote spends 2% of the full mana bar, however much is left, so 50 such votes empty it. Mana recharges by 20% of the full amount per day. From [hardfork 31](#hardfork-31) a full-strength vote spends 3% and the bar recharges by 15% a day.
+How much voting an account can do. Since [hardfork 31](#hardfork-31), a full-strength vote spends 3% of the full mana bar, however much is left, and the bar recharges by 15% a day. Before, it was 2% and 20%.
 
 ### WebP
 The image format used for artworks. The app encodes each artwork as a lossless WebP file and stores it in the post itself as a [data URI](#data-uri).

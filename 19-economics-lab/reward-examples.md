@@ -1,6 +1,6 @@
 # Reward Examples
 
-> **Status: Live.** Computed with the rules of hived 1.30.0 (hardfork 30, since block 949,330) and the reward fund as read on 2026-10-08 at block 977,074. Example 2 reproduces a real payout from before hardfork 30 to the unit. **Hardfork 31, dated 2026-12-21 12:00 UTC, changes two of the formulas below**: a full vote spends 3% of the bar, and a post's claim follows a curve with a ceiling ([what changes](#from-hardfork-31)). The examples are those of the rules in force until then.
+> **Status: Live.** Computed with the rules of hived 1.30.0 (hardfork 30, since block 949,330) and the reward fund as read on 2026-10-08 at block 977,074. Example 2 reproduces a real payout from before hardfork 30 to the unit. **Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), changed two of the formulas below**: a full vote spends 3% of the bar, and a post's claim follows a curve with a ceiling ([what changes](#from-hardfork-31)). The examples are those of the rules in force until then.
 
 This page does the arithmetic the chain does when a vote lands and when a post pays out, with every intermediate figure, so that a reader can check a payout in their own history or predict one. The rules are explained on [Proof-of-Brain](../02-social-layer/proof-of-brain.md), [Voting and Curation](../02-social-layer/voting-and-curation.md) and [Posting and Rewards](../02-social-layer/posting-and-rewards.md); the constants are on [Chain Parameters](../21-reference/chain-parameters.md). Here there are only numbers, integer arithmetic throughout, as in the code. Amounts are in base units where it matters: 1 PIXA = 1,000 units, 1 VESTS = 1,000,000 units.
 
@@ -40,7 +40,7 @@ The late-vote factor in (a), the age factors in (f) and the dust test in (d) are
 
 ## From hardfork 31
 
-Two steps of the arithmetic change at hardfork 31; the others, curation included, stay as they are ([Hardfork 31](../07-governance/hardfork-31.md)).
+Two steps of the arithmetic changed at hardfork 31; the others, curation included, stayed as they were ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 **Mana.** A full-strength vote spends 86,400 ÷ (5 × 576,000) = 3% of the bar instead of 2%. For the 10,000 Pixa Power of Example 1: `used_mana = 300,000,000` and `rshares = 300,000,000 − 50,000 = 299,950,000`.
 

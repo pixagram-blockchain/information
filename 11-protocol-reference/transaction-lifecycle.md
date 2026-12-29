@@ -112,7 +112,7 @@ The node applies the transaction to a private copy of its state, in this order. 
 | 9 | State rules | Each operation's evaluator: balances, intervals, existence of accounts and posts | The evaluator's message, such as `You may only post once every 5 minutes.` |
 | 10 | Resource Credits | The paying account holds the credits the transaction costs ([Resource Credits](../04-tokens-and-economy/resource-credits.md)) | `Account: <name> has <n> RC, needs <m> RC. Please wait to transact or power up HIVE.` |
 
-Resource Credits are the one check that is not part of consensus. A node enforces it on transactions it receives from clients; a transaction that reaches a witness by another route and is put in a block is valid even if the payer lacked credits ([`rc_utility.cpp:539-575`][rc]). The error text still says `HIVE`: hived's messages are Hive's.
+Since hardfork 31 the Resource Credit check is part of consensus like the others: a block that holds a transaction its payer lacks the credits for is invalid ([Hardfork 31](../07-governance/hardfork-31.md)). Until then a node enforced it only on transactions it received from clients, and one that reached a witness by another route and was put in a block was valid even if the payer lacked credits ([`rc_utility.cpp:539-575`][rc]). The error text still says `HIVE`: hived's messages are Hive's.
 
 ### TaPoS and expiration
 
@@ -139,7 +139,7 @@ Three things can happen to an accepted transaction before it reaches a block, no
 
 ## 7. Applied in a block
 
-Every node validates the block and applies its transactions in order, running the same checks as stage 5 except the Resource Credit check. One exception: a node that does not produce blocks, unless started with `p2p-force-validate`, skips the signature and authority checks for transactions in blocks it receives over P2P, and relies on the witnesses who checked them ([Consensus and Block Production](consensus-and-block-production.md#what-a-node-may-skip)). The operations' effects become the node's state: the vote's rshares, the transfer's balances, the post's place in its thread and its reward figures until payout. The post's text itself is never in the state; it stays in the block log, where indexers read it ([Data Model](data-model.md)).
+Every node validates the block and applies its transactions in order, running the same checks as stage 5, the Resource Credit check included since hardfork 31. One exception: a node that does not produce blocks, unless started with `p2p-force-validate`, skips the signature and authority checks for transactions in blocks it receives over P2P, and relies on the witnesses who checked them ([Consensus and Block Production](consensus-and-block-production.md#what-a-node-may-skip)). The operations' effects become the node's state: the vote's rshares, the transfer's balances, the post's place in its thread and its reward figures until payout. The post's text itself is never in the state; it stays in the block log, where indexers read it ([Data Model](data-model.md)).
 
 The chain also writes **virtual operations** into the block's record: the rshares a vote produced (`effective_comment_vote`), a block's producer reward (`producer_reward`), a payout's parts (`author_reward`, `curation_reward`, `comment_reward`), a conversion filled, a power-down instalment paid ([Operations Reference](operations-reference.md#virtual-operations)). Nobody signs them; they are the chain's own account of what a rule did, and `account_history_api` returns them alongside the signed operations.
 

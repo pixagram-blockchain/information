@@ -69,7 +69,7 @@ const client = new Client(
 
 ### dpixa 1.7.0
 
-Version 1.7.0 was published on 2026-12-11 for hardfork 31 (2026-12-21). Its source moved to `pixagram-blockchain/pixaclient`; the package keeps its name.
+Version 1.7.0 was published on 2026-12-11 for hardfork 31. Its source moved to `pixagram-blockchain/pixaclient`; the package keeps its name.
 
 ```bash
 npm install @pixagram/dpixa@1.7.0
@@ -78,7 +78,7 @@ npm install @pixagram/dpixa@1.7.0
 | What | In 1.7.0 |
 |---|---|
 | Loading | `require("@pixagram/dpixa")` works; the bundle `@pixagram/dpixa/dist/dpixa.js` still does. Run on 2026-12-12 with Node.js 22.23, with one read from `api.pixagram.com`. |
-| NFTs | `client.nft` reads from the node (`getParams`, `find`, `getNft`, `listByCreator`, `listEditions`, `listByOwner`) and sends the five actions (`mint`, `list`, `unlist`, `buy`, `transfer`, with `burn`, `offerReserve`, `withdrawReserve` and `buyFromReserve`). The chain accepts them from hardfork 31. |
+| NFTs | `client.nft` reads from the node (`getParams`, `find`, `getNft`, `listByCreator`, `listEditions`, `listByOwner`) and sends the five actions (`mint`, `list`, `unlist`, `buy`, `transfer`, with `burn`, `offerReserve`, `withdrawReserve` and `buyFromReserve`). The chain accepts them since hardfork 31. |
 | Pixamind | `client.pixamind` adds the NFT pages, the market, the history and the licence text, the promoted feed, `getContentMetadata` and `getPostHistory`. They need a node that runs Pixamind ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-1311)). |
 | The voting bar | `client.rc` reads the recharge time from the chain and computes what a vote costs, before and after hardfork 31. |
 | Field names | Payout and reward fields are written under both of their names, so nodes of 1.30 and 1.31 read the value that was signed. |

@@ -1,6 +1,6 @@
 # Voting and Curation
 
-> **Status: Live.** Since hardfork 30 (2026-10-07) a full vote counts from 2.5 Pixa Power. The figures were read at block 977,074 on 2026-10-08 and move with the reward fund. Hardfork 31, dated 2026-12-21 12:00 UTC, raises the cost of a full vote to 3% and slows the recharge ([from hardfork 31](#from-hardfork-31)); until it applies, the values below are in force.
+> **Status: Live.** Since hardfork 30 (2026-10-07) a full vote counts from 2.5 Pixa Power. The figures were read at block 977,074 on 2026-10-08 and move with the reward fund. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), raised the cost of a full vote to 3% and slowed the recharge. The tables of rshares and rewards further down were computed before it, with votes of 2%.
 
 A vote on Pixa does two things. It tells the chain where part of each day's rewards should go, and it earns the voter a share of the rewards of posts they find early. This page explains what a vote costs and what it is worth, and what hardfork 30 changed for small accounts.
 
@@ -8,13 +8,13 @@ A vote on Pixa does two things. It tells the chain where part of each day's rewa
 
 Every account has a bar of voting mana whose size equals its effective Pixa Power: its own stake, plus stake lent to it, minus stake it has lent out and this week's power-down instalment.
 
-- **The cost of a vote.** Since hardfork 28, a full-strength (100%) vote costs 2% of the *full* bar, however much is left. Fifty full votes empty a full bar, and a vote's strength does not shrink as the bar runs down. A 50% vote costs half as much.
-- **Recharge.** The bar refills by 20% of its size each day, so it fills from empty in 5 days. About 10 full votes a day keeps it steady.
+- **The cost of a vote.** A full-strength (100%) vote costs 3% of the *full* bar, however much is left. Thirty-three full votes empty a full bar, and a vote's strength does not shrink as the bar runs down. A 50% vote costs half as much.
+- **Recharge.** The bar refills by 15% of its size each day, so it fills from empty in 6 days and 16 hours. Five full votes a day keep it steady.
 - **Downvotes** draw first on a separate pool, worth a quarter of the bar. They lower a post's payout and earn no curation reward.
 
 ### From hardfork 31
 
-Hardfork 31 changes three values in the same block ([Hardfork 31](../07-governance/hardfork-31.md#the-voting-bar)):
+Hardfork 31 changed three values in the same block ([Hardfork 31](../07-governance/hardfork-31.md#the-voting-bar)):
 
 | | Until hardfork 31 | From hardfork 31 |
 |---|---|---|
@@ -109,8 +109,8 @@ Votes are accepted right up to payout. In the last 12 hours, though, each vote's
 
 | | Steem / Hive | Pixa |
 |---|---|---|
-| Vote cost | 2% of the full bar since Hive's HF28 | same; 3% from hardfork 31 |
-| Recharge | 5 days | 5 days; 6 days 16 hours from hardfork 31 |
+| Vote cost | 2% of the full bar since Hive's HF28 | 3% since hardfork 31 |
+| Recharge | 5 days | 6 days 16 hours since hardfork 31 |
 | Curation share | 50% | 40% |
 | Curation curve | linear since Hive's HF25 | square-root shaped (convergent) |
 | Smallest full vote that counts | about 1.6 HP on Hive | more than 2.5 Pixa Power since HF30; 2,500 before |

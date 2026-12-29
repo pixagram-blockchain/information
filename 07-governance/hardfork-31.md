@@ -1,8 +1,8 @@
 # Hardfork 31
 
-> **Status: Planned (2026-12-21).** Hardfork 31 is dated 2026-12-21 12:00 UTC. It applies in the first block at or after that time for which 17 of the 21 scheduled witnesses run release 1.31. On 2026-12-12, at block 2,847,222, all 21 ran 1.30.1 (`condenser_api.get_witness_schedule`), so nothing on this page is in force yet.
+> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC). The page was written on 2026-12-12, before it applied; the figures of the replay are from then.
 
-Hardfork 31 changes three things in the same block: artworks can be minted and traded as NFTs by the chain itself, a full-strength vote costs more voting mana and the bar refills more slowly, and the reward fund is divided between posts by a new curve. This page says what changes, when, and what each kind of reader has to do. Accounts, keys and balances are not touched.
+Hardfork 31 changes three things in the same block: artworks can be minted and traded as NFTs by the chain itself, a full-strength vote costs more voting mana and the bar refills more slowly, and the reward fund is divided between posts by a new curve. This page says what changed, when, and what each kind of reader had to do. Accounts, keys and balances were not touched.
 
 ## At a glance
 
@@ -25,9 +25,9 @@ Every value, with its source in the code, is on [Chain Parameters](../21-referen
 1. **The time is compiled in.** Release 1.31 names hardfork 31 for 2026-12-21 12:00:00 UTC. A vote of the witnesses cannot move it earlier ([Protocol Upgrades](protocol-upgrades.md#how-a-hardfork-activates)).
 2. **The quorum is 17 of 21.** The chain counts, among the scheduled witnesses that produced a block in the last 42 blocks, those that run 1.31 and vote for the hardfork. With 21 producing, 17 are required (`hardfork_required_witnesses`; [how the quorum scales](../11-protocol-reference/consensus-and-block-production.md)). A witness that produces no block is not counted.
 3. **With fewer than 17, it waits.** The hardfork then applies in the first block for which the seventeenth witness has upgraded, however long after 12:00 UTC that is.
-4. **A node left on 1.30.1 stops at that block.** It does not know hardfork 31 and refuses the first block that carries it. Blocks signed by a witness still on an older version are refused from then on.
+4. **A node left on 1.30.1 stopped at that block.** It does not know hardfork 31 and refuses the first block that carries it. Blocks signed by a witness still on an older version have been refused since then.
 
-Until that block a 1.31 node follows today's rules, so a node can move to it at any time before.
+Until that block a 1.31 node followed the old rules, so a node could move to it at any time before.
 
 **Two releases carry it.** 1.31.0 was tagged on 2026-12-10. Its full build, the one the Docker image makes, did not compile, so it has binaries and no image. 1.31.1, tagged on 2026-12-12, is 1.31.0 with that build fixed and nothing else changed; both vote for the same hardfork. Operators run 1.31.1.
 
@@ -39,7 +39,7 @@ Check the state yourself:
 rpc() { curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   -d "{\"jsonrpc\":\"2.0\",\"method\":\"$1\",\"params\":$2,\"id\":1}"; }
 
-rpc database_api.get_hardfork_properties '{}'   # last_hardfork: 30 before, 31 after
+rpc database_api.get_hardfork_properties '{}'   # last_hardfork: 31
 rpc condenser_api.get_witness_schedule '[]'     # majority_version, hardfork_required_witnesses
 rpc condenser_api.get_witness_by_account '["nodeprime"]'   # running_version, hardfork_version_vote, hardfork_time_vote
 ```
@@ -71,7 +71,7 @@ A full-strength vote spends 3% of the full mana bar instead of 2%, and the bar r
 
 ## Author rewards
 
-Until hardfork 31 a vote moves about the same reward whatever post it lands on. From hardfork 31 a vote is worth more the more votes its post has, between two bounds:
+Until hardfork 31 a vote moved about the same reward whatever post it landed on. Since hardfork 31 a vote is worth more the more votes its post has, between two bounds:
 
 - **A floor.** A vote on the smallest post is worth 30% of a vote on a post at the ceiling.
 - **A ceiling.** Above it every vote counts in full, and no more than that. The ceiling is not a constant: it follows the votes of the last 15 days, and is 290% of the post size above which half of those votes sit.
@@ -102,7 +102,7 @@ Pixa's hardforks 29 and 30 are its own, which is why Hive's hardfork 29 carries 
 
 ## What to do
 
-| You | Before 2026-12-21 12:00 UTC |
+| You | Had to do before 2026-12-21 12:00 UTC |
 |---|---|
 | Use Pixagram | Nothing. |
 | Run a witness | Move to 1.31.1: a pull and one replay of about a minute ([Become a Witness](../10-node-operators/become-a-witness.md#upgrade-to-1311-for-hardfork-31)). |

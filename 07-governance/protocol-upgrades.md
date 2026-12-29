@@ -1,8 +1,8 @@
 # Protocol Upgrades
 
-> **Status: Live.** Hardfork 30 has been active since block 949,330 (2026-10-07 12:00 UTC); hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.30.1, a release without a hardfork. Hardfork 31 is dated 2026-12-21 12:00 UTC and needs release 1.31.1 ([Hardfork 31](hardfork-31.md)). Last checked 2026-12-12.
+> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.31.1. Last checked 2026-12-28.
 
-Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29 and 30 changed, what hardfork 31 will change, and who takes part.
+Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29, 30 and 31 changed, and who takes part.
 
 ## Three kinds of change
 
@@ -70,9 +70,9 @@ Tagged on 2026-10-15 as "Bastion Anchor" (commit `7191f18`), 1.30.1 merges upstr
 | 2026-12-10 | Release 1.31.0 names hardfork 31 for 2026-12-21 12:00. Its full build does not compile, so it has no Docker image. |
 | 2026-12-12 | Release 1.31.1 fixes the build and changes nothing else. The images and the two setups follow the same day. |
 | 2026-12-12 | All 21 scheduled witnesses still run 1.30.1; 17 have to run 1.31 (`condenser_api.get_witness_schedule`). |
-| 2026-12-21 12:00 | The earliest time hardfork 31 can apply. |
+| 2026-12-21 12:00 | Hardfork 31 applies at block 3,107,583, the first one at its time. |
 
-**What it will change.** NFTs minted and traded by the chain; a full vote at 3% of the mana bar and a recharge of 15% a day; an author reward curve that pays the most-voted posts more; and the five consensus changes of upstream Hive's hardfork 29. [Hardfork 31](hardfork-31.md) has each of them, the activation rule and what witnesses, node operators and applications have to do.
+**What it changed.** NFTs minted and traded by the chain; a full vote at 3% of the mana bar and a recharge of 15% a day; an author reward curve that pays the most-voted posts more; and the five consensus changes of upstream Hive's hardfork 29. [Hardfork 31](hardfork-31.md) has each of them, the activation rule and what witnesses, node operators and applications had to do.
 
 **One number, not two.** Until release 1.31.0 Pixa's own changes were written as hardfork 32, next to a hardfork 31 that held only Hive's. They were folded into hardfork 31 before either was scheduled.
 
@@ -109,7 +109,7 @@ rpc condenser_api.get_witness_schedule '[]'        # hardfork_required_witnesses
 | | Steem / Hive | Pixa |
 |---|---|---|
 | Hardfork quorum | a fixed supermajority of 21 witnesses | a supermajority of the scheduled witnesses |
-| Hardforks applied | Hive: 28 by 2026 | 30: 1 to 28 at block 1, 29 at block 402,205, 30 at block 949,330; 31 dated 2026-12-21 |
+| Hardforks applied | Hive: 28 by 2026 | 31: 1 to 28 at block 1, 29 at block 402,205, 30 at block 949,330, 31 at block 3,107,583 |
 | Signalling and activation | Versions and votes in block headers; activation at a fixed time | same |
 
 ## Sources
