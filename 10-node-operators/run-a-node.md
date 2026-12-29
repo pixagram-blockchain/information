@@ -189,7 +189,7 @@ docker compose up -d pixacore
 
 The one-off container rebuilds the state and exits; the last line starts the node normally. If the pull fails, stop there: the old node is still running and nothing has changed.
 
-**The move to 1.31.1, for hardfork 31.** These are the steps for it, and every node has to make it before 2026-12-21 12:00 UTC ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Two things are particular to this release:
+**The move to 1.31.1, for hardfork 31.** These are the steps for it. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC), so a node still on 1.30.1 has stopped following the chain until it makes this move ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Two things are particular to this release:
 
 - **The service is renamed** from `pixagram` to `pixacore`. After `git pull` the compose file no longer has a service called `pixagram`, so `docker compose stop pixagram` finds nothing. `docker compose down --remove-orphans` is what stops the old container; without `--remove-orphans` it keeps running and holds port 2001. A script or a monitor that calls `docker compose … pixagram` or `docker logs witness_pixagram_container` has to say `pixacore` and `witness_pixacore_container`. So does a `docker-compose.override.yml` written for the old name, such as the one above for port 7777: head its section `pixacore:`, or Compose stops with `service "pixagram" has neither an image nor a build context specified`.
 - **The replay takes about a minute** on two cores, for 2.8 million blocks. In the repository's check on 2026-12-12 a node running 1.30.1 followed the head of the chain again as 1.31.1 34 seconds after the upgrade began.

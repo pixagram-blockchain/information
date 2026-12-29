@@ -1,6 +1,6 @@
 # Proof-of-Brain
 
-> **Status: Live.** Rewards have been paid since hardfork 29 (2026-09-18); hardfork 30 (2026-10-07) let votes from small accounts count. Figures from the live chain were read at block 895,415 on 2026-10-05 and block 977,074 on 2026-10-08. Hardfork 31, dated 2026-12-21 12:00 UTC, changes the cost of a vote and the curve authors are paid by ([from hardfork 31](#from-hardfork-31)).
+> **Status: Live.** Rewards have been paid since hardfork 29 (2026-09-18); hardfork 30 (2026-10-07) let votes from small accounts count. Figures from the live chain were read at block 895,415 on 2026-10-05 and block 977,074 on 2026-10-08. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), changed the cost of a vote and the curve authors are paid by ([from hardfork 31](#from-hardfork-31)).
 
 A blockchain can check a signature or a hash, but it cannot judge a drawing. Proof-of-Brain solves this by handing the judgement to people. Each day a fixed amount of new PIXA is issued. Members holding stake vote on what they value, and the chain divides that amount in proportion to their votes. This page explains the idea, how the Pixa chain carries it out, and where it falls short today.
 
@@ -29,7 +29,7 @@ flowchart TD
 ```
 
 1. **Funding.** Each block adds 70% of new issuance to a single reward fund ([Issuance](../21-reference/chain-parameters.md#issuance)). On 2026-10-05 that came to about 18,800 PIXA a day (`condenser_api.get_dynamic_global_properties`).
-2. **Voting.** A full-strength vote spends 2% of the voter's full mana bar, and 3% from hardfork 31. The mana spent, minus a fixed dust deduction, becomes the vote's *rshares*: its weight in the reward calculation ([Voting and Curation](voting-and-curation.md)).
+2. **Voting.** A full-strength vote spends 3% of the voter's full mana bar; until hardfork 31 it was 2%. The mana spent, minus a fixed dust deduction, becomes the vote's *rshares*: its weight in the reward calculation ([Voting and Curation](voting-and-curation.md)).
 3. **Cash-out.** Seven days after publication, the post's net rshares become its *claim*. The claim is added to a running total of recent claims, and the post receives that share of the fund:
 
    ```
@@ -48,7 +48,7 @@ The chain does not pay rshares directly. It first passes them through two curves
 
 ### From hardfork 31
 
-From hardfork 31 authors are paid by a different curve, `capped_quadratic`, and a post's claim is no longer its rshares ([Hardfork 31](../07-governance/hardfork-31.md#author-rewards)). With *r* the post's net rshares and *c* a ceiling:
+Since hardfork 31 authors are paid by a different curve, `capped_quadratic`, and a post's claim is no longer its rshares ([Hardfork 31](../07-governance/hardfork-31.md#author-rewards)). With *r* the post's net rshares and *c* a ceiling:
 
 ```
 claim = r × min(r + 3c ÷ 10, c) ÷ c          (claim = r while c is 0)
@@ -64,15 +64,15 @@ The payout formula of step 3 is unchanged, and so is the curators' curve. What c
 
 - **Holding stake earns nothing.** Hive pays stakers 15% of issuance, and pays interest on HBD held in savings. Pixa pays neither ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md)). Curation rewards pay for the work of voting.
 - **Curators receive 40%** of a post's rewards, where Hive pays 50%. More of each reward goes to the person who made the work.
-- **The 2019 curves are kept, until hardfork 31 for authors.** Hive switched both curves to linear in 2021. Pixa keeps the convergent curves Steem adopted in 2019, which favour early curation. Hardfork 31 replaces the authors' curve and keeps the curators' ([from hardfork 31](#from-hardfork-31)).
+- **The 2019 curves are kept, until hardfork 31 for authors.** Hive switched both curves to linear in 2021. Pixa keeps the convergent curves Steem adopted in 2019, which favour early curation. Hardfork 31 replaced the authors' curve and kept the curators' ([from hardfork 31](#from-hardfork-31)).
 - **The inherited denominator was reset.** At genesis, Pixa applied Hive's hardfork 21 value for the total of recent claims, a 2019 Steem figure about 18,000 times the scale that hardfork 29 later set. Every early payout fell below the 0.020 PXS minimum and was paid as nothing. Hardfork 29 lowered the total to this chain's scale ([Chain Parameters](../21-reference/chain-parameters.md#voting-and-curation)).
 
 ## Where it falls short today
 
 - **Small votes counted for nothing until hardfork 30.** Every vote loses a fixed dust deduction inherited from Hive, and on Pixa one VESTS stands for about 1,600 times more stake than on Hive, so until 2026-10-07 a vote moved rewards only from 2,500 effective Pixa Power, and 21 of the chain's 83 accounts could take part. Hardfork 30 divided the deduction by 1,000: a full vote now counts from 2.5 Pixa Power, and 75 of 100 accounts clear it on 2026-10-08 ([details](voting-and-curation.md#from-vote-to-rshares)). A post still pays nothing under 0.020 PXS, so the smallest accounts move rewards only together.
 - **Few voters, so few judges.** Because most stake sits in a handful of accounts, rewards reflect the judgement of very few people ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
-- **Self-voting is allowed.** The chain does not stop anyone voting for their own posts. Downvotes and social pressure are the only checks. From hardfork 31 a large holder who votes for its own post is paid about one and a half times its share of the votes, where it is paid once today; the ceiling is what keeps it there.
-- **From hardfork 31, most posts are paid less.** The curve moves reward toward the most-voted posts by design. A vote on a post near the ceiling moves up to 3.3 times the reward of a vote on a post nobody has seen yet.
+- **Self-voting is allowed.** The chain does not stop anyone voting for their own posts. Downvotes and social pressure are the only checks. Since hardfork 31 a large holder who votes for its own post is paid about one and a half times its share of the votes, where it was paid once before; the ceiling is what keeps it there.
+- **Since hardfork 31, most posts are paid less.** The curve moves reward toward the most-voted posts by design. A vote on a post near the ceiling moves up to 3.3 times the reward of a vote on a post nobody has seen yet.
 
 None of this is hidden. Each limit follows from rules listed on [Chain Parameters](../21-reference/chain-parameters.md), and changing any of them takes a hardfork.
 

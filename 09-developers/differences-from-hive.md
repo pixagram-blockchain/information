@@ -1,6 +1,6 @@
 # Differences from Hive
 
-> **Status: Live.** Compared with hived 1.28.7, the release Pixa forks. Checked against the Pixa code at tag `v1.30.0`, the gateway at commit `4a271e8` and the public nodes on 2026-10-05 and 2026-10-08. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), changes the node's field names and replaces Hivemind with Pixamind; those points were checked against `pixacore` at tag `v1.31.1` and the gateway at commit `669f60a` on 2026-12-12, when the public nodes still ran 1.30.1.
+> **Status: Live.** Compared with hived 1.28.7, the release Pixa forks. Checked against the Pixa code at tag `v1.30.0`, the gateway at commit `4a271e8` and the public nodes on 2026-10-05 and 2026-10-08. Release 1.31.1, which nodes run since hardfork 31 (2026-12-21), changed the node's field names and replaced Hivemind with Pixamind; those points were checked against `pixacore` at tag `v1.31.1` and the gateway at commit `669f60a` on 2026-12-12, when the public nodes still ran 1.30.1.
 
 Pixa runs Hive's code and speaks Hive's JSON-RPC, so Hive's documentation applies here with PIXA for HIVE and PXS for HBD. This page lists everything else that changes how you write code: the chain's identity, what the public API does to requests and responses, what Hivemind reports, and the protocol rules that differ. Every protocol value is on [Chain Parameters](../21-reference/chain-parameters.md); this page says what the values mean for a program.
 
@@ -113,7 +113,7 @@ The other points below were measured on Hivemind and were not measured again on 
 
 ## From release 1.31
 
-Release 1.31.1 is the node for hardfork 31, dated 2026-12-21 12:00 UTC ([Hardfork 31](../07-governance/hardfork-31.md)). Two of its changes act as soon as a node runs it, and the others only from the hardfork block.
+Release 1.31.1 is the node for hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md)). Two of its changes act as soon as a node runs it, and the others only from the hardfork block.
 
 **As soon as a node runs 1.31**
 
@@ -133,7 +133,7 @@ Release 1.31.1 is the node for hardfork 31, dated 2026-12-21 12:00 UTC ([Hardfor
   | `is_saved_into_hbd_balance` | `is_saved_into_pxs_balance` | `interest` |
 
   The keys `hbd_interest_rate` and `hbd_exchange_rate` inside `witness_set_properties` are data that was signed, and keep their names. **Read both spellings:** a PAF database kept through the upgrade holds whichever name the node wrote when it synced the block.
-- **Operation 37 is `nft_operation`.** It took the number of `reset_account`, a placeholder no block ever contained. The node refuses it until hardfork 31.
+- **Operation 37 is `nft_operation`.** It took the number of `reset_account`, a placeholder no block ever contained. The node accepts it since hardfork 31.
 
 **From the hardfork block**
 

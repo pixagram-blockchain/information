@@ -67,7 +67,7 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-11-03 08:52 | 1,722,911 | 21 witnesses scheduled, all on 1.30.1. Their feeds take ten values, from 31.731 to 70.792 PIXA per PXS; seven are still the placeholder, and the median, 51.000, rests on placeholder values | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#on-2026-11-03) |
 | 2026-11-20 00:41 | | `bigmac-feed` v1.4.0 reads the Big Mac's pick-up price from Pixa's own file, one row per country, instead of The Economist's index | [`bigmac-feed` commit `5a1b8c1`](https://github.com/pixagram-blockchain/bigmac-feed/commit/5a1b8c185a32b0b04233f299d25019d0346ddd0e) |
 
-## 2026-12: hardfork 31 is released
+## 2026-12: hardfork 31
 
 | Date (UTC) | Block | Event | Source |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-12-15 10:38 | | `bigmac-feed` v1.6.0 prices the Big Mac of a country or territory without a row in the price file at the median of its region | [`bigmac-feed` commit `474e3a0`](https://github.com/pixagram-blockchain/bigmac-feed/commit/474e3a0522e81c746acb892aaad0445eebdace53) |
 | 2026-12-16 22:09 | 2,975,821 | 21 witnesses scheduled, 14 on 1.31.1 and 7 on 1.30.1. Their feeds take 14 values, from 51.000 to 2,221.474 PIXA per PXS, and three are still the placeholder. The median of the samples is 1,558.010; the debt limit is passed, so conversions use 1,121.857 and PXS printing is off | [Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today) |
 
-Hardfork 31 itself is planned, not past: it is on the [Roadmap](../01-start-here/roadmap.md#planned-2026-12-21) and on [Hardfork 31](../07-governance/hardfork-31.md) until it applies.
+What hardfork 31 changed is on [Hardfork 31](../07-governance/hardfork-31.md).
 
 ## Figures over time
 

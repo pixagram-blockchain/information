@@ -1,6 +1,6 @@
 # Run an API Node
 
-> **Status: Live.** For the `pixa-node-api` repository at commit `c60587d`: the node and PAF 1.31.1, the release for hardfork 31, and Pixamind 1.0.0, the indexer that replaces Hivemind. Its services are named after their repositories; up to 1.30.1 they were `pixagram`, `pixagram_haf` and `hivemind_*`, and `paf` was `haf` until December 2026 ([below](#the-service-haf-becomes-paf)). API nodes that still run 1.30.1 have to move before 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). The repository's own check started this stack from nothing and upgraded a running 1.30.1 stack on 2026-12-12, and the move from `haf` to `paf` was run on a synced stack on 2026-12-26. On 2026-12-12 `api.pixagram.com` and `api.pixtopia.net` still ran 1.30.1 (`database_api.get_version`).
+> **Status: Live.** For the `pixa-node-api` repository at commit `c60587d`: the node and PAF 1.31.1, the release for hardfork 31, and Pixamind 1.0.0, the indexer that replaces Hivemind. Its services are named after their repositories; up to 1.30.1 they were `pixagram`, `pixagram_haf` and `hivemind_*`, and `paf` was `haf` until December 2026 ([below](#the-service-haf-becomes-paf)). An API node that still runs 1.30.1 has been off the chain since 2026-12-21 12:00 UTC ([below](#upgrade-to-1311-for-hardfork-31)). The repository's own check started this stack from nothing and upgraded a running 1.30.1 stack on 2026-12-12, and the move from `haf` to `paf` was run on a synced stack on 2026-12-26. On 2026-12-28 `api.pixagram.com` ran 1.31.1 (`database_api.get_version`).
 
 An API node serves the chain to apps: balances, history, feeds, communities. The Pixagram app works only through API nodes, so each new one adds capacity and a place to fail over to, and a node near its users makes the app faster for them. This page sets one up, explains what each part does, and covers its ports, upgrades and the gateway's behaviour. An API node produces no blocks; for that, see [Become a Witness](become-a-witness.md).
 
@@ -165,7 +165,7 @@ A new hived version needs a replay of the consensus node, and PAF and the indexe
 
 ### Upgrade to 1.31.1 for hardfork 31
 
-Every API node has to make this move before 2026-12-21 12:00 UTC: a node left on 1.30.1 stops at the hardfork ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). Until the hardfork applies, a 1.31.1 node follows today's rules, so there is no reason to wait. The move changes four things at once: the images, the indexer (Pixamind replaces Hivemind), the gateway's routes, and the services' names.
+Every API node had to make this move before 2026-12-21 12:00 UTC: a node left on 1.30.1 stopped at the hardfork ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)). The steps below also bring back one that missed it. The move changes four things at once: the images, the indexer (Pixamind replaces Hivemind), the gateway's routes, and the services' names.
 
 ```bash
 git pull                                   # the 1.31.1 images, Pixamind, the new service names and routes

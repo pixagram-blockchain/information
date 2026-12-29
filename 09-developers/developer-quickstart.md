@@ -193,7 +193,7 @@ included in block <block number>
 
 - **What happens.** The library reads the head block, builds the transaction, signs it locally and sends it with `condenser_api.broadcast_transaction`. Your key never leaves your machine.
 - **What "accepted" means.** The broadcast call returns as soon as the node accepts the transaction, with only its `id`. It does not wait for a block, so the script asks `condenser_api.get_transaction` until a block holds it.
-- **What the vote does.** `weight` runs from −10000 (full downvote) to 10000 (full upvote). A full-strength vote spends 2% of your voting mana, and 3% from hardfork 31 (read `vote_power_reserve_rate` instead of assuming either); since hardfork 30 it moves rewards from 2.5 Pixa Power; before, it needed more than 2,500 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+- **What the vote does.** `weight` runs from −10000 (full downvote) to 10000 (full upvote). A full-strength vote spends 3% of your voting mana, and 2% before hardfork 31 (read `vote_power_reserve_rate` instead of assuming either); since hardfork 30 it moves rewards from 2.5 Pixa Power; before, it needed more than 2,500 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ## 6. When a call fails
 

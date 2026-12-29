@@ -1,6 +1,6 @@
 # Chain Architecture
 
-> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixa-node-api` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork. Release 1.31.1, which nodes move to before hardfork 31 (2026-12-21), replaces Hivemind with Pixamind and names the stack's services `pixacore`, `haf` (since renamed `paf`) and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); on 2026-12-12 the public nodes still ran 1.30.1, and this page describes them as they ran.
+> **Status: Live.** Describes hived 1.30.0 and the public API stack of the `pixa-node-api` repository at commit `4a271e8`. Checked against the six public nodes on 2026-10-05 and 2026-10-08; on 2026-11-03 all six ran 1.30.1, a release without a hardfork. Release 1.31.1, which nodes run since hardfork 31 (2026-12-21), replaced Hivemind with Pixamind and names the stack's services `pixacore`, `haf` (since renamed `paf`) and `pixamind` ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)); this page still describes the stack of 1.30.1 where it says so.
 
 This page shows the parts of the Pixa network a developer talks to, what each part does, and where each kind of data lives. Read it before the [Developer Quickstart](developer-quickstart.md) if you are new to Hive-family chains, or before running a node ([Run a Node](../10-node-operators/run-a-node.md)).
 

@@ -1,6 +1,6 @@
 # Marketplace
 
-Minting and trading artworks as NFTs is part of hardfork 31, dated 2026-12-21. One page describes what the chain does from that hardfork and what it leaves out; the operation's fields are on the [Operations Reference](../11-protocol-reference/operations-reference.md#nfts).
+Minting and trading artworks as NFTs came with hardfork 31 on 2026-12-21. One page describes what the chain does since that hardfork and what it leaves out; the operation's fields are on the [Operations Reference](../11-protocol-reference/operations-reference.md#nfts).
 
 | Page | What it covers |
 |---|---|

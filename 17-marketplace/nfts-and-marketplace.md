@@ -1,6 +1,6 @@
 # NFTs and Marketplace
 
-> **Status: Planned (2026-12-21).** Minting, offering, buying and giving artworks as NFTs is part of hardfork 31, dated 2026-12-21 12:00 UTC ([Hardfork 31](../07-governance/hardfork-31.md)). Nothing on this page runs before that hardfork applies, except what is marked as live. On 2026-12-12 the Pixagram app had no screen that mints or buys; its NFT tab was a preview. Last updated 2026-12-12.
+> **Status: Live.** Minting, offering, buying and giving artworks as NFTs is part of hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md)). The Pixagram app has screens to mint, sell, buy and give them. Last updated 2026-12-28.
 
 Pixagram already records each artwork on chain, with its author and its licence. From hardfork 31 the chain can also record who owns numbered copies of an artwork, and move a copy from one account to another against payment. This page says what exists today, what the chain does from hardfork 31, and what it deliberately leaves out.
 
@@ -11,9 +11,9 @@ Pixagram already records each artwork on chain, with its author and its licence.
 | The artwork's bytes, author and time, recorded on chain | **Live** ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)) |
 | A licence record with rights and a royalty percentage, in the post's metadata | **Live** as metadata; not enforced, and not what an NFT's royalty is read from |
 | Escrow transfers with a third-party agent, inherited from Steem | **Live** on chain; not offered in the app, and not used by NFT sales |
-| Minting a post as an NFT, offers, purchases, gifts | **Planned (2026-12-21)**: in the node since release 1.31, in force from hardfork 31 |
-| An index of NFTs for applications: market summary, history, lists | **Planned (2026-12-21)**: in Pixamind 1.0.0, which API nodes run from release 1.31.1 |
-| The app's NFT tab on a post | A preview; on 2026-12-12 the app sends no NFT operation |
+| Minting a post as an NFT, offers, purchases, gifts | **Live** since hardfork 31, in the node since release 1.31 |
+| An index of NFTs for applications: market summary, history, lists | **Live**, in Pixamind 1.0.0, which API nodes run since release 1.31.1 |
+| The app's screens to mint, offer, buy and give | **Live** |
 
 Owning the account that posted an artwork is not the same as owning the artwork as an asset. Until hardfork 31 the post belongs to its author's account and nothing about it can be passed to anyone else.
 
@@ -136,4 +136,4 @@ Steem built escrow, but never a marketplace. Pixagram's aim is to build one for 
 - Proposed fees and design direction: "How Pixagram Completes the Vision for Blockchain World Domination", LinkedIn, 2025-12-20.
 - [Steemit's Evil Plan for Cryptocurrency World Domination](https://steemit.com/steem/@dan/steemit-s-evil-plan-for-cryptocurrency-world-domination), 2016-07-06.
 - [Steem whitepaper](https://steem.com/steem-whitepaper.pdf), July 2025 edition: "Social Commerce with Escrow Payments"; [Steem Bluepaper](https://steem.com/steem-bluepaper.pdf) (2017): "Payments Through Escrow".
-- **App**: NFT preview in [`PostDialog.js`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/components/PostDialog.js); on 2026-12-12 the app's source, `pixagram-blockchain/pixagram-blockchain.github.io` at commit `674991c`, sends no `nft_operation`.
+- **App**, read on 2026-12-28 in `pixagram-blockchain/pixagram-blockchain.github.io` at commit `0744a75`: [`PostNft.js`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/0744a75/src/js/components/PostNft.js), `MintNftDialog.js` and `NftActionDialog.js` mint, offer, buy and give. On 2026-12-12, at commit `674991c`, the app sent no `nft_operation` yet.
