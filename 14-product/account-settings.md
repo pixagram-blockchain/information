@@ -56,7 +56,7 @@ The *Endpoint* section lists the public nodes with their measured latency and le
 | Behaviour | Detail |
 |---|---|
 | Default | `api.pixagram.com`. On first start, while no node has been chosen, the app times them all and keeps the fastest that answers ([`settings.js:330-372`][race]). |
-| The seven | `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest`, `pixa-dubai.xyz`, `whaleapi.net` ([`constants.js:116-183`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/8632d5d/src/js/utils/constants.js#L116-L183), 2026-12-30; [JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)) |
+| The six | `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest`, `whaleapi.net` (`DEFAULT_NODES` in [`constants.js`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/main/src/js/utils/constants.js), 2026-12-30; [JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)) |
 | Custom | Any HTTPS address; it must run the same gateway, which sends the app's social calls to the indexer and the rest to the node ([Differences from Hive](../09-developers/differences-from-hive.md#talking-to-hived-directly)) |
 | Stored as | `api_node_url` and `api_node_source` |
 

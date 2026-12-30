@@ -18,7 +18,7 @@ flowchart TB
         PROXY["image proxy"]
         FX["Frankfurter<br/>exchange rates (third party)"]
     end
-    subgraph API["Seven public API nodes"]
+    subgraph API["Six public API nodes"]
         CADDY["Caddy: TLS, compression"] --> JUSSI["Jussi (OpenResty): routing, renames"]
         JUSSI --> HIVED["hived<br/>chain API, account history"]
         JUSSI --> HM["Pixamind<br/>social API"]
@@ -41,14 +41,14 @@ Three tiers, with a different kind of trust in each:
 | Tier | Programs | Who runs them | If one fails |
 |---|---|---|---|
 | **Consensus** | The witness nodes: hived with the `witness` plugin and a block-signing key, and each witness's price-feed program, which reads outside sources: a file of Big Mac prices, PIXA's two markets and exchange-rate services | The elected witnesses, each on their own server ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) | The others keep producing; the chain continues while at least one does. If no market can be read, the program publishes nothing and the chain keeps that witness's last feed for up to 7 days ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-the-feed-cannot-do)) |
-| **Access** | The seven public API nodes: Caddy, Jussi, hived, PAF (Pixagram's fork of HAF, [Glossary](../21-reference/glossary.md#paf)), Pixamind | The operator runs one; six witnesses run one each | Clients switch to another node; every node serves the same chain |
+| **Access** | The six public API nodes: Caddy, Jussi, hived, PAF (Pixagram's fork of HAF, [Glossary](../21-reference/glossary.md#paf)), Pixamind | The operator runs one; five witnesses run one each | Clients switch to another node; every node serves the same chain |
 | **Application services** | The static app, the account service, the search service, the upload service and image proxy; Frankfurter, a third party, for currency rates | Pixagram SA and Pixa Rex S.A.; Frankfurter by its own maintainers | Sign-up, search, blog images or currency display stop working; posting, voting and transfers do not, because they need only an API node |
 
 Nothing in the third tier touches consensus. A reader with a hived of their own needs none of it ([Chain Architecture](../09-developers/chain-architecture.md#where-each-kind-of-data-lives)).
 
 ## The public nodes
 
-The app ships this list and, on first start, times them all and keeps the fastest that answers ([Account Settings](../14-product/account-settings.md#endpoint)). The names and regions are the app's ([`constants.js:116-183`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/8632d5d/src/js/utils/constants.js#L116-L183), 2026-12-30); the last column is from each witness's registration on chain.
+The app ships this list and, on first start, times them all and keeps the fastest that answers ([Account Settings](../14-product/account-settings.md#endpoint)). The names and regions are the app's (`DEFAULT_NODES` in [`constants.js`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/main/src/js/utils/constants.js), 2026-12-30); the last column is from each witness's registration on chain.
 
 | Address | Name in the app | Region named | Registered by |
 |---|---|---|---|
@@ -57,18 +57,17 @@ The app ships this list and, on first start, times them all and keeps the fastes
 | `https://merlion.surf` | Merlion (Singapore) | Singapore | the witness `merlion` |
 | `https://blockforge.lol` | Blockforge (France) | France | the witness `blockforge` |
 | `https://boitata.quest` | Boitata (Sao Paulo) | São Paulo | the witness `boitata` |
-| `https://pixa-dubai.xyz` | Matus (Dubai) | Dubai | the witness `nodeprime` |
 | `https://whaleapi.net` | Whale (Frankfurt) | Frankfurt | the witness `whale` |
 
-Six of the seven addresses are the URLs the witnesses registered on chain (`condenser_api.get_witnesses_by_vote`, 2026-12-30).
+Five of the six addresses are the URLs the witnesses registered on chain (`condenser_api.get_witnesses_by_vote`, 2026-12-30).
 
-The first six in the table run the `pixa-node-api` stack ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) and answered identically on 2026-10-05; on 2026-10-08 `pixarex.net` did not accept a connection from the network used for the check ([JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)). On 2026-11-03 all six answered and reported version 1.30.1 (`database_api.get_version`). Each node is one machine with the whole stack; there is no load balancer in front of them and no shared database between them. Their hived processes find each other and the witnesses over P2P.
+The first five in the table run the `pixa-node-api` stack ([Run an API Node](../10-node-operators/run-an-api-node.md#what-the-stack-runs)) and answered identically on 2026-10-05; on 2026-10-08 `pixarex.net` did not accept a connection from the network used for the check ([JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)). On 2026-11-03 all six answered and reported version 1.30.1 (`database_api.get_version`). Each node is one machine with the whole stack; there is no load balancer in front of them and no shared database between them. Their hived processes find each other and the witnesses over P2P.
 
 ## The witness nodes
 
 A witness runs hived with the `witness` plugin, loads only the plugins block production needs, keeps its signing key in `config.ini`, and runs a price-feed program that publishes the PIXA price of a Big Mac every hour ([Become a Witness](../10-node-operators/become-a-witness.md); pixa.org's [node operator guide](https://pixa.org/witness.html)). The program reaches out to Pixa's file of Big Mac prices, to PIXA's two markets, to exchange-rate services and, once at start-up, to a service that locates the server's address. On 2026-11-03, 21 witnesses were scheduled, all on 1.30.1; on 2026-10-08 there were 8, all on 1.30.0 (`condenser_api.get_witness_schedule`, `get_witnesses_by_vote`). The live list with each witness's last block is on the [witness status page](https://pixagram.com/witness-status/), a static page that reads the public API from the browser.
 
-A witness node is not an API node: it answers no public calls, and the six witnesses who also serve the public run a second, separate stack for that.
+A witness node is not an API node: it answers no public calls, and the five witnesses who also serve the public run a second, separate stack for that.
 
 ## How data flows
 

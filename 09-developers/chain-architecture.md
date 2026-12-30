@@ -36,7 +36,7 @@ flowchart LR
 | **Price feed** | A program each witness runs to publish the PIXA price of one Big Mac every hour ([Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). | Its output is input to consensus; the program is not |
 | **Clients** | The Pixagram app and any other program. They sign transactions locally and send them over HTTPS. | No |
 
-Seven public API nodes serve the chain this way: `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest`, `pixa-dubai.xyz` and, new in December 2026, `whaleapi.net`. They serve the same chain; the first six answered identically on 2026-10-05 ([Architecture](../18-infrastructure/architecture.md) says who runs each).
+Six public API nodes serve the chain this way: `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest` and, new in December 2026, `whaleapi.net`. They serve the same chain; the first five answered identically on 2026-10-05 ([Architecture](../18-infrastructure/architecture.md) says who runs each).
 
 ## The chain: blocks, transactions, operations
 
