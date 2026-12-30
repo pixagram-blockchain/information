@@ -168,27 +168,29 @@ A new hived version needs a replay of the consensus node, and PAF and the indexe
 Every API node has to make this move before 2026-12-31 12:00 UTC: a node on 1.31.1 stops at the hardfork, and what it still answers is old ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Until the hardfork starts, a 1.32.1 node follows the old rules, so there is no reason to wait. After it the same steps bring back a node that has stopped. The move brings new images for the node, for PAF, now `pixarex/paf`, and for Pixamind.
 
 ```bash
-git pull                                   # the 1.32.1 images, and Pixamind 1.1.0
-grep image: docker-compose.yml             # must show 1.32.1. If it does not, stop here
+git pull &&                                # the 1.32.1 images, and Pixamind 1.1.0
+grep 'pixarex/paf:1.32.1' docker-compose.yml &&   # shows the new image, or it ends here
 
 # if docker-compose.override.yml has a section headed haf:, head it paf: now
 
-# 1. the new images, while the old stack still serves. If this fails, stop here: nothing has changed
-docker compose pull
+# 1. the new images, while the old stack still serves
+docker compose pull &&
 
 # 2. stop the whole stack
-docker compose down --remove-orphans
+docker compose down --remove-orphans &&
 
 # 3. hived: rebuild the state from the block log
-HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore &&
 
 # 4. PAF and Pixamind: drop their derived data; they sync again together
-sudo rm -rf pixagram-haf/haf_db_store pixagram-haf/blockchain pixagram-haf/logs pixagram-haf/p2p
+sudo rm -rf pixagram-haf/haf_db_store pixagram-haf/blockchain pixagram-haf/logs pixagram-haf/p2p &&
 
 # 5. start everything
 docker compose up -d
 ```
 
+- **Paste it as one block.** With `&&` a line runs only if the one before it worked. So if an image can't be downloaded, the old stack keeps serving and nothing has changed. Try again later.
+- **At the end `docker compose ps` has to show the services as `Up`.** Ctrl+C or a lost SSH connection during the replay leaves the stack off, or `pixacore` restarting. Then paste the block again.
 - **The social API is away for about a quarter of an hour,** until Pixamind has caught up. If your node serves an application, bring the new stack up on a second machine first, or point the application to another node until then.
 - **A node whose service is still called `haf`** gets the new name with the same commands. The [section below](#the-service-haf-becomes-paf) is then done too.
 - **The `rm -rf` line keeps** `pixagram-haf/haf_postgresql_conf.d/`, and the block log in `pixagram/` is not touched.

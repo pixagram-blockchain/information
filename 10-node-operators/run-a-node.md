@@ -179,15 +179,15 @@ docker compose up -d pixacore
 A new version arrives as a new image tag in the repository's `docker-compose.yml`. hived records its build in `shared_memory.bin` and refuses a state file written by another version, with `Blockchain config from shared memory file mismatch current version of app.` or, when the new version adds indexes as 1.32.1 does, with `Inconsistency occurs. A new index is created …`. The first start on the new image is therefore a forced replay of your block log:
 
 ```bash
-git pull
-grep 'image: pixarex/pixacore' docker-compose.yml    # must show the new tag
-docker compose pull pixacore                         # the old node keeps running while the image downloads
-docker compose down --remove-orphans                 # stops the node, also under an earlier service name
-HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+git pull &&
+grep 'image: pixarex/pixacore' docker-compose.yml && # must show the new tag
+docker compose pull pixacore &&                      # the old node keeps running while the image downloads
+docker compose down --remove-orphans &&              # stops the node, also under an earlier service name
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore &&
 docker compose up -d pixacore
 ```
 
-The one-off container rebuilds the state and exits; the last line starts the node normally. On a witness end with `docker compose up -d` instead, because `down` has stopped the price feed as well. If the pull fails, stop there: the old node is still running and nothing has changed.
+The one-off container rebuilds the state and exits; the last line starts the node normally. On a witness end with `docker compose up -d` instead, because `down` has stopped the price feed as well. Paste the commands as one block: with `&&` a line runs only if the one before it worked. So if the pull fails, the old node keeps running and nothing has changed. At the end `docker compose ps` has to show the node as `Up`. Ctrl+C or a lost SSH connection during the replay leaves it off or restarting: then paste the block again.
 
 **The move to 1.32.1, for hardfork 32.** Hardfork 32 is set for 2026-12-31 12:00 UTC ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Every node needs 1.32.1 before it: a node on 1.31.1 stops at the hardfork. The steps are the ones above, and the new tag is `pixarex/pixacore:1.32.1`. A 1.32.1 node follows the old rules until the hardfork starts, so there is no reason to wait. The replay reads the block log on your own disk: for 3.3 million blocks it took one minute on a server with 4 cores, and up to three on a busy one, so a witness misses one to three blocks. `database_api.get_version` then answers `"blockchain_version":"1.32.1"`. You can go back to 1.31.1, also with one replay, until the hardfork, and not after it. After the hardfork the same steps bring back a node that has stopped. A node still on 1.30.1 goes straight to 1.32.1, and reads the two points on 1.31.1 below as well.
 
