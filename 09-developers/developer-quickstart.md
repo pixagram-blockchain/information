@@ -1,12 +1,12 @@
 # Developer Quickstart
 
-> **Status: Live.** Steps 1 to 4 were run on 2026-10-05 with Node.js 22.22 and `@pixagram/dpixa` 1.5.4 against `api.pixagram.com`. Step 5 broadcasts a real vote, so it needs your own account and key; its parts were checked separately (see [Sources](#sources)). Version 1.7.0 of the library, published on 2026-12-11 for hardfork 31, loads by its package name and adds the NFTs ([SDKs and Libraries](sdks-and-libraries.md#dpixa-170)); the steps below were not run again with it.
+> **Status: Live.** Steps 1 to 4 were run on 2026-10-05 with Node.js 22.22 and `@pixagram/dpixa` 1.5.4 against `api.pixagram.com`. Step 5 broadcasts a real vote, so it needs your own account and key; its parts were checked separately (see [Sources](#sources)). The newest version of the library is 1.10.0, on npm since 2026-12-30, for hardfork 32. Since 1.7.0 the library loads by its package name and has the NFTs ([SDKs and Libraries](sdks-and-libraries.md#dpixa-170)); the steps below were not run again with either version.
 
 This page takes you from nothing to reading the chain, saving an artwork and signing a vote, in five steps. It assumes you know JavaScript and JSON-RPC, not Hive. If you know Hive, read [Differences from Hive](differences-from-hive.md) next.
 
 ## Before you start
 
-- **Endpoints.** Six public API nodes serve the same chain: `https://api.pixagram.com`, `https://pixarex.net`, `https://merlion.surf`, `https://blockforge.lol`, `https://boitata.quest` and `https://pixa-dubai.xyz`. All accept browser requests from any origin.
+- **Endpoints.** Seven public API nodes serve the same chain: `https://api.pixagram.com`, `https://pixarex.net`, `https://merlion.surf`, `https://blockforge.lol`, `https://boitata.quest`, `https://pixa-dubai.xyz` and `https://whaleapi.net`. All accept browser requests from any origin.
 - **There is no testnet.** Every transaction you broadcast is real and stays in the chain forever ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)). Test with a small account.
 - **Use the weakest key that works.** The posting key votes, posts and follows; the active key moves funds; the owner key is never needed by code ([Keys](../21-reference/glossary.md#keys)). Pass keys through environment variables. Never write one into a file or a repository. The examples use placeholders such as `5K...`.
 - **Requests are limited to about 1 MiB** by the public nodes ([Chain Parameters](../21-reference/chain-parameters.md#transaction-and-block-size)).
@@ -193,7 +193,7 @@ included in block <block number>
 
 - **What happens.** The library reads the head block, builds the transaction, signs it locally and sends it with `condenser_api.broadcast_transaction`. Your key never leaves your machine.
 - **What "accepted" means.** The broadcast call returns as soon as the node accepts the transaction, with only its `id`. It does not wait for a block, so the script asks `condenser_api.get_transaction` until a block holds it.
-- **What the vote does.** `weight` runs from −10000 (full downvote) to 10000 (full upvote). A full-strength vote spends 3% of your voting mana, and 2% before hardfork 31 (read `vote_power_reserve_rate` instead of assuming either); since hardfork 30 it moves rewards from 2.5 Pixa Power; before, it needed more than 2,500 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+- **What the vote does.** `weight` runs from −10000 (full downvote) to 10000 (full upvote). A full-strength vote spends 3% of your voting mana, and 2% before hardfork 31 (read `vote_power_reserve_rate` instead of assuming either); it moves rewards from about 1.67 Pixa Power since hardfork 31, from 2.5 under hardfork 30, and before that it needed more than 2,500 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ## 6. When a call fails
 

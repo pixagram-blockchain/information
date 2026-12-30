@@ -21,7 +21,7 @@ The app's publishing flow works in your browser. [Publish Your First Artwork](..
 2. **Pixel art passes through.** A picture with fewer than 160 colours is treated as pixel art and published as it is, at its own size.
 3. **Anything else is converted.** You choose between:
    - **Local conversion** (the default): an in-browser downscaler reduces the picture to one of five sizes.
-   - **AI conversion:** your picture is sent to a Hugging Face Space run by the project (`primerz/face-to-pixel-art-4K`), which redraws it in a chosen style (retroart, lucasart or vga). **The picture leaves your device.** Pictures over 1 MB are first shrunk to about 2 megapixels.
+   - **AI conversion:** your picture is sent to a Hugging Face Space run by the project (`primerz/face-to-pixel-art-4K`), which redraws it in a chosen style (retroart, lucasart, vga or homm). **The picture leaves your device.** Pictures over 1 MB are first shrunk to about 2 megapixels.
    - **From a description:** a second Space (`primerz/pixel-art`) generates pixel art from text, in one of five aspect ratios.
 4. **Optionally quantize.** Shrink the picture 1 to 32 times and reduce it to 2 to 128 colours. Quantizing starts from the full working copy, not from the chosen size.
 5. **Publish.** The app encodes the result as a **lossless WebP** image and publishes it.

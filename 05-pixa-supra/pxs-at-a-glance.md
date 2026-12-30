@@ -1,6 +1,6 @@
 # PXS at a Glance
 
-> **Status: Live.** PXS promises no price. It runs on the rules Hive applies to HBD, with interest fixed at zero and a price feed that refers to one Big Mac. From hardfork 32 (2026-12-31 12:00 UTC) conversions have weekly limits, and new PXS from author rewards and conversions stop at a debt ratio of 15% instead of 20% ([below](#from-hardfork-32)). The witnesses' feeds can read PIXA's market since 2026-10-16, but on 2026-11-03 the median still rested on placeholder values. Figures read at block 917,250 on 2026-10-06 and at block 1,723,044 on 2026-11-03.
+> **Status: Live.** PXS promises no price. It runs on the rules Hive applies to HBD, with interest fixed at zero and a price feed that refers to one Big Mac. From hardfork 32 (2026-12-31 12:00 UTC) conversions have weekly limits, and new PXS from author rewards and conversions stop at a debt ratio of 15% instead of 20% ([below](#from-hardfork-32)). The witnesses' feeds can read PIXA's market since 2026-10-16, and by 2026-12-16 the median followed them. On 2026-12-30 PXS printing was off and the haircut was in force ([where PXS stands](#where-pxs-stands)). Figures read at block 917,250 on 2026-10-06 and at block 1,723,044 on 2026-11-03.
 
 This page is the short version of the Pixa Supra pages: what PXS does not promise, what it is, what you can do with it, and where it stands today. The pages it links to go into each part.
 
@@ -55,11 +55,13 @@ Hardfork 32 is set for 2026-12-31 12:00 UTC. Until it applies, conversions have 
 - **`convert` never pays more PIXA than the PXS were worth when it was asked for.** PXS that are not needed for that amount come back.
 - **`collateralized_convert`** also needs the account's own Pixa Power to stay worth more than the PXS it holds, and is refused at a debt ratio of 15%.
 - **New PXS for authors, and proposal pay,** shrink from a debt ratio of 10% and end at 15%.
-- **A `convert` that is still waiting at the hardfork pays no PIXA.** Its PXS stay locked until its 3.5 days are over, and then come back whole.
+- **A `convert` that is still waiting at the hardfork pays no PIXA.** Its PXS stay locked until its 3.5 days are over, and then come back whole. If the hardfork starts on time, this concerns every `convert` asked for after 2026-12-28 00:00 UTC, so don't ask for one before the hardfork.
 
 [Hardfork 32](../07-governance/hardfork-32.md) has the rules in full.
 
 ## Where PXS stands
+
+On 2026-12-30 at 10:01 UTC (block 3,359,816) there were 270,461.987 PXS, 30,283.078 of them outside the treasury. The median feed was 1,736.465 PIXA per PXS, the collateral ratio about 2.2 and the debt ratio about 31%. PXS printing was off, so author rewards came without PXS and new PIXA → PXS conversions were refused. The haircut was in force: conversions used 1,638.753 PIXA per PXS. The two earlier readings:
 
 | | 2026-10-06 | 2026-11-03 |
 |---|---|---|
@@ -77,7 +79,7 @@ Read with `condenser_api.get_dynamic_global_properties` (`current_pxs_supply`, `
 
 Two facts shape these numbers:
 
-- **The median still rests on the placeholder.** On 2026-10-06 every witness divided the US price of a Big Mac, 6.22 USD, by 0.12 USD, an agreed placeholder for one PIXA. PIXA has traded on one market since 2026-10-15, and by 2026-11-03 14 of the 21 scheduled witnesses read it. The other seven still publish placeholder values, and these sit in the middle of the feeds, so the median, 51.000, is still one of them. The collateral ratio and the distance to every threshold are therefore still computed mostly from an assumption, not from a market ([why](oracle-and-price-feed.md#what-it-reads-today)).
+- **The median has left the placeholder.** On 2026-10-06 every witness divided the US price of a Big Mac, 6.22 USD, by 0.12 USD, an agreed placeholder for one PIXA. On 2026-11-03 seven of the 21 scheduled witnesses still published placeholder values, in the middle of the feeds. By 2026-12-16 the median rested on feeds that read a market. On 2026-12-30, at block 3,359,816, it was 1,736.465 PIXA per PXS, and the current feeds ran from 3,907.878 to 13,353.205 ([why](oracle-and-price-feed.md#what-it-reads-today)).
 - **The treasury holds most PXS.** Its PXS counts in neither ratio. Paid out to proposals and held, it would: if all of it left the treasury, the collateral ratio would be about 7.6 at the median of 2026-11-03 ([where the network stands](haircut-corridor-and-settlement.md#where-the-network-stands)).
 
 ## Where the design and the chain differ
@@ -87,7 +89,7 @@ Two facts shape these numbers:
 | Witnesses | 21 elected | up to 21 elected, 1 required; 21 scheduled |
 | Reference | a basket of goods, "a Big Mac, a coffee" | one Big Mac, defined in the feed software, not in consensus |
 | Inputs | "no external or commercial feed enters the loop" | the feed software reads a file of Big Mac prices kept in its repository, an exchange's order book, a pool on Hive Engine and exchange-rate services |
-| Market reading | witnesses report real prices | 14 of 21 witnesses read PIXA's market; the median still rests on the placeholder the other seven publish |
+| Market reading | witnesses report real prices | 14 of 21 witnesses read PIXA's market; the median still rested on the placeholder the other seven published, and left it by 2026-12-16 |
 | Haircut starts | below a collateral ratio of 3 | below 7/3, about 2.33 |
 | Printing stops | not described | at a collateral ratio of 4; from hardfork 32, reduced below 9 and stopped at 5.67 |
 | Upper threshold | at 10, the corridor "becomes amendable by consensus" | none; every threshold changes only by hardfork |

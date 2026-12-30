@@ -1,6 +1,6 @@
 # Protocol Upgrades
 
-> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.31.1. Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](hardfork-32.md)). Last checked 2026-12-29.
+> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.31.1, or 1.32.1 once upgraded; `database_api.get_version` says which version a node runs. Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](hardfork-32.md)). Last checked 2026-12-29.
 
 Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29 to 32 change, and who takes part.
 
@@ -50,7 +50,7 @@ The release compiles in the activation time, and a node applies the hardfork onl
 
 **What it changed**
 
-- **Small votes count.** The dust deduction every vote pays fell from 50,000,000 to 50,000 rshares, so a full-strength vote counts from 2.5 Pixa Power instead of 2,500. A 100-Pixa-Power account, which could not move a reward before, now can ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+- **Small votes count.** The dust deduction every vote pays fell from 50,000,000 to 50,000 rshares, so a full-strength vote counted from 2.5 Pixa Power instead of 2,500 (about 1.67 since hardfork 31). A 100-Pixa-Power account, which could not move a reward before, now can ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 - **Witness pay is the nominal share.** Hive weights each block's pay to spread 21 blocks' worth over the witnesses present, so with 9 witnesses each block paid 21/9 of the share and the chain issued about 11.3% a year in PIXA-equivalent terms instead of 9.75%. Since HF30 every block pays the nominal 15% share while fewer than 21 witnesses are scheduled: about 0.141 instead of 0.329 PIXA a block ([Witnesses and DPoS](witnesses-and-dpos.md#how-witnesses-are-paid)).
 - **The DPF receives its exact share.** Each block's share was converted to PXS and rounded down to 0.001, which at 51.833 PIXA per PXS paid 0.002 of the 0.0027 PXS due, about 11% of issuance instead of 15%. Since HF30 consecutive blocks pay the exact amount between them; hourly proposal payments stopped losing their rounding the same way, and the PIXA that does not fit into a whole 0.001 PXS when an author's reward is converted is paid to the author instead of burned ([Chain Parameters](../21-reference/chain-parameters.md#issuance)).
 - **Custom operations are priced by size.** A `custom_json` or `custom` payload costs Resource Credits in proportion to its length, where a 64 KiB payload cost the same as a tiny one ([Resource Credits](../04-tokens-and-economy/resource-credits.md)).

@@ -10,7 +10,7 @@ The Pixa chain has one token, PIXA, in two forms, liquid and staked, and a secon
 |---|---|---|---|
 | **PIXA** | The liquid token, with 3 decimals | Transfers; staking; converting to PXS; paying the account creation fee | Rewards paid while PXS printing is reduced or off; powering down; converting PXS; transfers |
 | **Pixa Power (PXP)** | PIXA staked, held on chain as VESTS | Voting weight; Resource Credits; governance votes after 30 days; curation rewards | Powering up PIXA; author and curation rewards; delegation (borrowed, not owned) |
-| **PXS** (Pixa Supra) | A second unit that promises no price, with 3 decimals | Part of author rewards; the currency the DPF pays in; the proposal fee; transfers; converting to PIXA | Author rewards; converting PIXA; transfers |
+| **PXS** (Pixa Supra) | A second unit that promises no price, with 3 decimals | Part of author rewards; the currency the DPF pays in; the proposal fee; transfers; converting to PIXA | Author rewards and converting PIXA, both only while the debt ratio is under its limit: 20%, and 15% from hardfork 32 (it was about 30% on 2026-12-30, so neither gave PXS); transfers |
 
 **What PXS is not.** PXS promises no price. It has no peg, cannot be redeemed for money and pays no interest, and no one stands behind its value. In one phrase, it is a Big Mac referenced supracoin. It converts into PIXA at the median of the witnesses' feeds, which reference one Big Mac, less a haircut if the network is stretched ([rules](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). Its design, and how it runs today, start at [PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md).
 
@@ -42,7 +42,7 @@ All of these values, with their sources, are on [Chain Parameters](../21-referen
 
 ## Names and symbols
 
-- **PIXA** is the symbol on chain, and on the one market where PIXA has traded since 2026-10-15 (`PIXAUSDT`). The app writes it as PXA.
+- **PIXA** is the symbol on chain, and on the exchange where it has traded since 2026-10-15 (`PIXAUSDT`). On Hive Engine it trades as WPIXA, wrapped through a bridge. The app writes it as PXA.
 - **Pixa Power** appears on chain and in the API as **VESTS**, with 6 decimals. On Pixa, 1 VESTS has stayed worth about 1 PIXA since genesis.
 - **PXS** is the counterpart of Hive's HBD and Steem's SBD; the [Glossary](../21-reference/glossary.md#other-names-you-may-meet) maps the older names.
 

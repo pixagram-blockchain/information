@@ -51,13 +51,13 @@ The panel says of both models: they "run on tiny AI models that work fully offli
 
 ### Endpoint
 
-The *Endpoint* section lists the six public nodes with their measured latency and lets you set a custom one ("Set custom endpoint", "Type a URL, then press Enter or the check to switch to it").
+The *Endpoint* section lists the public nodes with their measured latency and lets you set a custom one ("Set custom endpoint", "Type a URL, then press Enter or the check to switch to it").
 
 | Behaviour | Detail |
 |---|---|
-| Default | `api.pixagram.com`. On first start, while no node has been chosen, the app times all six and keeps the fastest that answers ([`settings.js:330-372`][race]). |
-| The six | `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest`, `pixa-dubai.xyz` ([`constants.js:94-137`][nodes]; [JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)) |
-| Custom | Any HTTPS address; it must run the same gateway or the app's field names fail ([Differences from Hive](../09-developers/differences-from-hive.md#talking-to-hived-directly)) |
+| Default | `api.pixagram.com`. On first start, while no node has been chosen, the app times them all and keeps the fastest that answers ([`settings.js:330-372`][race]). |
+| The seven | `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest`, `pixa-dubai.xyz`, `whaleapi.net` ([`constants.js:116-183`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/8632d5d/src/js/utils/constants.js#L116-L183), 2026-12-30; [JSON-RPC Surface](../12-api-reference/json-rpc.md#endpoints)) |
+| Custom | Any HTTPS address; it must run the same gateway, which sends the app's social calls to the indexer and the rest to the node ([Differences from Hive](../09-developers/differences-from-hive.md#talking-to-hived-directly)) |
 | Stored as | `api_node_url` and `api_node_source` |
 
 There is no theme setting.

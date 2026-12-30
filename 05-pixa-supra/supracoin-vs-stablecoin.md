@@ -53,8 +53,8 @@ The design's image is a chain of claim checks. A unit referenced to a fiat curre
 
 A PXS is not on that chain. It is a balance that the protocol converts into PIXA, which it creates for the purpose. There is no counterparty to fail and no reserve to run on. That does not make PXS independent:
 
-- **The conversion depends on the feed,** whose median on 2026-11-03 still rested on a placeholder price for PIXA ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
-- **What the PIXA is worth depends on PIXA's market,** which is one thin order book.
+- **The conversion depends on the feed,** whose median rested on a placeholder price for PIXA until after 2026-11-03, and by 2026-12-16 on feeds that read a market ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
+- **What the PIXA is worth depends on PIXA's markets,** an order book and a pool, both thin.
 - **Conversions dilute PIXA holders.** The haircut limits how fast ([Haircut, Corridor and Settlement](haircut-corridor-and-settlement.md#the-haircut)).
 
 The design notes put it in one line: "Risk is relocated, not removed."
@@ -67,7 +67,7 @@ Applied to the running chain:
 | Term | On the Pixa chain |
 |---|---|
 | Peg | None. No code targets a PXS price. The feed is an input to conversions, not a target. |
-| Reserve | None. The treasury's 249,266.219 PXS are PXS, spent on proposals, not assets held behind PXS. |
+| Reserve | None. The treasury's PXS, 240,178.909 on 2026-12-30, are PXS, spent on proposals, not assets held behind PXS. |
 | Defence | None. The chain never buys or sells PXS. When PXS grows large, it stops printing at a debt ratio of 20%, then cuts what each PXS delivers above 30% ([thresholds](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). From [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) it prints less from 10% and nothing from 15%, and each account converts only a share of its Pixa Power a week. It adjusts; it does not defend. |
 | Issuer | None in the protocol. PXS is created by fixed rules: author rewards, the fund's share of issuance and conversions. The 245,098.039 PXS seeded at genesis were set by the chain's code. No account can change these rules alone: a change needs a hardfork that the witnesses adopt, and on 2026-10-05 six accounts, five of them with stake, had elected all nine witnesses ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)). |
 

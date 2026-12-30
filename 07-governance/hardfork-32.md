@@ -99,9 +99,9 @@ Each witness can publish two lists of accounts, signed with its block-signing ke
 
 **Who cannot be listed:** `pixa.omnibus`, `steem.dao`, `null`, `temp` and `miners`. A witness can be listed like anyone else. It goes on producing blocks and publishing its price feed and its own lists.
 
-**How a list is published.** On the witness's own page in the Pixagram app, with `@pixagram/dpixa` 1.10.0, or with `cli_wallet` of release 1.32.1. All of them write four new keys of `witness_set_properties` ([CLI Wallet](../10-node-operators/cli-wallet.md#the-witness-lists-from-release-1321), [Become a Witness](../10-node-operators/become-a-witness.md#your-two-lists-from-hardfork-32)). One operation changes at most 400 names on each list, and a list holds at most 5,000. Both lists start empty at the hardfork. The chain ignores a list that it gets before, without an error, and it has to be sent again.
+**How a list is published.** On the witness's own page in the Pixagram app, which shows the two lists once the hardfork has started, with `@pixagram/dpixa` 1.10.0, or with `cli_wallet` of release 1.32.1. All of them write four new keys of `witness_set_properties` ([CLI Wallet](../10-node-operators/cli-wallet.md#the-witness-lists-from-release-1321), [Become a Witness](../10-node-operators/become-a-witness.md#your-two-lists-from-hardfork-32)). One operation changes at most 400 names on each list, and a list holds at most 5,000. Both lists start empty at the hardfork. The chain ignores a list that it gets before, without an error, and it has to be sent again.
 
-**It can be checked by anyone.** The lists are operations on the chain. `database_api.find_account_restrictions` says whether an account is restricted and which counting witnesses name it, and `database_api.get_blacklist_witnesses` who counts now.
+**It can be checked by anyone.** The lists are operations on the chain. `database_api.find_account_restrictions` says whether an account is restricted and which counting witnesses name it, and `database_api.get_blacklist_witnesses` who counts now. Both need a node that runs release 1.32.1; `database_api.get_version` says which version a node runs.
 
 ### What this changes about the chain
 
@@ -146,4 +146,4 @@ What limits it: 17 different witnesses have to sign, each name and each witness 
 
 ## Sources
 
-- **Code**, at tag `v1.32.1` of [`pixagram-blockchain/pixacore`](https://github.com/pixagram-blockchain/pixacore): `libraries/protocol/hardfork.d/1_32.hf` for the hardfork and its time, `config.hpp` for the constants (`PIXA_HF32_*`).
+- **Code**, at commit [`ac13debb`](https://github.com/pixagram-blockchain/pixacore/tree/ac13debb) of `pixagram-blockchain/pixacore`: [`libraries/protocol/hardfork.d/1_32.hf`](https://github.com/pixagram-blockchain/pixacore/blob/ac13debb/libraries/protocol/hardfork.d/1_32.hf) for the hardfork and its time, [`config.hpp`](https://github.com/pixagram-blockchain/pixacore/blob/ac13debb/libraries/protocol/include/hive/protocol/config.hpp) for the constants (`PIXA_HF32_*`).

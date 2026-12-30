@@ -86,7 +86,7 @@ Steem itself continued. Its hardfork 23, on 2020-05-20, cut the power-down to fo
 
 Hive's changes fall into three groups: safeguards against a second takeover (hardforks 24 and 25), a second unit that converts both ways within new debt limits (hardforks 25 and 26, described on [From SBD to PXS](../05-pixa-supra/from-sbd-to-pxs.md#hbd-on-hive)), and changes to resources, transactions and authorities (hardforks 26 and 28).
 
-Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day `api.hive.blog` ran release 1.28.8, and hardfork 28 was still Hive's latest. Its whitepaper is dated 2020-09-28. Pixa's code started from hived 1.28.7, the Hive release that carries hardfork 28, and release 1.30.1 merged Hive's release 1.28.8; its nodes run 1.31.1, and 1.32.1 for hardfork 32 ([Pixa, 2026](#pixa-2026)).
+Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day `api.hive.blog` ran release 1.28.8, and hardfork 28 was still Hive's latest. Its whitepaper is dated 2020-09-28. Pixa's code started from hived 1.28.7, the Hive release that carries hardfork 28, and release 1.30.1 merged Hive's release 1.28.8; release 1.31.1 carries hardfork 31 and release 1.32.1 hardfork 32 ([Pixa, 2026](#pixa-2026)).
 
 ## Other branches
 
@@ -121,7 +121,7 @@ The details are on [System Accounts](../21-reference/system-accounts.md#genesis-
 **What Pixa changed on purpose:**
 
 - **Holding earns nothing.** Steem and Hive pay 15% of issuance to stakeholders. Pixa pays them none: issuance goes 70% to content, 15% to the fund and 15% to witnesses, so new PIXA pays for publishing, curating and producing blocks ([Issuance](../21-reference/chain-parameters.md#issuance)).
-- **Curators receive 40%.** Steem and Hive have given curators half of each post's rewards since 2019. Pixa gives them 40% and keeps the convergent curves of 2019, which Hive replaced with linear curves in 2021 ([Proof-of-Brain](../02-social-layer/proof-of-brain.md)).
+- **Curators receive 40%.** Steem and Hive have given curators half of each post's rewards since 2019. Pixa gives them 40%. It keeps the convergent curve of 2019 for curators, which Hive replaced with a linear one in 2021, and pays authors by a capped quadratic curve since hardfork 31 ([Proof-of-Brain](../02-social-layer/proof-of-brain.md)).
 - **The lessons of 2020 apply from the first block:** the 30-day wait and the one-year vote expiry, allocation accounts that cannot vote, and a treasury account with no keys ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
 - **A witness needs a minimum of approval.** Since hardfork 30, a witness enters the schedule only with votes from accounts holding 1% of all VESTS ([Blocks and witnesses](../21-reference/chain-parameters.md#blocks-and-witnesses)).
 - **The artwork is in the post.** Each artwork is stored inside its post, where Steem and Hive posts link to images hosted elsewhere ([Pixel Art On Chain](../03-art-on-chain/pixel-art-on-chain.md)).
@@ -137,13 +137,13 @@ Block production, the schedule and irreversibility are described on [Consensus a
 | Block producers per round | 21: 19 elected, 1 miner, 1 shared slot; 20 elected and 1 shared from HF17 (2017) | 20 elected and 1 shared | same; a witness needs approval from 1% of all VESTS (HF30); 21 scheduled on 2026-11-03 |
 | Hardfork activation | 17 of 21 witnesses | same | a supermajority of the scheduled witnesses (HF29); 17 of 21 on 2026-11-03 |
 | Block time | 3 s | 3 s | 3 s |
-| Fees | Bandwidth limits; Resource Credits from HF20 (2018) | Resource Credits; credit delegation from HF26 (2022) | Resource Credits; opening an account, creating a proposal and converting PIXA to PXS each cost a fee ([list](../21-reference/chain-parameters.md#figures-you-may-meet-elsewhere)) |
+| Fees | Bandwidth limits; Resource Credits from HF20 (2018) | Resource Credits; credit delegation from HF26 (2022) | Resource Credits; opening an account, creating a proposal, converting PIXA to PXS and, since HF31, minting an NFT each cost a fee ([list](../21-reference/chain-parameters.md#figures-you-may-meet-elsewhere)) |
 | Yearly issuance | supply doubling (2016); 9.5%, falling to 0.95%, from HF16 | same schedule | same schedule, counted from Pixa's genesis |
 | Split of issuance: content / stake / fund / witnesses | 75 / 15 / 0 / 10 from HF16; 65 / 15 / 10 / 10 from HF21 | 65 / 15 / 10 / 10 | 70 / 0 / 15 / 15 |
 | Reward for holding stake | most of issuance (2016); 15% from HF16 | 15% | none |
 | Power-down | 104 weekly instalments; 13 from HF16; 4 from Steem's HF23 (2020) | 13 | 13 |
 | Curators' share | half; a quarter from HF8 (2016); half from HF21 (2019) | half | 40% |
-| Reward curves | n² at launch, linear from 2017, convergent from 2019 | convergent until 2021, then linear | the convergent curves of 2019 |
+| Reward curves | n² at launch, linear from 2017, convergent from 2019 | convergent until 2021, then linear | the convergent curves of 2019; for authors a capped quadratic curve since HF31 (2026-12-21) |
 | Downvotes | drawn from voting power; a separate pool of a quarter of voting mana from HF21 | same as HF21 | same |
 | Treasury | none until HF21: the Steem Proposal System, 10% of issuance | Decentralized Hive Fund, 10% | Decentralized Pixa Fund, 15%, held by an account with no keys |
 | Governance safeguards | none | 30-day wait for new stake (HF24, 2020); votes expire after a year (HF25, 2021) | both, from genesis; the allocation accounts cannot vote |
@@ -165,7 +165,7 @@ The 2016 paper closed with what Steem would make possible, and Larimer's post of
 |---|---|---|---|
 | Pay contributors without micropayments: readers vote, the chain pays | 2016 paper | Votes divide each day's new PIXA among authors and curators; anyone can also pay an author directly with a transfer ([Proof-of-Brain](../02-social-layer/proof-of-brain.md)) | Live |
 | Reward the links: curators who find good work early | 2016 paper | Curators receive 40% of each post's rewards, and earlier votes earn more ([Voting and Curation](../02-social-layer/voting-and-curation.md#curation-rewards)) | Live, with a smaller share than Steem's and Hive's |
-| Bandwidth instead of fees | 2016 paper | Resource Credits; three operations carry a fee ([Resource Credits](../04-tokens-and-economy/resource-credits.md)) | Live, with three fees |
+| Bandwidth instead of fees | 2016 paper | Resource Credits; four operations carry a fee ([Resource Credits](../04-tokens-and-economy/resource-credits.md)) | Live, with four fees |
 | Onboarding: earn tokens instead of buying them | 2016 paper | The operator pays each new account's fee and lends it stake, through a fund proposal ([What Is Pixagram](what-is-pixagram.md#how-an-account-starts)) | Live; the proposal runs until 2026-12-31 |
 | A unit merchants can price in, linked to the dollar | 2016 paper; Larimer's first phase | PXS promises no price. It is a Big Mac referenced supracoin and converts only into PIXA ([PXS at a Glance](../05-pixa-supra/pxs-at-a-glance.md)) | Changed on purpose |
 | No single entity can censor what is on chain | 2016 paper | The chain keeps every valid operation that witnesses include, and apps choose what to show; a majority of witnesses could refuse operations, and from hardfork 32 the protocol lets 17 of the 21 restrict an account's funds or votes ([Censorship Resilience and Moderation](../02-social-layer/censorship-resilience-and-moderation.md)) | Inherited, within the limits of elected producers |

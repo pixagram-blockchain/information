@@ -13,7 +13,7 @@ Pixa runs Hive's code and speaks Hive's JSON-RPC, so Hive's documentation applie
 | Your own node | Up to 1.30.1, Hive's field names, and Pixa's ignored without an error; from 1.31, Pixa's names, and Hive's still read | [Talking to hived directly](#talking-to-hived-directly) |
 | Release 1.31 and hardfork 31 | 16 operation fields renamed, NFTs, the cost of a vote, the author reward curve | [From release 1.31](#from-release-131) |
 | Release 1.32 and hardfork 32 (2026-12-31) | Conversions limited by Pixa Power, a print rate between 0 and 100%, accounts that can be restricted, two virtual operations | [From release 1.32](#from-release-132) |
-| Hivemind | Vote rshares a million times the chain's for votes before block 905,693; reputation not computed; 20 results per `bridge` call; community names start with `portal-` | [Hivemind](#hivemind) |
+| Hivemind and Pixamind | Reputation not computed; 20 results per `bridge` call; community names start with `portal-`. Up to 1.30.1, vote rshares a million times the chain's for votes before block 905,693 | [Hivemind](#hivemind) |
 | Protocol | No interest, no stake reward, restricted genesis accounts, a vote dust threshold a thousand times smaller than Hive's since hardfork 30 | [Protocol rules that change code](#protocol-rules-that-change-code) |
 | Libraries | Hive libraries sign amounts with Hive's symbol bytes | [Libraries](#libraries) |
 
@@ -34,18 +34,18 @@ Pixa runs Hive's code and speaks Hive's JSON-RPC, so Hive's documentation applie
 
 ## The public API
 
-All six public nodes run the same gateway: Caddy, then an OpenResty configuration named Jussi, in front of hived and the indexer ([Chain Architecture](chain-architecture.md)). The indexer is Hivemind on a 1.30.1 node and Pixamind from release 1.31.1; where this section says Hivemind, a 1.31.1 node answers from Pixamind with the same methods.
+The public nodes run the same gateway: Caddy, then an OpenResty configuration named Jussi, in front of hived and the indexer ([Chain Architecture](chain-architecture.md)). The indexer is Hivemind on a 1.30.1 node and Pixamind from release 1.31.1; where this section says Hivemind, a 1.31.1 node answers from Pixamind with the same methods.
 
 ### Routing
 
 | Calls | Answered by |
 |---|---|
 | `bridge.*`, `follow_api.*`, `tags_api.*` | Hivemind |
-| 23 `condenser_api` calls: `get_followers`, `get_following`, `get_follow_count`, `get_content`, `get_content_replies`, `get_discussions_by_trending`, `…_by_hot`, `…_by_created`, `…_by_promoted`, `…_by_blog`, `…_by_feed`, `…_by_comments`, `…_by_author_before_date`, `get_replies_by_last_update`, `get_blog`, `get_blog_entries`, `get_active_votes`, `get_reblogged_by`, `get_account_votes`, `get_trending_tags`, `get_post_discussions_by_payout`, `get_comment_discussions_by_payout`, `get_account_reputations` | Hivemind; of these, `get_discussions_by_promoted` and `get_account_votes` fail, because Hivemind has no promoted sort and no longer supports account votes ([JSON-RPC Surface](../12-api-reference/json-rpc.md#what-is-not-served)) |
+| 23 `condenser_api` calls: `get_followers`, `get_following`, `get_follow_count`, `get_content`, `get_content_replies`, `get_discussions_by_trending`, `…_by_hot`, `…_by_created`, `…_by_promoted`, `…_by_blog`, `…_by_feed`, `…_by_comments`, `…_by_author_before_date`, `get_replies_by_last_update`, `get_blog`, `get_blog_entries`, `get_active_votes`, `get_reblogged_by`, `get_account_votes`, `get_trending_tags`, `get_post_discussions_by_payout`, `get_comment_discussions_by_payout`, `get_account_reputations` | Hivemind; of these, `get_account_votes` fails, because it is no longer supported, and `get_discussions_by_promoted` failed up to 1.30.1 and answers from release 1.31.1 ([JSON-RPC Surface](../12-api-reference/json-rpc.md#what-is-not-served)) |
 | From release 1.31.1: `pixamind_api.*`, `pixamind_content.*`, `pixamind_graph.*`, `pixamind_feed.*`, `pixamind_nft.*`, and `database_api.find_comments`, `find_votes` and `list_votes` | Pixamind. A 1.30.1 node answers the first five with `Could not find API` |
-| Everything else: 139 methods in `account_by_key_api`, `account_history_api`, `block_api`, `condenser_api`, `database_api`, `jsonrpc`, `market_history_api`, `network_broadcast_api`, `rc_api` and `reputation_api` | hived |
+| Everything else: hived's own methods (139 on release 1.30, 145 on 1.31.1, four more on 1.32.1) in `account_by_key_api`, `account_history_api`, `block_api`, `condenser_api`, `database_api`, `jsonrpc`, `market_history_api`, `network_broadcast_api`, `rc_api` and `reputation_api` | hived |
 
-Not served by any of the six: websockets, `wallet_bridge_api` (needed by the [CLI wallet](../10-node-operators/cli-wallet.md)) and `transaction_status_api`. To learn whether a transaction is in a block, call `database_api.is_known_transaction`, then `condenser_api.get_transaction` with its id once the block is irreversible; before that, `get_transaction` answers `Unknown Transaction` ([Transaction Lifecycle](../11-protocol-reference/transaction-lifecycle.md#8-irreversible)). The whole surface is on [JSON-RPC Surface](../12-api-reference/json-rpc.md).
+Not served by the public nodes: websockets, `wallet_bridge_api` (needed by the [CLI wallet](../10-node-operators/cli-wallet.md)) and `transaction_status_api`. To learn whether a transaction is in a block, call `database_api.is_known_transaction`, then `condenser_api.get_transaction` with its id once the block is irreversible; before that, `get_transaction` answers `Unknown Transaction` ([Transaction Lifecycle](../11-protocol-reference/transaction-lifecycle.md#8-irreversible)). The whole surface is on [JSON-RPC Surface](../12-api-reference/json-rpc.md).
 
 ### Field renames
 
@@ -95,7 +95,7 @@ The gateway applies its renames to the whole body of a request or response, not 
 
 Your own node, including a witness node, has no gateway. **From release 1.31** the node writes Pixa's field names and reads both spellings, so the trap below is gone: `"percent_pxs": 5000` is read as 5000. One field sent under both spellings with different values is refused. **Up to 1.30.1** hived reads and writes Hive's field names only, and it ignores a name it does not know **without an error**. Sent to hived directly, `"percent_pxs": 5000` in a `comment_options` operation was read as the default 10000.
 
-dpixa writes Pixa's names in five operations: `claim_reward_balance`, `comment_options`, `escrow_transfer`, `escrow_release` and `witness_update`. Sent directly to a 1.30.1 hived, those fields fall back to their defaults. That is harmless when a field holds its default anyway, such as `pxs_interest_rate: 0` or `percent_pxs: 10000`; otherwise hived reconstructs a different transaction and rejects its signature. Broadcast these operations through a public node. Every other operation works either way.
+Before version 1.7.0, dpixa wrote only Pixa's names in five operations: `claim_reward_balance`, `comment_options`, `escrow_transfer`, `escrow_release` and `witness_update`. Sent directly to a 1.30.1 hived, those fields fall back to their defaults. That is harmless when a field holds its default anyway, such as `pxs_interest_rate: 0` or `percent_pxs: 10000`; otherwise hived reconstructs a different transaction and rejects its signature. With such a version, broadcast these operations through a public node; every other operation works either way. Since 1.7.0 dpixa writes both spellings, and a node of any release reads the value that was signed.
 
 ## Hivemind
 
@@ -106,7 +106,7 @@ From release 1.31.1 API nodes run **Pixamind** in Hivemind's place. It answers t
 
 The other points below were measured on Hivemind and were not measured again on Pixamind.
 
-- **rshares are scaled for old votes.** Hivemind multiplies the chain's `rshares` by one million for votes in blocks before 905,693, an inherited rule from Steem's early chain, and keeps the chain's value for later votes. One vote on 2026-10-05: 16,180,769,231,000,000 in `bridge.get_ranked_posts` and `condenser_api.get_active_votes`, 16,180,769,231 in the chain's `effective_comment_vote` operation. The chain crossed block 905,693 on 2026-10-05 23:36 UTC, so until the posts voted before then pay out, Hivemind's Trending and Hot weigh those votes a million times the newer ones ([Feed and Discovery](../14-product/feed-and-discovery.md#how-hot-and-trending-are-ranked)). Do reward arithmetic with hived's values.
+- **rshares are scaled for old votes.** Up to release 1.30.1 Hivemind multiplied the chain's `rshares` by one million for votes in blocks before 905,693, an inherited rule from Steem's early chain, and kept the chain's value for later votes. One vote on 2026-10-05: 16,180,769,231,000,000 in `bridge.get_ranked_posts` and `condenser_api.get_active_votes`, 16,180,769,231 in the chain's `effective_comment_vote` operation. The chain crossed block 905,693 on 2026-10-05 23:36 UTC, so until the posts voted before then had paid out, about 2026-10-12, Hivemind's Trending and Hot weighed those votes a million times the newer ones ([Feed and Discovery](../14-product/feed-and-discovery.md#how-hot-and-trending-are-ranked)). Do reward arithmetic with hived's values.
 - **Reputation is not computed.** Hivemind's reputation tracker does not run on the public nodes, so the `condenser_api.get_account_reputations` that the gateway routes to Hivemind returns 0 for every account, and `bridge.get_profile` and the post lists return 25, the bottom of Hivemind's display scale, for everyone. hived's `reputation_api.get_account_reputations` has the real figures.
 - **Twenty results per call.** `bridge.get_ranked_posts` and the other list calls accept `limit` up to 20, not Hive's 100.
 - **Community names** are `portal-` followed by digits, where Hive uses `hive-` ([Communities](../02-social-layer/communities.md)).
@@ -167,7 +167,7 @@ Release 1.32.1 is the node for [hardfork 32](../07-governance/hardfork-32.md), w
 |---|---|---|
 | Interest on PXS | Always 0; witnesses cannot publish another value | Do not offer interest on savings. `pxs_interest_rate` is 0. |
 | Reward for holding stake | None ([Issuance](../21-reference/chain-parameters.md#issuance)) | VESTS do not grow in value. Rewards come from publishing, curating and producing blocks. |
-| Content constant and dust | A vote loses 50,000 rshares since hardfork 30 (50,000,000 before), so a full-strength vote counts from 2.5 Pixa Power ([Voting and Curation](../21-reference/chain-parameters.md#voting-and-curation)) | Compute rshares as `mana spent − 50,000`; a post still pays nothing under 0.020 PXS, about 1,000 Pixa Power of votes today. |
+| Content constant and dust | A vote loses 50,000 rshares since hardfork 30 (50,000,000 before), so a full-strength vote counts from about 1.67 Pixa Power since hardfork 31, and from 2.5 before it ([Voting and Curation](../21-reference/chain-parameters.md#voting-and-curation)) | Compute rshares as `mana spent − 50,000`; a post still pays nothing under 0.020 PXS. How many votes that takes follows the price feed and the reward fund: on 2026-12-30, full votes from about 45,000 Pixa Power. |
 | Custom operation cost | Resource Credits grow with the payload since hardfork 30 ([Chain Parameters](../21-reference/chain-parameters.md#transaction-and-block-size)) | Budget a 64 KiB `custom_json` at nine times a small one's execution cost. |
 | Signatures | At most 1,000 per transaction since 1.30.0 | No real transaction approaches it. |
 | Curation share | 40% of post rewards | Use 40%, not Hive's 50%, when estimating payouts. |
@@ -184,6 +184,7 @@ Release 1.32.1 is the node for [hardfork 32](../07-governance/hardfork-32.md), w
 |---|---|---|---|
 | `@pixagram/dpixa` 1.5.4 | yes | yes | yes, through a public node |
 | `@pixagram/dpixa` 1.7.0 | yes, with the NFTs and Pixamind's methods | yes, with `nft_operation` | yes; it writes both spellings of the renamed fields, for 1.30 and 1.31 nodes alike |
+| `@pixagram/dpixa` 1.10.0, on npm since 2026-12-30 | the same, with the conversion power and the witnesses' lists of hardfork 32 | the same, with the four list keys of `witness_set_properties` | the same |
 | `@hiveio/dhive` 1.3.2, with `chainId` and `addressPrefix: "PIX"` | yes; helpers that parse amounts fail with `Invalid asset symbol: PXS` | yes | **no**: it serializes Hive's symbol bytes |
 | `cli_wallet` in the node image | yes | yes | yes; Hive's names such as `convert_hbd` up to 1.30.1, Pixa's such as `convert_pxs` from 1.31.1, with Hive's command names kept as aliases |
 

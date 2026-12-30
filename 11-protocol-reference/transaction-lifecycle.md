@@ -151,7 +151,8 @@ The API reflects this split:
 
 | Call | Sees pending | Sees reversible blocks | Sees irreversible blocks |
 |---|---|---|---|
-| State reads: `get_accounts`, `get_content`, balances | Yes, on the node that holds them | Yes | Yes |
+| State reads: `get_accounts`, balances | Yes, on the node that holds them | Yes | Yes |
+| Posts, through the indexer: `condenser_api.get_content`, `bridge.*` | No | No | Yes |
 | `database_api.is_known_transaction` | Yes | Yes | Yes, until the transaction's own `expiration` has passed; after that, `false` ([`database.cpp:339-346`](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L339-L346), [`3228-3236`](https://github.com/pixagram-blockchain/pixacore/blob/746118eb3b87dcca768b72fa262ad2aa63e1f177/libraries/chain/database.cpp#L3228-L3236)) |
 | `condenser_api.get_transaction`, `account_history_api.get_account_history`, `get_ops_in_block` | No | No | Yes; for a transaction not yet irreversible the first returns `Unknown Transaction <id>` ([`account_history_api.cpp:211`][ah]) |
 | `block_api.get_block` | No | Yes | Yes |
@@ -164,9 +165,9 @@ A read of an account's balance can therefore show a transfer that `get_transacti
 |---|---|---|---|
 | **Account history** (`account_history_rocksdb` plugin on API nodes) | Every operation and virtual operation, by account and by transaction id | On irreversibility | `account_history_api`, `condenser_api.get_account_history`, `get_transaction`, `get_ops_in_block` |
 | **PAF** (a second hived writing into PostgreSQL) | Every block, operation and account | As blocks arrive; reversible blocks are kept in a separate set and promoted or discarded | Not directly |
-| **Hivemind** (reads PAF) | Posts, votes, follows, reblogs, communities, notifications: the social view | After PAF, as a forking application: it follows a replaced block back | `bridge.*`, `follow_api.*`, `tags_api.*`, 23 `condenser_api` calls |
+| **Pixamind** (reads PAF; it took Hivemind's place with release 1.31.1) | Posts, votes, follows, reblogs, communities, notifications, NFTs: the social view | After PAF, once a block is irreversible | `bridge.*`, `follow_api.*`, `tags_api.*`, `pixamind_*`, 23 `condenser_api` calls |
 
-Two details matter for programs. Hivemind reads `custom_json` operations it understands, such as `follow` and `community`, and ignores the rest, so a follow is a chain fact the moment it is in a block but a feed fact only once Hivemind has processed that block, usually a few seconds later. And Hivemind keeps notifications for 90 days; older interactions remain in the account history but leave `bridge.account_notifications` ([Notifications](../14-product/notifications.md)).
+Two details matter for programs. Pixamind reads `custom_json` operations it understands, such as `follow` and `community`, and ignores the rest, so a follow is a chain fact the moment it is in a block but a feed fact only once that block is irreversible and Pixamind has processed it, usually a few seconds later. And the indexer keeps notifications for 90 days; older interactions remain in the account history but leave `bridge.account_notifications` ([Notifications](../14-product/notifications.md)).
 
 ## Reading a transaction back
 

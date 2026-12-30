@@ -124,7 +124,7 @@ hived keeps the current state in `shared_memory.bin` as indexed objects ([Chain 
 | Notifications (`hive_notification_cache`) | Computed from votes, replies, follows, reblogs, mentions and community actions; kept 90 days |
 | Accounts (`hive_accounts`): follower counts, `posting_json_metadata` reduced to a `profile`; reputation read from a separate tracker | Hivemind's reputation tracker does not run on the public nodes, so every account's reputation comes back as the raw 0 from `condenser_api.get_account_reputations` and as 25, the bottom of Hivemind's display scale, from `bridge.get_profile` and in post lists; hived's `reputation_api` gives the real figure. The `profile` keeps `name` (20 characters), `about` (160), `location` (30) and `website` (dropped above 100), and keeps `profile_image` only when it is an `http(s)://` address of at most 1,024 characters, so the app's data-URI pictures come back empty from Hivemind ([Account Settings](../14-product/account-settings.md#your-profile)). |
 
-`bridge.get_post`, `bridge.get_ranked_posts`, `bridge.get_account_posts` and `bridge.get_discussion` return Hivemind's post shape, and so does `condenser_api.get_content`, which hived no longer serves and the gateway routes to Hivemind: every post a program reads from the public nodes is Hivemind's copy.
+`bridge.get_post`, `bridge.get_ranked_posts`, `bridge.get_account_posts` and `bridge.get_discussion` return Hivemind's post shape, and so does `condenser_api.get_content`, which hived no longer serves and the gateway routes to the indexer. Every post a program reads from the public nodes is therefore the indexer's copy: Hivemind's up to release 1.30.1, Pixamind's since then ([from release 1.31](#from-release-131)).
 
 ## From release 1.31
 
@@ -205,7 +205,7 @@ The app reads these from the file as it was picked, before any conversion or cro
 
 ## Field names across the layers
 
-The chain, PAF and Hivemind store Hive's names. The public nodes' gateway renames 28 names in responses and 19 in requests to Pixa's, inside bodies smaller than about 10 KiB ([Differences from Hive](../09-developers/differences-from-hive.md#field-renames)). A program therefore sees `pxs_balance` from a public node, `hbd_balance` from its own node, and must write `hbd_balance` when it talks to hived directly. dpixa writes Pixa's names for five operations and so works through a public node only ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
+Up to release 1.30.1 the node, PAF and Hivemind wrote Hive's names. From release 1.31 the node writes Pixa's names itself and still reads Hive's ([Differences from Hive](../09-developers/differences-from-hive.md#talking-to-hived-directly)). The public nodes' gateway still renames 28 names in responses to Pixa's, and 19 in requests smaller than about 10 KiB to Hive's, which the node accepts ([Field renames](../09-developers/differences-from-hive.md#field-renames)). A program therefore sees `pxs_balance` from a public node and from its own. dpixa has written both spellings since 1.7.0, so it works with either ([SDKs and Libraries](../09-developers/sdks-and-libraries.md)).
 
 ## Compared with Hive
 

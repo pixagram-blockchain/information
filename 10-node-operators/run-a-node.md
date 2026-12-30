@@ -59,7 +59,7 @@ sudo systemctl enable --now chrony
 
 For a witness the clock matters more; [Become a Witness](become-a-witness.md#check-the-clock-to-the-millisecond) shows how to measure it.
 
-**3. Open port 2001/tcp** for peer-to-peer traffic, in your provider's firewall and in the server's own. The node also connects out to its seed, `api.pixagram.com:2001`.
+**3. Open port 2001/tcp** for peer-to-peer traffic, in your provider's firewall and in the server's own. The node also connects out to its seed nodes, the public API nodes on their port 2001. One that answers is enough; `api.pixagram.com:2001` is set in `config.ini`, the others in `docker-compose.yml`.
 
 ## Start a node that follows the chain
 
@@ -208,6 +208,7 @@ A node that already runs the 1.31.0 binaries takes 1.31.1 without a replay. Earl
 |---|---|---|
 | `Permission denied` at start | The data directory is not owned by the container's user | `sudo chown -R 1000:1000 ./pixagram` |
 | `Error: Headblock and statefile are inconsistent …` | The state file does not match the block log | [Replay](#replay-and-resync) |
+| `Inconsistency in last irreversible block …`, and the node restarts again and again | A hard stop, such as a power loss or a killed Docker, on a node with account history: its stored history and its state file no longer end at the same block | `docker compose stop pixacore`, then the one-off replay `HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore`, then `docker compose up -d` |
 | `Inconsistency occurs. A new index is created …` | The image changed version (1.31.1 to 1.32.1 gives this message), or a plugin was added, and the old state file was kept | After a version change the [forced replay](#upgrade-to-a-new-hived-version); after adding a plugin delete `shared_memory.bin`, then replay |
 | `Blockchain config from shared memory file mismatch current version of app.` | The image changed version | The [forced replay](#upgrade-to-a-new-hived-version) |
 | `no such service: pixagram` | The repository is at 1.31.1 or later, where the service is `pixacore` | Use `pixacore` in the command |

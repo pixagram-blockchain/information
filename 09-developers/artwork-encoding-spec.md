@@ -16,7 +16,7 @@ An artwork is a top-level post: one `comment` operation, signed with the author'
 | `parent_permlink` | The category: the first tag | under 256 bytes, UTF-8 | equals `tags[0]`; **must not** be a community name (`portal-…`), because the app shows every post in a community as a blog post |
 | `author` | The publishing account | an existing account, 3–16 characters | |
 | `permlink` | Unique per author | under 256 bytes, UTF-8 | *should* be the title's slug and a millisecond timestamp, such as `peach-knight-1791211388189` |
-| `title` | The artwork's name | under 256 bytes, UTF-8 | 1 to 24 characters |
+| `title` | The artwork's name | under 256 bytes, UTF-8 | 1 to 36 characters; 24 at most when a post is edited |
 | `body` | The image, as one data URI ([below](#the-body)) | non-empty UTF-8; the whole transaction under about 2 MiB | **must** be a valid image data URI; the app recognises an artwork by its body |
 | `json_metadata` | A JSON object as a string ([below](#json_metadata)) | valid JSON | *should* contain `"format": "image"` |
 
@@ -57,6 +57,8 @@ The app writes these keys, in this order:
   "image": [],
   "description": "",
   "nsfw": false,
+  "oc": true,
+  "ai": "",
   "license": { "type": "PIXA_LICENSE", "version": "1.0", "…": "…" }
 }
 ```
@@ -70,6 +72,7 @@ The app writes these keys, in this order:
 | `description` | string | The author's description | up to 1,024 characters; may be empty |
 | `nsfw` | boolean | The author marks the artwork as not safe for work. The app hides such artworks by default ([Moderation](../02-social-layer/censorship-resilience-and-moderation.md#what-the-pixagram-app-and-the-indexer-do)). | *should* be present |
 | `license` | object | The author's licence terms ([below](#the-licence-record)) | optional |
+| `oc`, `ai` | boolean, string | Whether the picture was the author's own before any style transformation, and which AI made or transformed it. The app has written both since its code of 2026-11-15 ([Data Model](../11-protocol-reference/data-model.md#ai-and-original-content)) | optional |
 | `deleted` | boolean | Written by every edit in the app: `false`, or `true` once the author deletes the artwork ([below](#editing-hiding-and-deleting)). The app also reads `"true"`, `1` and a `deleted` tag as deleted. | absent on new posts |
 
 ### The licence record
@@ -98,7 +101,7 @@ The app writes the licence the author has set as default in Settings, or the one
 | Delete (the card menu), or erase the image (when editing) | The same, with the body `deleted`; the card menu also adds `"deleted": true` | The image is gone from the current version. The first version stays in its block. |
 | Remove from the chain's state | `delete_comment` | Only while the post has no replies and no net positive votes, and before payout. The app offers it for replies, not for artworks. |
 
-The category (`parent_permlink`) cannot change in an edit. Edits of other kinds of post can carry a diff patch instead of a full body; the app never sends one for an artwork.
+A minted post can no longer be edited or deleted: since hardfork 31 the chain refuses both ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). The category (`parent_permlink`) cannot change in an edit. Edits of other kinds of post can carry a diff patch instead of a full body; the app never sends one for an artwork.
 
 ## Reading an artwork
 

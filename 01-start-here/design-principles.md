@@ -22,7 +22,7 @@ Pixagram keeps all three and sharpens the first two.
 
 **In the protocol.** New PIXA is issued every block and split between the reward fund, the witnesses and the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md). Pixa removed both of Hive's rewards for passive holding: interest on the debt-style token, and the share of issuance paid to stake. The only reward stake earns is curation, which requires voting ([Issuance](../21-reference/chain-parameters.md#issuance)).
 
-**Still incomplete.** A vote moves rewards only once an account holds more than 2,500 Pixa Power. Small accounts can publish and earn, but not yet curate ([Voting and Curation](../02-social-layer/voting-and-curation.md)).
+**Still incomplete.** The votes of small accounts count since hardfork 30 (2026-10-07), but a post pays nothing under 0.020 PXS, so they move rewards only together ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ### 2. The work is the record
 
@@ -38,7 +38,7 @@ Pixagram keeps all three and sharpens the first two.
 
 **In the protocol.** Most operations draw on [Resource Credits](../04-tokens-and-economy/resource-credits.md), which recharge from stake.
 
-**Still incomplete.** Three operations keep a fee, each to deter abuse: opening an account, creating a proposal, and converting PIXA into PXS ([list](../21-reference/chain-parameters.md#figures-you-may-meet-elsewhere)).
+**Still incomplete.** Four operations carry a fee: opening an account, creating a proposal, converting PIXA into PXS and, since hardfork 31, minting an NFT ([list](../21-reference/chain-parameters.md#figures-you-may-meet-elsewhere)).
 
 ### 4. Promise less, and say what is true
 

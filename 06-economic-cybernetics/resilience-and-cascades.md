@@ -33,8 +33,9 @@ Conversions out of PXS create PIXA. Without a limit, converting every PXS after 
 
 | Case | PIXA created if every PXS outside the treasury converted |
 |---|---|
-| Today: 2,414.312 PXS outside the treasury, at today's median | about 125,100 PIXA, 0.12% of all PIXA |
-| If all 251,680.531 PXS were outside the treasury, at today's median | about 13.0 million PIXA, 13% of all PIXA |
+| On 2026-10-06: 2,414.312 PXS outside the treasury, at that day's median | about 125,100 PIXA, 0.12% of all PIXA |
+| On 2026-12-30: 30,283.078 PXS outside the treasury, at the median after the haircut | about 49.6 million PIXA, 43% of all PIXA |
+| If all 251,680.531 PXS had been outside the treasury on 2026-10-06, at that day's median | about 13.0 million PIXA, 13% of all PIXA |
 | At the haircut's limit, at any time | 3/7 of all PIXA |
 
 The limit applies to each hourly price. As conversions burn PXS and add PIXA, the next hour's limit relaxes. The haircut slows dilution and reduces its total; it does not end it.
@@ -58,10 +59,10 @@ The design draws a lesson from it: in a critical system you cannot prevent avala
 
 ## Where the slope is steep
 
-- **Leaving the placeholder.** Every distance to a threshold is still computed mostly from an assumed price. PIXA has traded on one market since 2026-10-15, and on 2026-11-03 the witnesses' market readings ranged from 31.731 to 70.792 PIXA per PXS against a median of 51.000. Once most scheduled witnesses read the market, the median moves to their middle feed within about two days, and the collateral ratio by the same factor ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
+- **Leaving the placeholder.** It has happened. On 2026-11-03 the median was 51.000 PIXA per PXS, a placeholder value. On 2026-12-30, at block 3,359,816, with most scheduled witnesses reading a market, it was 1,736.465, and the PXS outside the treasury had grown from 12,771 to 30,283. The collateral ratio fell from about 155 to about 2.2: printing was off, and the haircut applied. A further fall in PIXA's market value reaches the median within about two days ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
 - **The treasury's PXS.** 95.11% of all PXS sat outside the ratios on 2026-11-03. Paid out to proposals and held, all of it would bring the collateral ratio to about 7.6 at that day's median, within a factor of two of the print stop at 4. Under the limits of hardfork 32 that ratio already lies on the slope, where printing and proposal pay are cut.
 - **The allocations.** About 66.8% of all PIXA, on 2026-11-03, is stake that the two allocation accounts have still to distribute ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md)). How it reaches the market will shape PIXA's market value, and through it every ratio above.
-- **Correlated failure.** Until mid-October, one feed program, one placeholder and a small set of voters made the parts of the system fail together rather than independently. By 2026-11-03 the feeds came from several programs and countries, and 23 accounts voted for witnesses, but every market reading still reads one order book.
+- **Correlated failure.** Until mid-October, one feed program, one placeholder and a small set of voters made the parts of the system fail together rather than independently. By 2026-11-03 the feeds came from several programs and countries, and 23 accounts voted for witnesses, but every reading made with `bigmac-feed` still reads the same two markets and the same price file.
 
 ## The design's claim, assessed
 
@@ -71,7 +72,7 @@ The design notes say the supra is "engineered not to be un-shockable, but to be 
 |---|---|
 | No cliff: below the floor, the unit degrades continuously and reversibly | Holds for the conversion value: the haircut is linear in the collateral ratio and lifts when it recovers. It does not hold for a market price, which can gap. The print stop is a step, though a reversible one; from hardfork 32 it is a slope for author rewards and proposal pay, and still a step for conversions into PXS. |
 | No chain of promises for a failure to travel down | Holds: there is no issuer, no reserve and no redemption desk. |
-| Loose coupling through three separate entities | The entities are separate legal persons. On chain, the couplings that matter are still tight: one market for PIXA, placeholder feeds at the median, and 23 voting accounts on 2026-11-03. |
+| Loose coupling through three separate entities | The entities are separate legal persons. On chain, the couplings that matter are still tight: two thin markets for PIXA and one file of Big Mac prices behind every `bigmac-feed` reading, and 23 voting accounts on 2026-11-03. |
 | Failures stay gradual and local | Little tested. On 2026-12-16 printing was off and the haircut applied ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)); the limits of hardfork 32 have no history yet. Dilution is limited per hour, not in total. |
 
 ## Inherited → changed
@@ -81,7 +82,7 @@ The design notes say the supra is "engineered not to be un-shockable, but to be 
 | Below the threshold | the haircut, continuous since Steem's hardfork 14 | same |
 | Speed limit on conversions | none | from hardfork 32, a weekly share of each account's Pixa Power |
 | Observed under stress | Steem, 2019-11-13: conversions delivered about 70% of a dollar, and SBD closed at about 52% | 2026-12-16: printing off and the haircut applied, under the limits from before hardfork 32 |
-| Feed sources | many witnesses reading different exchanges | one market for PIXA, read by most witnesses since mid-October; the median still on the placeholder on 2026-11-03 |
+| Feed sources | many witnesses reading different exchanges | one market for PIXA from mid-October, two since `bigmac-feed` v1.5.0 (2026-12-14), both thin; the median left the placeholder by 2026-12-16 |
 
 ## Sources
 

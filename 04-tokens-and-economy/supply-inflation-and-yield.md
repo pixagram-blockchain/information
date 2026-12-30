@@ -12,7 +12,7 @@ The yearly rate depends only on the block number *h*:
 rate(h) = max( 9.78% − 0.01 percentage points × floor(h / 250,000) , 0.95% )
 ```
 
-- **Today:** 9.75%.
+- **On 2026-12-30:** 9.65% (block 3,359,844).
 - **Each year:** about 0.42 percentage points lower. A year holds about 42 steps of 250,000 blocks.
 - **The floor:** 0.95% from block 220,750,000, about 2047.
 
@@ -92,7 +92,7 @@ The multiples are relative to the supply at genesis. 85% of nominal issuance bec
 | Who | Receives | For |
 |---|---|---|
 | Authors | 60% of a post's payout, minus any beneficiaries | publishing work that others vote for |
-| Curators | 40% of a post's payout | voting early for work that others vote for later. A full vote counts from 2.5 Pixa Power since hardfork 30 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)). |
+| Curators | 40% of a post's payout | voting early for work that others vote for later. A full vote counts from about 1.67 Pixa Power since hardfork 31, and from 2.5 under hardfork 30 ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)). |
 | Witnesses | the witness share of issuance | producing blocks and publishing the price feed ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)) |
 | Proposal workers | pay from the DPF; from hardfork 32 less from a debt ratio of 10% and nothing from 15% | work that stakeholders vote to fund ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md)) |
 

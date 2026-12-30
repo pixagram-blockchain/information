@@ -43,7 +43,7 @@ flowchart TD
 
 The chain does not pay rshares directly. It first passes them through two curves:
 
-- **Authors: `convergent_linear`.** With Pixa's content constant of 2,500, this is linear for any vote large enough to count. Twice the votes means twice the reward.
+- **Authors, until hardfork 31: `convergent_linear`.** With Pixa's content constant of 2,500, this was linear for any vote large enough to count: twice the votes meant twice the reward. Since 2026-12-21 another curve applies ([from hardfork 31](#from-hardfork-31)).
 - **Curators: `convergent_square_root`.** A curator's weight is the growth in the square root of the post's total rshares that their vote caused. The first vote on a post therefore earns more than a later vote of the same size. On a post with two equal votes, the second earns between about a third and a half of what the first earns. The range comes from the chain's fast approximation of the square root. The intent is to reward discovery rather than piling on.
 
 ### From hardfork 31
@@ -69,7 +69,7 @@ The payout formula of step 3 is unchanged, and so is the curators' curve. What c
 
 ## Where it falls short today
 
-- **Small votes counted for nothing until hardfork 30.** Every vote loses a fixed dust deduction inherited from Hive, and on Pixa one VESTS stands for about 1,600 times more stake than on Hive, so until 2026-10-07 a vote moved rewards only from 2,500 effective Pixa Power, and 21 of the chain's 83 accounts could take part. Hardfork 30 divided the deduction by 1,000: a full vote now counts from 2.5 Pixa Power, and 75 of 100 accounts clear it on 2026-10-08 ([details](voting-and-curation.md#from-vote-to-rshares)). A post still pays nothing under 0.020 PXS, so the smallest accounts move rewards only together.
+- **Small votes counted for nothing until hardfork 30.** Every vote loses a fixed dust deduction inherited from Hive, and on Pixa one VESTS stands for about 1,600 times more stake than on Hive, so until 2026-10-07 a vote moved rewards only from 2,500 effective Pixa Power, and 21 of the chain's 83 accounts could take part. Hardfork 30 divided the deduction by 1,000: a full vote then counted from 2.5 Pixa Power, which 75 of 100 accounts cleared on 2026-10-08, and since hardfork 31 it counts from about 1.67 ([details](voting-and-curation.md#from-vote-to-rshares)). A post still pays nothing under 0.020 PXS, so the smallest accounts move rewards only together.
 - **Few voters, so few judges.** Because most stake sits in a handful of accounts, rewards reflect the judgement of very few people ([Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md)).
 - **Self-voting is allowed.** The chain does not stop anyone voting for their own posts. Downvotes and social pressure are the only checks. Since hardfork 31 a large holder who votes for its own post is paid about one and a half times its share of the votes, where it was paid once before; the ceiling is what keeps it there.
 - **Since hardfork 31, most posts are paid less.** The curve moves reward toward the most-voted posts by design. A vote on a post near the ceiling moves up to 3.3 times the reward of a vote on a post nobody has seen yet.
@@ -85,7 +85,7 @@ None of this is hidden. Each limit follows from rules listed on [Chain Parameter
 | Curves | linear since Hive's HF25 | convergent linear and convergent square root; from hardfork 31, capped quadratic for authors |
 | Reward for holding stake | 15% of issuance | none |
 | Recent-claims scale | sized for a busy chain | reset to this chain's scale by HF29 |
-| Smallest full vote that counts | about 1.6 HP on Hive | more than 2.5 Pixa Power since HF30; 2,500 before |
+| Smallest full vote that counts | about 1.6 HP on Hive | more than about 1.67 Pixa Power since HF31; 2.5 from HF30, 2,500 before |
 
 ## Sources
 

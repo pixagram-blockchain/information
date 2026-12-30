@@ -69,7 +69,7 @@ Turning PIXA into PXS. You lock twice the value in PIXA and receive the PXS at o
 The operation behind every post and reply. A post is a comment with no parent; a reply names its parent. On Pixagram, an artwork is a post whose body is a [data URI](#data-uri).
 
 ### Community
-A group of posts with its own moderators, run by [Hivemind](#hivemind). Its name is `portal-` followed by a digit from 1 to 3 and then 4 to 6 more digits, for example `portal-100001`.
+A group of posts with its own moderators, run by [Pixamind](#pixamind). Its name is `portal-` followed by a digit from 1 to 3 and then 4 to 6 more digits, for example `portal-100001`.
 
 ### Content constant
 A parameter of the reward curves, written *s*. Pixa sets it to 2,500, far below Hive's, to suit this chain's scale.
@@ -111,7 +111,7 @@ A vote that lowers a post's payout. Downvotes spend a separate pool of mana wort
 Delegated Proof of Stake: a consensus method in which stakeholders elect the block producers. On Pixa these producers are the [witnesses](#witness).
 
 ### Dust deduction
-A fixed number of rshares that every vote loses: 50,000 since hardfork 30, so that a full-strength vote counts from 2.5 Pixa Power. Until 2026-10-07 it was Hive's 50,000,000, which on Pixa, where a VESTS is worth about one PIXA, silenced every vote below 2,500 Pixa Power ([details](chain-parameters.md#voting-and-curation)).
+A fixed number of rshares that every vote loses: 50,000 since hardfork 30, so that a full-strength vote counts from about 1.67 Pixa Power (2.5 until hardfork 31). Until 2026-10-07 it was Hive's 50,000,000, which on Pixa, where a VESTS is worth about one PIXA, silenced every vote below 2,500 Pixa Power ([details](chain-parameters.md#voting-and-curation)).
 
 ### Fair value
 The value the price-feed software gives one PIXA on a market. From an order book: the average of the prices at which 1,000 PIXA could be sold into the bids and bought from the asks, held between the best bid and the best ask. From a pool: the average price of the day's trades when at least 1,000 PIXA traded, otherwise the ratio of the pool's reserves. Unlike the last trade, one small order cannot set it. With several markets, the software uses the median of their fair values ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#how-the-feed-values-pixa)).

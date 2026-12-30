@@ -1,6 +1,6 @@
 # Notifications
 
-> **Status: Live.** Described from the app's code of 2026-10-04 (commit `ca1d157`) and Hivemind at commit `5765e21`. Checked on `api.pixagram.com` on 2026-10-08.
+> **Status: Live.** Described from the app's code of 2026-10-04 (commit `ca1d157`) and Hivemind at commit `5765e21`. Since release 1.31.1 [Pixamind](../21-reference/glossary.md#pixamind) answers the same calls in Hivemind's place. Checked on `api.pixagram.com` on 2026-10-08.
 
 The bell in the app lists what other people did with your content: votes, replies, mentions, reblogs, follows and community actions. None of this is stored on the chain as a notification. Hivemind computes the list from the operations in the blocks, the app fetches it when you open the dialog, and the app remembers which ones you have read, on the device you read them on. This page says where each part lives, which events become notifications and which do not, and what to expect from the read state.
 
@@ -36,11 +36,12 @@ Hivemind writes one notification per qualifying event, for the account concerned
 | `subscribe` | Someone subscribed to a community | The community |
 | `pin_post`, `unpin_post`, `mute_post`, `unmute_post`, `flag_post` | Moderation on your post | The author, or the moderators |
 | `error` | Hivemind rejected a `custom_json` community operation you signed, with the reason ([Create a Community](../08-guides/create-a-community.md)) | The signer |
+| `nft_sold`, `nft_royalty`, `nft_transfer` | From Pixamind 1.1.0, written by the indexer with a score of 50: someone bought your copy of an NFT, a sale paid you a royalty, someone gave you a copy | The seller, the creator, the receiver |
 
 Hivemind gives each notification a **score** and `bridge.account_notifications` returns only those at or above `min_score`, which defaults to 25. The app does not pass `min_score`, so the default applies ([`bridge_api_account_notifications.sql:25-31`][minscore]):
 
 - A vote's score comes from its value: below 0.020 PXS it is -1 and the vote is **not listed**; from 0.020 PXS it is 25, from 0.100 PXS 50, and so on to 100 ([`notifications_view.sql:3-15`][votescore]). Since hardfork 30 small accounts' votes count, but most of them still fall under this line.
-- Every other type's score is the actor's reputation on Hivemind's 0 to 100 scale. Hivemind's reputation tracker does not run on the public nodes, so every actor scores 25 and every follow, reply, mention or community action is listed ([`massive_sync.sql:2401-2462`][repscore]; [Data Model](../11-protocol-reference/data-model.md#derived-paf-and-hivemind)).
+- The three NFT types have a fixed score of 50. Every other type's score is the actor's reputation on Hivemind's 0 to 100 scale. Hivemind's reputation tracker does not run on the public nodes, so every actor scores 25 and every follow, reply, mention or community action is listed ([`massive_sync.sql:2401-2462`][repscore]; [Data Model](../11-protocol-reference/data-model.md#derived-paf-and-hivemind)).
 
 **Not notifications**, because Hivemind does not generate them: transfers and other wallet events, power-ups and power-downs, delegations, proposal votes and payments, witness votes, reward payouts. The wallet's *History* tab is where those appear ([Wallet Basics](../08-guides/wallet-basics.md#history-and-taxes)), read from `condenser_api.get_account_history`.
 

@@ -1,6 +1,6 @@
 # Voting and Curation
 
-> **Status: Live.** Since hardfork 30 (2026-10-07) a full vote counts from 2.5 Pixa Power. The figures were read at block 977,074 on 2026-10-08 and move with the reward fund. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), raised the cost of a full vote to 3% and slowed the recharge. The tables of rshares and rewards further down were computed before it, with votes of 2%.
+> **Status: Live.** Since hardfork 31 (2026-12-21) a full vote counts from about 1.67 Pixa Power; from hardfork 30 (2026-10-07) until then it was 2.5. The figures were read at block 977,074 on 2026-10-08 and move with the reward fund. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), raised the cost of a full vote to 3% and slowed the recharge. The tables of rshares and rewards further down were computed before it, with votes of 2%.
 
 A vote on Pixa does two things. It tells the chain where part of each day's rewards should go, and it earns the voter a share of the rewards of posts they find early. This page explains what a vote costs and what it is worth, and what hardfork 30 changed for small accounts.
 
@@ -43,9 +43,9 @@ The result is never below zero. In the last 12 hours before payout it is scaled 
 
 Every vote loses a fixed number of rshares, so that the smallest votes count for nothing. Until 2026-10-07 the deduction was Hive's, 50,000,000. On Hive one Hive Power is worth about 1,608 VESTS; on Pixa one Pixa Power is worth about one VESTS, so the same deduction was about 1,600 times heavier here: a full-strength vote, which spends 2% of the voter's stake as raw VESTS, produced rshares only above **2,500 Pixa Power**, and in the chain's first month only 21 accounts could move a reward.
 
-Hardfork 30 divided the deduction by 1,000. A full-strength vote now counts from **2.5 Pixa Power**, about Hive's threshold in PIXA terms, and 75 of the chain's 100 accounts clear it on 2026-10-08 (`condenser_api.get_accounts`). Resource Credits, not the threshold, limit vote spam.
+Hardfork 30 divided the deduction by 1,000. A full-strength vote then counted from **2.5 Pixa Power**, about Hive's threshold in PIXA terms, and 75 of the chain's 100 accounts cleared it on 2026-10-08 (`condenser_api.get_accounts`). Since hardfork 31 a full vote spends 3% of the bar instead of 2%, so it counts from about **1.67 Pixa Power**. Resource Credits, not the threshold, limit vote spam.
 
-| Effective Pixa Power | rshares of a full vote, since HF30 | Before HF30 |
+| Effective Pixa Power | rshares of a full vote under HF30, at 2% of the bar | Before HF30 |
 |---|---|---|
 | 2.5 | 0 | 0 |
 | 50 | 950,000 | 0 |
@@ -70,7 +70,7 @@ Assume one full-strength vote on a post with no other votes, cast in its first 2
 | 100,000 | 104 PIXA (2.01 PXS) | 0.60 PXS + 31.2 Pixa Power | 41.7 Pixa Power |
 | 1,000,000 | 1,040 PIXA (20.1 PXS) | 6.02 PXS + 312 Pixa Power | 416 Pixa Power |
 
-A single vote must come from about 1,000 Pixa Power to lift a post over the 0.020 PXS minimum payout on its own; smaller votes add up, so several together can. These figures change daily as the reward fund grows and older claims decay.
+On 2026-10-08 a single vote had to come from about 1,000 Pixa Power to lift a post over the 0.020 PXS minimum payout on its own. On 2026-12-30, after hardfork 31 and at about 1,639 PIXA per PXS, it took about 45,000. Smaller votes add up, so several together can. These figures change daily with the reward fund, the votes on other posts and the price feed.
 
 PXS promises no price. The PXS amounts above use the median feed of 2026-10-08, 51.833 PIXA per PXS, which is a placeholder ([why](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). Since hardfork 30 the author also receives the few thousandths of a PIXA that did not fit into a whole 0.001 PXS.
 
@@ -114,7 +114,7 @@ Votes are accepted right up to payout. In the last 12 hours, though, each vote's
 | Recharge | 5 days | 6 days 16 hours since hardfork 31 |
 | Curation share | 50% | 40% |
 | Curation curve | linear since Hive's HF25 | square-root shaped (convergent) |
-| Smallest full vote that counts | about 1.6 HP on Hive | more than 2.5 Pixa Power since HF30; 2,500 before |
+| Smallest full vote that counts | about 1.6 HP on Hive | more than about 1.67 Pixa Power since HF31; 2.5 from HF30, 2,500 before |
 | Late-vote damping | last 12 hours | same |
 
 ## Sources
