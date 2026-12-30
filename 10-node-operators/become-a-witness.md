@@ -362,16 +362,17 @@ Until your registration in step 4 is in a block, every publish fails with an err
 Hardfork 32 is set for 2026-12-31 12:00 UTC. It starts then if at least 17 of the 21 scheduled witnesses run 1.32.1, and otherwise as soon as the seventeenth does ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). A node on 1.31.1 stops at the hardfork, and from then on the network refuses blocks signed by a witness on an older version. Until it starts, a 1.32.1 node follows the old rules, so upgrade now and don't wait for the day. You can go back to 1.31.1, also with one replay, until the hardfork, and not after it.
 
 ```bash
-git pull                                   # pixarex/pixacore:1.32.1
-grep image: docker-compose.yml             # must show 1.32.1. If it does not, stop here
-docker compose pull pixacore               # the old node keeps producing while the image downloads
-docker compose stop pixacore
-HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore
+git pull &&                                # pixarex/pixacore:1.32.1
+grep 'pixarex/pixacore:1.32.1' docker-compose.yml &&   # shows the new image, or it ends here
+docker compose pull pixacore &&            # the old node keeps producing while the image downloads
+docker compose stop pixacore &&
+HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore &&
 docker compose up -d                       # the node and the price feed
 ```
 
-- **Do it right after one of your blocks.** The replay reads the block log on your own disk. For 3.3 million blocks it took one minute on a server with 4 cores, and up to three on a busy one, so a witness misses one to three blocks.
-- **If the pull fails, stop there.** The old node is still producing and nothing has changed.
+- **Do it right after one of your blocks,** and run `git pull && docker compose pull pixacore` beforehand, so that the download is done by then. The replay reads the block log on your own disk. For 3.3 million blocks it took one minute on a server with 4 cores, and up to three on a busy one, so a witness misses one to three blocks.
+- **Paste it as one block.** With `&&` a line runs only if the one before it worked. So if the image can't be downloaded, the old node keeps producing and nothing has changed. Try again later.
+- **If your node is stopped and the new image can't be downloaded,** this starts the old one again, without a replay, as long as 1.32.1 has never run on your data: `sed -i 's#pixarex/pixacore:1.32.1#pixarex/pixacore:1.31.1#' docker-compose.yml && docker compose up -d`. Before the next try, `git checkout docker-compose.yml` takes that change back.
 - **If `git pull` refuses, or the tag is not 1.32.1,** look at `git diff docker-compose.yml`. If only the tag of the `pixacore` image is changed, run `git checkout docker-compose.yml` and pull again. Move any other change, such as settings of the price feed, to `docker-compose.override.yml` first.
 - **Don't leave out the replay.** The new node refuses the state file of 1.31.1 and stops with ``Inconsistency occurs. A new index is created, but other indexes are found in `shared_memory_file` file. A replay is needed.`` If you see this, run the last three lines above, from `docker compose stop pixacore` on.
 - **Your files stay where they are:** `config.ini` with the signing key, `.env` and the block log are not touched.
