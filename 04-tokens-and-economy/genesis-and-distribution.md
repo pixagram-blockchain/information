@@ -1,6 +1,6 @@
 # Genesis and Distribution
 
-> **Status: Live.** Balances and transfers were read at block 895,415 on 2026-10-05. The distribution commitments on this page are the operator's; the protocol does not enforce them.
+> **Status: Live.** Balances and transfers were read at block 895,415 on 2026-10-05, and the stake table and the power-down of `pixa` again on 2026-12-30. The distribution commitments on this page are the operator's; the protocol does not enforce them.
 
 The Pixa chain inherited no balances from Steem or Hive. Its genesis created all of its stake in two accounts that can do little except hand it out, plus a seeded community fund. This page describes what genesis created, the rules on those accounts, what has been handed out so far, and how to follow the rest.
 
@@ -44,19 +44,19 @@ No other transfer had left either account by 2026-10-05.
 | `pixa.rex` | 59,500,000 VESTS | 79.3% |
 | `pixa.team` | 8,490,000 VESTS | 34.0% |
 
-**From stake to liquid PIXA.** `pixa` began powering down all 15,000,000 VESTS on the day it received them. It receives 1,153,846.154 VESTS as PIXA every week for 13 weeks, ending about 2026-12-05. By 2026-10-05, four instalments had been paid.
+**From stake to liquid PIXA.** `pixa` began powering down all 15,000,000 VESTS on the day it received them. Four weekly instalments of 1,153,846.154 VESTS were paid as PIXA. On 2026-10-09 `pixa` cancelled the rest. On 2026-12-29 it began a new power-down of 7,788,461.538 VESTS: 599,112.426 VESTS a week for 13 weeks, the first on 2027-01-05.
 
 ## Where the stake is now
 
-| Holder | VESTS | Share of all stake |
-|---|---|---|
-| `pixa.rex` and `pixa.team`, which cannot vote | 67,990,000.000 | 72.31% |
-| `pixa`, powering down | 10,384,615.385 | 11.04% |
-| The eight other accounts that received allocations | 15,342,918.468 | 16.32% |
-| Every other account | 310,257.032 | 0.33% |
-| **Total** | **94,027,790.885** | **100%** |
+| Holder | VESTS on 2026-10-05 | Share of all stake | VESTS on 2026-12-30 | Share of all stake |
+|---|---|---|---|---|
+| `pixa.rex` and `pixa.team`, which cannot vote | 67,990,000.000 | 72.31% | 62,403,333.089 | 59.02% |
+| `pixa`, powering down | 10,384,615.385 | 11.04% | 10,384,615.385 | 9.82% |
+| The other accounts that received allocations | 15,342,918.468 | 16.32% | 19,144,328.699 | 18.11% |
+| Every other account | 310,257.032 | 0.33% | 13,804,109.718 | 13.06% |
+| **Total** | **94,027,790.885** | **100%** | **105,736,386.891** | **100%** |
 
-After one month, nearly all stake is still allocation stake or stake that came from it. The 0.33% is what other accounts have earned or been given: witness pay, author and curation rewards, and PIXA they received and powered up. What this means for votes is set out in [Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md).
+On 2026-12-30, after almost four months, about 87% of all stake sits in the allocation accounts or with accounts that received stake from them. The other 13% is what all other accounts have earned, been given or powered up: witness pay, author and curation rewards, and PIXA they received. What this means for votes is set out in [Decentralization and Safeguards](../07-governance/decentralization-and-safeguards.md).
 
 ## What the operator has committed to
 
@@ -100,5 +100,5 @@ In `get_accounts`, `vesting_withdraw_rate` is the weekly instalment, `to_withdra
   - genesis balances: [database_init.cpp:386-421](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database_init.cpp#L386-L421)
   - the restriction: [database.cpp:2762-2810](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/database.cpp#L2762-L2810)
   - VESTS transfers and their 30-day wait: [hive_evaluator_transfer.cpp:287-341](https://github.com/pixagram-blockchain/pixacore/blob/48f75a28840c24e5a5b42ccb4f94dc8668ecb443/libraries/chain/hive_evaluator_transfer.cpp#L287-L341)
-- **Live chain**: the account histories of `pixa.rex` and `pixa.team`, and `condenser_api.get_accounts` for all 83 accounts at block 895,415.
+- **Live chain**: the account histories of `pixa.rex` and `pixa.team`, and `condenser_api.get_accounts` for all 83 accounts at block 895,415, and for all accounts again on 2026-12-30.
 - **Commitments**: stated by the operator; see [System Accounts](../21-reference/system-accounts.md#what-each-allocation-is-for).

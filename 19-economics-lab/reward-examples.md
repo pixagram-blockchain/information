@@ -51,7 +51,7 @@ claim = r                               while c is 0
 claim = r × min(r + 3c ÷ 10, c) ÷ c     otherwise
 ```
 
-A post far below the ceiling claims about 30% of its rshares, a post at 70% of the ceiling or above claims all of them, and the payout is still claim × reward balance ÷ recent claims. The ceiling moves every block, so an example needs a value read on the day: `condenser_api.get_reward_fund ["post"]` returns it as `author_reward_ceiling`, and `"0"` before the hardfork. No example is worked here yet, because no post has been paid under the rule.
+A post far below the ceiling claims about 30% of its rshares, a post at 70% of the ceiling or above claims all of them, and the payout is still claim × reward balance ÷ recent claims. The ceiling moves every block, so an example needs a value read on the day: `condenser_api.get_reward_fund ["post"]` returns it as `author_reward_ceiling`, and `"0"` before the hardfork. No example is worked here yet. Posts have been paid under the rule since block 3,107,585 (2026-12-21 12:00:06 UTC).
 
 ## Example 1: one full vote from 10,000 Pixa Power
 
@@ -66,7 +66,7 @@ An account with E = 10,000 Pixa Power (10,000,000,000 VESTS units), full mana, v
 | 0.25% | 500,000 | 450,000 | 0 |
 | 0.01% | 20,000 | 0 | 0 |
 
-**The threshold.** A vote produces rshares when its mana exceeds 50,000, which for a full vote means more than 2.5 Pixa Power: E = 2.500000 VESTS gives 0, E = 2.500001 VESTS gives 1. Before hardfork 30 the deduction was 50,000,000 and the line was 2,500 Pixa Power: a 100-Pixa-Power account's full vote spent 2,000,000 mana and produced nothing; today it produces 1,950,000 rshares ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+**The threshold.** A vote produces rshares when its mana exceeds 50,000, which for a full vote means more than 2.5 Pixa Power under hardfork 30, and more than about 1.67 since hardfork 31. Under hardfork 30: E = 2.500000 VESTS gives 0, E = 2.500001 VESTS gives 1. Before hardfork 30 the deduction was 50,000,000 and the line was 2,500 Pixa Power: a 100-Pixa-Power account's full vote spent 2,000,000 mana and produced nothing; under hardfork 30 it produced 1,950,000 rshares, and since hardfork 31 it produces 2,950,000 ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 **(b) to (d) Payout**, with the fund as read on 2026-10-08: `reward_balance` 517,193.258 PIXA, `recent_claims` 9,930,574,867,540, median feed 1.000 PXS = 51.833 PIXA (a placeholder; PXS promises no price).
 
@@ -79,7 +79,7 @@ payout = floor(517,193,258 × 199,945,000 / (9,930,574,867,540 + 199,945,000)) =
 
 The same vote at 30% gives 59,950,000 rshares and 3.121 PIXA (0.060 PXS). Before hardfork 30 it gave 10,000,000 rshares and 0.520 PIXA, below the minimum, so nothing.
 
-**What a lone full vote is worth today**, with the same fund, for other stakes:
+**What a lone full vote was worth on 2026-10-08**, under the rules of hardfork 30 and with the same fund, for other stakes:
 
 | Voter's Pixa Power | rshares | Payout | Author | Curator |
 |---|---|---|---|---|
@@ -91,7 +91,7 @@ The same vote at 30% gives 59,950,000 rshares and 3.121 PIXA (0.060 PXS). Before
 | 100,000 | 1,999,950,000 | 104.137 PIXA (2.009 PXS) | 0.602 PXS + 31.242 Pixa Power | 41.654 Pixa Power |
 | 1,000,000 | 19,999,950,000 | 1,039.521 PIXA (20.055 PXS) | 6.016 PXS + 311.857 Pixa Power | 415.808 Pixa Power |
 
-In each row the author also receives the few thousandths of a PIXA that did not fit into a whole 0.001 PXS. The smallest lone full vote that clears the 0.020 PXS minimum today comes from about 998.3 Pixa Power (19,916,369 rshares, 1.037 PIXA). A smaller vote is not wasted: its rshares add to the post's total. Eleven full votes from 100-Pixa-Power accounts make 21,450,000 rshares and pay 1.116 PIXA (0.021 PXS), and the eleven share the curation; ten make 19,500,000 and fall just under the line, because each vote loses its own 50,000. Before hardfork 30 any number of such votes produced nothing.
+In each row the author also receives the few thousandths of a PIXA that did not fit into a whole 0.001 PXS. The smallest lone full vote that cleared the 0.020 PXS minimum with that fund came from about 998.3 Pixa Power (19,916,369 rshares, 1.037 PIXA). A smaller vote is not wasted: its rshares add to the post's total. Eleven full votes from 100-Pixa-Power accounts make 21,450,000 rshares and pay 1.116 PIXA (0.021 PXS), and the eleven share the curation; ten make 19,500,000 and fall just under the line, because each vote loses its own 50,000. Before hardfork 30 any number of such votes produced nothing.
 
 **Live checks.** The account `wang`, with 50 VESTS of received delegation, voted 100% after hardfork 30; the chain's `effective_comment_vote` recorded 950,000 rshares, as the table says. And the first payouts after hardfork 30 show the conversion remainder: `@saitam/far-away-staying-awake-1790785626144`, paid in block 954,672, received 16.814 PXS, 0.033 PIXA and 871.553993 VESTS. The liquid half was 871,554 units: `floor(871,554 × 1,000 / 51,833) = 16,814` PXS units, `871,554 − ceil(16,814 × 51,833 / 1,000) = 33` units of PIXA. Before hardfork 30 those 33 units were burned and `hive_payout` was always 0 while the print rate was 100%.
 

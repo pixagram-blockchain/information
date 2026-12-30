@@ -2,13 +2,13 @@
 
 > **Status: Live.** 12 communities existed on 2026-10-05. Checked against the indexer at commit `5765e21` and the app at commit `ca1d157`.
 
-A community is a shared space with its own name, rules and moderators. Members publish blog posts there and discuss them. Communities are not part of consensus. They are run by Hivemind, the social indexer behind the public API, which reads community actions from the chain and applies the community's rules when it serves posts.
+A community is a shared space with its own name, rules and moderators. Members publish blog posts there and discuss them. Communities are not part of consensus. They are run by Pixamind, the social indexer behind the public API (Hivemind up to release 1.30.1), which reads community actions from the chain and applies the community's rules when it serves posts.
 
 ## What a community is
 
 **A community is an ordinary account** whose name follows a fixed pattern: `portal-`, then a digit for its initial type, then four to six more digits, for example `portal-156480`. Numbered names prevent squatting, and several communities may share a title. Like any account, a community can hold tokens and sign operations; its keys belong to whoever created it.
 
-Posts join a community by naming it as their category. Every action in a community is a `custom_json` operation with the id `community`, signed with a posting key. Hivemind reads these operations and keeps each community's state.
+Posts join a community by naming it as their category. Every action in a community is a `custom_json` operation with the id `community`, signed with a posting key. Pixamind reads these operations and keeps each community's state.
 
 ## Types
 
@@ -39,9 +39,9 @@ Moderators act on the community's own feed, not on the chain:
 
 - **Muting a post** marks it as muted. The Pixagram app shows muted blog posts dimmed until you hover over them. The post remains on chain and in its author's profile.
 - **Pinning a post** keeps it at the top of the community's feed.
-- **Flagging** lets any non-muted user alert the moderators to a post. Hivemind supports flags, but the app cannot send them yet.
+- **Flagging** lets any non-muted user alert the moderators to a post. The indexer supports flags, but the app cannot send them yet.
 
-Every mute, unmute and flag must carry a note of 1 to 120 characters. Muting a user, and member titles, exist in Hivemind but are not yet offered by the app. See [Censorship Resilience and Moderation](censorship-resilience-and-moderation.md) for how this fits with what the chain itself guarantees.
+Every mute, unmute and flag must carry a note of 1 to 120 characters. Muting a user, and member titles, exist in the indexer but are not yet offered by the app. See [Censorship Resilience and Moderation](censorship-resilience-and-moderation.md) for how this fits with what the chain itself guarantees.
 
 ## Settings and their limits
 
@@ -58,7 +58,7 @@ An update with an unknown setting or an untrimmed string is rejected in full.
 
 ## Creating a community
 
-The app's profile page has a button to create a community. It:
+The app's Portals page has a button to create a community, and so does your profile on a computer. The app then:
 
 1. Asks for the type, title, description and language, and generates a name of the form `portal-<type><5 digits>`.
 2. Generates a new 24-word recovery phrase for the community account and offers it as a PDF. **Whoever holds this PDF controls the community account.**
@@ -66,7 +66,7 @@ The app's profile page has a button to create a community. It:
 4. Optionally lends the new account Pixa Power: 50 by default, so it has Resource Credits.
 5. Makes you an admin, subscribes you, and publishes the community's settings.
 
-In the app, changing the settings later needs the community account's own keys, which is why the PDF matters. Step by step: [Create a Community](../08-guides/create-a-community.md). Hivemind itself accepts new settings, including a new type, from any admin.
+In the app, changing the settings later needs the community account's own keys, which is why the PDF matters. Step by step: [Create a Community](../08-guides/create-a-community.md). The indexer itself accepts new settings, including a new type, from any admin.
 
 ## Rewards
 
@@ -74,7 +74,7 @@ Communities earn nothing by default. Posts in a community pay their authors and 
 
 ## The communities today
 
-On 2026-10-05 there were 12 communities:
+On 2026-12-30 there were 34 communities. On 2026-10-05 there were these 12:
 
 - **Nine official portals:** Proposals (`portal-156480`), Governance, Development, Security, Risks, Legal, Marketing, Discussions and Bugs.
 - **Three created by other accounts:** MES Science, Human's Rights and Pixagram R&D.
@@ -94,7 +94,7 @@ The app has proposals to the [Decentralized Pixa Fund](../07-governance/decentra
 |---|---|---|
 | Name pattern | `hive-` + digits | `portal-` + digits |
 | Types, roles, operations, limits | as above | unchanged |
-| Indexer | Hivemind | Hivemind, with configurable token names |
+| Indexer | Hivemind | Pixamind, a fork of Hivemind, since release 1.31.1; before it Hivemind, with configurable token names |
 
 ## Sources
 

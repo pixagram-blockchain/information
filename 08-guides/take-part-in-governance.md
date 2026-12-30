@@ -1,6 +1,6 @@
 # Take Part in Governance
 
-> **Status: Live.** Votes for witnesses and for fund proposals are weighted by Pixa Power. Described from the app's code of 2026-10-04. Last checked 2026-10-06.
+> **Status: Live.** Votes for witnesses and for fund proposals are weighted by Pixa Power. Described from the app's code of 2026-10-04, and the tabs from the code of 2026-12-30. Last checked 2026-10-06, the tabs on 2026-12-30.
 
 Stakeholders elect the witnesses who produce blocks, and decide which proposals the Decentralized Pixa Fund pays. This guide shows how to vote for both in the app, how to name a proxy and how to submit a proposal. How the votes are counted is on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md) and [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md).
 
@@ -14,7 +14,7 @@ Stakeholders elect the witnesses who produce blocks, and decide which proposals 
 
 Click **Governance** in the toolbar. On a small screen, it is in the ⋮ menu. Governance opens on the proposals.
 
-Its four tabs are icons: **Viability Management**, **Attributes**, **Methods** and **Disruptions**. Viability Management has three sections, also icons: the proposals, the witness vote and the tokenomics. Each has its own address, and the part from `+` on works after the address of any page but the home page:
+Its six tabs are icons: **Viability Management**, **Attributes**, **Methods**, **Metrics**, **Control Tower** and **Disruptions**. Viability Management has three sections, also icons: the proposals, the witness vote and the tokenomics. Each has its own address, and the part from `+` on works after the address of any page but the home page:
 
 | Section | Address |
 |---|---|
@@ -23,6 +23,8 @@ Its four tabs are icons: **Viability Management**, **Attributes**, **Methods** a
 | Tokenomics | [pixagram.com/created/+governance-viability-tokenomics](https://pixagram.com/created/+governance-viability-tokenomics) |
 | Attributes | [pixagram.com/created/+governance-attributes](https://pixagram.com/created/+governance-attributes) |
 | Methods | [pixagram.com/created/+governance-methods](https://pixagram.com/created/+governance-methods) |
+| Metrics | [pixagram.com/created/+governance-metrics](https://pixagram.com/created/+governance-metrics) |
+| Control Tower | [pixagram.com/created/+governance-tower](https://pixagram.com/created/+governance-tower) |
 | Disruptions | [pixagram.com/created/+governance-disruptions](https://pixagram.com/created/+governance-disruptions) |
 
 ## Vote for witnesses
@@ -32,7 +34,7 @@ Its four tabs are icons: **Viability Management**, **Attributes**, **Methods** a
 3. Tick the box in the **Voted** column to vote for a witness. Untick it to withdraw your vote.
 4. To vote for a witness that is not in the table, type its name under "@username" and click **Vote For Account**.
 
-From hardfork 32 the witnesses also decide which accounts are restricted, so it is worth reading whom each of them lists. You can vote for up to 30 witnesses, and each vote carries your full weight. If a box flips back, the vote did not go through: check that you have not named a proxy, then try again. The app cannot withdraw a vote for a witness that is not in the table; any Hive-compatible library can ([how to vote](../07-governance/witnesses-and-dpos.md#how-to-vote)).
+From hardfork 32 the witnesses also decide which accounts are restricted, so it is worth reading whom each of them lists. The app does not show the lists of other witnesses; `database_api.list_witness_blacklist` returns them on a node that runs release 1.32.1 ([JSON-RPC Surface](../12-api-reference/json-rpc.md#from-release-132)). You can vote for up to 30 witnesses, and each vote carries your full weight. If a box flips back, the vote did not go through: check that you have not named a proxy, then try again. The app cannot withdraw a vote for a witness that is not in the table; any Hive-compatible library can ([how to vote](../07-governance/witnesses-and-dpos.md#how-to-vote)).
 
 ## Name a proxy
 
@@ -53,6 +55,8 @@ The app does not show your current proxy and cannot remove it. To remove it, bro
 The fund pays proposals in order of their votes, as far as its daily budget goes, and pays nothing to a proposal with fewer votes than the return proposal ([how it pays](../07-governance/decentralized-pixa-fund.md#how-it-pays)). From [hardfork 32](../07-governance/hardfork-32.md#new-pxs-end-sooner) it pays less while the chain's debt ratio is above 10%, and nothing from 15%. A vote for the return proposal raises that bar for all of them. The app's "Paid Out" and "Remaining" figures are estimates from the dates and the daily pay, not payments read from the chain.
 
 ## Submit a proposal
+
+**Before you pay the fee:** from hardfork 32, set for 2026-12-31, the fund pays nothing while the chain's debt ratio is 15% or more. On 2026-12-30 it was about 30% ([Hardfork 32](../07-governance/hardfork-32.md#new-pxs-end-sooner)).
 
 A proposal asks the fund for a daily amount of PXS between two dates. In the app, it is a post in the Proposals portal and a request on the chain, made one after the other.
 
@@ -79,6 +83,8 @@ The **Disruptions** tab lists the official portals: Proposals, Discussion, Gover
 - **Tokenomics** shows the token generation event and the allocation ledger, checked against live balances ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md)).
 - **Attributes** shows the chain's status, network figures and the latest blocks.
 - **Methods** lists guides, as PDFs and videos.
+- **Metrics** shows figures on activity, the economy, the network and the chain.
+- **Control Tower** shows the state of the network, its witnesses, goals and funds on one page.
 
 ## Sources
 

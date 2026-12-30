@@ -1,19 +1,19 @@
 # Create a Community
 
-> **Status: Live.** Creating a community costs the account creation fee, 20.000 PIXA on 2026-10-05, which is burned. Described from the app's code of 2026-10-04. Last checked 2026-10-06.
+> **Status: Live.** Creating a community costs the account creation fee, 20.000 PIXA on 2026-10-05, which is burned. Described from the app's code of 2026-10-04, and where to start from the code of 2026-12-30. Last checked 2026-10-06, that part on 2026-12-30.
 
 A community, which the app calls a portal, is an account of its own, with a feed, rules and a team. This guide creates one, sets it up and runs it. How communities work on the chain is on [Communities](../02-social-layer/communities.md).
 
 ## Before you start
 
-- **A computer.** The button that creates a portal, and the one that adds team members, appear only in the app's desktop layout.
+- **A computer, to add team members.** That button appears only in the app's desktop layout. A portal can be created on a phone too.
 - **PIXA for the fee.** It is the chain's account creation fee, paid from your PIXA and burned: 20.000 PIXA on 2026-10-05 (`condenser_api.get_chain_properties`). The app shows the current fee before you create.
 - **Pixa Power to lend, if you have some.** The app lends the new portal 50 Pixa Power by default, so that it has Resource Credits. You can lend less, or none.
 - **A safe place for a second PDF,** with the portal's own keys.
 
 ## 1. Start
 
-Open your profile. In your list of portals, click **Create new portal**.
+Click **Portals** in the toolbar, or in the ⋮ menu on a small screen, then the create button beside the search box (**Create portal**, or **Create** on a small screen). On a computer, your profile has the same button, **Create new portal**, in your list of portals.
 
 ## 2. Describe the portal
 

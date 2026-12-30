@@ -1,6 +1,6 @@
 # Feed and Discovery
 
-> **Status: Live.** Described from the app's code of 2026-10-04 (commit `ca1d157`), Hivemind at commit `5765e21` and the public nodes on 2026-10-08. One tab, *Promoted*, is always empty today.
+> **Status: Live.** Described from the app's code of 2026-10-04 (commit `ca1d157`), Hivemind at commit `5765e21` and the public nodes on 2026-10-08. Since release 1.31.1 [Pixamind](../21-reference/glossary.md#pixamind) answers the same calls in Hivemind's place. One tab, *Promoted*, was empty on 2026-12-30, because no post awaiting its payout had been promoted.
 
 The home page of pixagram.com is a wall of artworks in one of four orders, with a personal feed for people who follow others and a page for each community. This page says where each list comes from, how it is ranked, how far back it goes, and what never appears in it. For each behaviour it says whether the rule is the chain's, the indexer's or the app's, because the answer decides who can change it.
 
@@ -24,11 +24,11 @@ The home page has four tabs. On a phone they are icons; on a computer each has i
 | **Newer** | `/created`, the default | `created` via `condenser_api.get_discussions_by_created`, falling back to `bridge.get_ranked_posts` | Creation time, newest first | Indexer |
 | **Hottest** | `/hot` | `hot` | Hivemind's hot score ([below](#how-hot-and-trending-are-ranked)) | Indexer |
 | **Trending** | `/trending` | `trending` | Hivemind's trending score | Indexer |
-| **Promoted** | `/promoted` | `promoted` | **Nothing.** This Hivemind has no `promoted` sort; the call fails and the app shows an empty wall. The first-visit tour still says the tab shows "boosted posts". | App defect |
+| **Promoted** | `/promoted` | `promoted` | The PXS burned for a post, highest total first, until the post pays out: PXS sent to `null` with the memo `@author/permlink`. Pixamind counts them from release 1.31.1; Hivemind had no such sort. On 2026-12-30 the list was empty. | Indexer |
 
 A tag narrows any sort: `/trending/pixelart` asks for `tag: "pixelart"`. Hivemind matches the post's tags from `json_metadata` and its category ([`Feed.js:167-168, 469-528`][feed-src]).
 
-The app does not expose Hivemind's other sorts, `payout`, `payout_comments` and `muted`, and nothing on Pixa pays to promote a post: Steem's promotion by burning SBD was dropped by Hive before Pixa forked it ([From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md)).
+The app does not expose Hivemind's other sorts, `payout`, `payout_comments` and `muted`, and promotion works as it did on Steem: PXS sent to `null` with the memo `@author/permlink` are burned and count for that post. Hive had dropped this before Pixa forked it ([From STEEM to HIVE to PIXA](../01-start-here/from-steem-to-hive-to-pixa.md)); API nodes count it again since release 1.31.1.
 
 ## How hot and trending are ranked
 
@@ -45,7 +45,7 @@ What follows from the formula:
 - **Votes count logarithmically, time linearly.** Ten times the rshares add 1 to the score; in *hot*, 10,000 seconds of age (2.8 hours) also add 1, so a post two days newer outranks one with 100 times its votes. In *trending*, 1 point is 240,000 seconds (2.8 days), so votes matter more and a post stays near the top for about a week.
 - **A post leaves both lists when it pays out**, 7 days after publication: Hivemind sets its scores to zero then. Comments never have a score.
 - **A vote is worth its rshares, so the chain's rules decide the input**: stake, voting mana, and since hardfork 30 the 50,000-rshares dust threshold ([Voting and Curation](../02-social-layer/voting-and-curation.md)). Hivemind only orders.
-- **Hivemind scales old votes.** For votes in blocks before 905,693 it multiplies the chain's rshares by one million, an inherited rule from Steem's early chain; for later votes it keeps the chain's value ([Differences from Hive](../09-developers/differences-from-hive.md#hivemind)). The chain crossed that block on 2026-10-05, so until the posts voted before then pay out, around 2026-10-12, Trending is dominated by them: a vote before the boundary counts a million times a vote after it. This is an indexer artefact, not a rule, and it ends by itself.
+- **Hivemind scaled old votes.** Up to release 1.30.1 it multiplied the chain's rshares by one million for votes in blocks before 905,693, an inherited rule from Steem's early chain; for later votes it kept the chain's value ([Differences from Hive](../09-developers/differences-from-hive.md#hivemind)). The chain crossed that block on 2026-10-05, and the posts voted before then had paid out by about 2026-10-12. Until then Trending was dominated by them: a vote before the boundary counted a million times a vote after it. Pixamind, the indexer since release 1.31.1, does not scale votes.
 
 The scores are not shown to users and no API returns them directly; `bridge.get_ranked_posts` returns the posts in score order.
 
@@ -112,15 +112,15 @@ Nothing hides a post from someone who reads the chain directly ([Censorship Resi
 | Order of the Newer, Hottest and Trending lists | | yes | |
 | Follows, feeds, communities, muting | | yes | |
 | Twenty posts per page | | yes, the limit | yes, the page size |
-| Four tabs, two of them empty | | | yes |
+| Which tabs exist: four on the home page, four on a community page, where `votes` is always empty | | | yes |
 | NSFW and deleted filtering | | | yes |
 
 ## Inherited → changed
 
 | | Hive front ends | Pixagram |
 |---|---|---|
-| Sorts offered | trending, hot, created, payout, promoted, muted | created, hot, trending; promoted and the community `votes` tab are empty |
-| Promotion | a burn of HBD once bought a place in *promoted*; removed | none |
+| Sorts offered | trending, hot, created, payout, promoted, muted | created, hot, trending, promoted; the community `votes` tab is empty |
+| Promotion | a burn of HBD once bought a place in *promoted*; removed | a burn of PXS, counted by the indexer from release 1.31.1 |
 | Results per page | up to 100 | 20 |
 | Mute lists | followed through `observer` | not sent |
 | Community names | `hive-` and digits | `portal-` and digits |

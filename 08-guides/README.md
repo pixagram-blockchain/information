@@ -1,6 +1,6 @@
 # Guides
 
-Step-by-step guides to using Pixagram at pixagram.com. They describe the app as its code stood on 2026-10-04 and quote its English labels.
+Step-by-step guides to using Pixagram at pixagram.com. They describe the app as its code stood on 2026-10-04, and the parts that have changed since as they stood in December 2026; each page says which. They quote the app's English labels.
 
 | Page | What it covers |
 |---|---|

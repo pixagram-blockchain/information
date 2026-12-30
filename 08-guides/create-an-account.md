@@ -1,6 +1,6 @@
 # Create an Account
 
-> **Status: Live.** Sign-up in the app is free after phone verification; a fund proposal pays the account fee until 2026-12-31. Described from the app's code of 2026-10-04. Last checked 2026-10-06.
+> **Status: Live.** Sign-up in the app is free after phone verification; a fund proposal pays the account fee until 2026-12-31. Described from the app's code of 2026-10-04, and the backup steps and the time you stay signed in from the code of 2026-12-30. Last checked 2026-10-06, those parts on 2026-12-30.
 
 This guide opens a Pixagram account at pixagram.com and signs you in. You need a phone that can receive an SMS and a safe place for one PDF file. What happens on the chain is explained in [What Is Pixagram](../01-start-here/what-is-pixagram.md#how-an-account-starts); what each key does, in [Keys and Recovery](keys-and-recovery.md).
 
@@ -36,25 +36,26 @@ A number can receive only a few codes, with a wait between them; the app tells y
 
 ## 4. Save your backup
 
-1. **Wait for "Account created."** The operator's account service opens the account, pays the account creation fee and lends it a little Pixa Power, so you can post from the first day. Only your public keys leave your browser.
-2. **Click DOWNLOAD BACKUP PDF** and save `KeysOf-yourname-Pixagram.pdf`. Some browsers then ask you to tick "I have saved my backup PDF". The dialog does not close until the PDF is saved.
+1. **Click DOWNLOAD BACKUP PDF** and save `KeysOf-yourname-Pixagram.pdf`. The account is created only after this.
+2. **Open the PDF, then tick "I have saved my backup PDF with my credentials in a safe place".** The box unlocks after the download. If the download was cancelled, click **DOWNLOAD AGAIN**.
 
    The PDF holds your recovery phrase, your password if you set one, your master key and your four private keys, with QR codes. **Keep it offline.** Print it, or keep it on a drive you store safely. Do not send it by email or chat, and do not keep it in a shared folder.
-3. **Click OK.** The app signs you in.
+3. **Click CREATE** and wait for "Account created." The operator's account service opens the account, pays the account creation fee and lends it a little Pixa Power, so you can post from the first day. Only your public keys leave your browser.
+4. **Click OK.** The app signs you in.
 
 ## After you sign up
 
-- **You are signed in on this browser for one day.** Then [log in](#log-in) again.
+- **You stay signed in on this browser until 7 days pass without activity,** and for 30 days at most. Then [log in](#log-in) again.
 - **Your browser may offer to save a password.** What it would save is your master key, outside the app's protection. Decline on any device that other people use.
 - **Settings** set the language, the display currency and the API node. Open them from the ⋮ menu in the toolbar, or at [pixagram.com/created/+settings](https://pixagram.com/created/+settings).
 - **Publish:** [Publish Your First Artwork](publish-your-first-artwork.md).
-- **Your votes count, a little.** Since hardfork 30 a full vote from more than 2.5 Pixa Power adds to a post's rewards, so the stake lent to a new account is enough. On its own it is far below what lifts a post over the minimum payout; votes add up ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+- **Your votes count, a little.** A full vote from more than about 1.7 Pixa Power adds to a post's rewards, so the stake lent to a new account is enough. On its own it is far below what lifts a post over the minimum payout; votes add up ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ## Log in
 
 1. Open [pixagram.com/+login](https://pixagram.com/+login), or choose **LogIn** in the side menu.
 2. Type your username. In "Master password or private key", paste the master key from your PDF, or one of your private keys. The app detects which key it is.
-3. Click **LOG IN**. The app keeps your keys in this browser for 48 hours. To protect them with a password, or to change how long they are kept, open **Advanced mode.** first ([how the app keeps your keys](keys-and-recovery.md#how-the-app-keeps-your-keys)).
+3. Click **LOG IN**. The app keeps your keys in this browser until 7 days pass without activity, and for 30 days at most. To protect them with a password, or to change how long they are kept, open **Advanced mode.** first ([how the app keeps your keys](keys-and-recovery.md#how-the-app-keeps-your-keys)).
 
 The log-in does not accept the recovery phrase. To sign in with it, use [recovery mode](keys-and-recovery.md#sign-in-with-your-recovery-phrase).
 
@@ -78,7 +79,7 @@ Someone who already has an account can open one for you. In the menu, under Apps
 
 - **Sign-up:** [`CreateAccountDialog.js`][cad]; the name rules the app checks, [`BackUpWallet2.js:184-196`][bw-184]; the phrase and the keys, [`BackUpWallet2.js:291-348`][bw-291]; the PDF, [`BackUpWallet2.js:111-154`][bw-111].
 - **Addresses:** `+signup`, `+login` and `+settings`, [`constants.js:825-920`][const-825].
-- **Log-in:** [`LoginDialog.js`][login]; the 48-hour default, [`LoginDialog.js:1353`][login-2213].
+- **Log-in:** [`LoginDialog.js`][login]; how long the keys are kept, `SESSION_TIMEOUT_DEFAULT` in the same file on 2026-12-30 (48 hours in the code of 2026-10-04, [`LoginDialog.js:1353`][login-2213]).
 - **Creating an account for someone else:** [`AddAccountDialog.js`][add].
 - **English text:** [`en.js:438-563`][en-438] (sign-up) and [`en.js:1378-1449`][en-1378] (log-in).
 - **Chain:** the account-name rule, [`authority.cpp:58-121`][name]; the account creation fee and tickets, [Chain Parameters](../21-reference/chain-parameters.md#accounts-and-keys); who pays for new accounts, [Who Does What](../01-start-here/who-does-what.md#who-pays-for-what-today).

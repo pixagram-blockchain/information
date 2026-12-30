@@ -85,7 +85,7 @@ From [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-
 
 ## Reading NFTs
 
-**From the node** (`database_api`, on a 1.31 node): `get_nft_params` returns the limits and the fee per copy; `find_nfts` looks up NFTs or copies by id; `list_nfts` lists what an account minted; `list_nft_editions` lists the copies of an NFT or the copies an account owns. An NFT is written `@author/permlink/0` and its copy *N* `@author/permlink/N`.
+**From the node** (`database_api`, from release 1.31 on): `get_nft_params` returns the limits and the fee per copy; `find_nfts` looks up NFTs or copies by id; `list_nfts` lists what an account minted; `list_nft_editions` lists the copies of an NFT or the copies an account owns. An NFT is written `@author/permlink/0` and its copy *N* `@author/permlink/N`.
 
 **From the indexer** (`pixamind_nft`, on an API node that runs Pixamind): what a marketplace page needs in one call.
 

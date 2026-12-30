@@ -35,7 +35,7 @@ The design states one law for the whole: "Pixa never defends; Pixa adjusts." On 
 - **One good, not a basket.** The software reads the price of a Big Mac only.
 - **The basket lives outside consensus.** It is defined in each witness's software, so it changes without a vote.
 - **Outside inputs.** The feed software reads a file of Big Mac prices kept in its repository, two markets for PIXA and two exchange-rate services.
-- **A placeholder in the middle.** On 2026-11-03, 14 of the 21 witnesses read PIXA's market, each with its own country's Big Mac. The other seven still divided by an agreed placeholder price, and because their identical feeds sat in the middle, the median still rested on them ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
+- **A placeholder in the middle.** On 2026-11-03, 14 of the 21 witnesses read PIXA's market, each with its own country's Big Mac. The other seven still divided by an agreed placeholder price, and because their identical feeds sat in the middle, the median still rested on them. By 2026-12-16 it had left them ([Oracle and Price Feed](oracle-and-price-feed.md#what-it-reads-today)).
 
 ## Atlas: the collateral base
 
@@ -46,7 +46,7 @@ The design states one law for the whole: "Pixa never defends; Pixa adjusts." On 
 **Where they differ.**
 
 - **Who holds it.** The design speaks of a creative economy. On 2026-10-06, 67,990,000 VESTS, about 67.5% of all PIXA, were the stake of the two allocation accounts, `pixa.rex` and `pixa.team`, still to be distributed ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md#where-the-stake-is-now)).
-- **What it is worth.** The chain counts PIXA and values PXS against it at the median, which on 2026-11-03 still rested on the placeholder. What the Atlas would bear in a market depends on how many buyers PIXA finds, on a market that is still thin, including as the allocations are distributed over the coming years.
+- **What it is worth.** The chain counts PIXA and values PXS against it at the median, which on 2026-11-03 still rested on the placeholder and by 2026-12-16 on feeds that read a market. What the Atlas would bear in a market depends on how many buyers PIXA finds, on markets that are still thin, including as the allocations are distributed over the coming years.
 - **Who can change it.** No account can add to it or take from it to support PXS. The protocol itself changes it every block: issuance adds PIXA, fees and conversions into PXS burn some, and conversions out of PXS create more ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md)).
 
 ## Supra: what a holder holds
@@ -80,7 +80,7 @@ The totals since genesis are on [Supply, Inflation and Yield](../04-tokens-and-e
 
 | | PXS design notes | The chain, 2026-10-06; the Oracle on 2026-11-03 |
 |---|---|---|
-| Oracle | a basket read by 21 elected witnesses; no outside feed | one good, read by up to 21 elected witnesses, 21 scheduled; outside sources for the Big Mac, PIXA's market and exchange rates; seven placeholder feeds still at the median |
+| Oracle | a basket read by 21 elected witnesses; no outside feed | one good, read by up to 21 elected witnesses, 21 scheduled; outside sources for the Big Mac, PIXA's market and exchange rates; seven placeholder feeds still at the median, which left them by 2026-12-16 |
 | Atlas | PIXA and Pixa Power, a creative economy | PIXA and Pixa Power; about two thirds still held by the allocation accounts |
 | Supra | a projection of the Atlas through the Oracle | PXS balances, settled only by conversion into new PIXA |
 | Macro | one lever, the haircut, over a corridor of 3 to 10 | two levers: the print stop at a collateral ratio of 4 and the haircut below 2.33; from hardfork 32 printing is reduced below 9 and stopped at 5.67, and a weekly limit on conversions is the third lever |

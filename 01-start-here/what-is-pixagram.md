@@ -27,7 +27,7 @@ flowchart LR
 **Curate and earn**
 
 - **Vote on posts and comments.** Votes decide where each day's rewards go, and voters share 40% of a post's rewards, most of it going to early voters. See [Proof-of-Brain](../02-social-layer/proof-of-brain.md) and [Voting and Curation](../02-social-layer/voting-and-curation.md).
-- **Collect rewards.** Author rewards arrive as Pixa Power and PXS; curation rewards arrive as Pixa Power. You claim them in the wallet. See [Posting and Rewards](../02-social-layer/posting-and-rewards.md).
+- **Collect rewards.** Author rewards arrive as Pixa Power and PXS, with PIXA in place of the PXS while the chain prints less of it or none; curation rewards arrive as Pixa Power. You claim them in the wallet. See [Posting and Rewards](../02-social-layer/posting-and-rewards.md).
 
 **Manage your tokens.** The wallet can:
 
@@ -55,9 +55,9 @@ You open an account in the app after verifying a phone number. Your keys are cre
 2. It derives the account's keys from that phrase.
 3. It sends only the *public* keys to the account service.
 
-The operator pays the account creation fee and lends the new account a small amount of Pixa Power, so it has Resource Credits from the first day. A proposal to the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) currently funds this. The app then offers a PDF backup of your phrase and keys. Keep it offline. Step by step: [Create an Account](../08-guides/create-an-account.md).
+The operator pays the account creation fee and lends the new account a small amount of Pixa Power, so it has Resource Credits from the first day. A proposal to the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) currently funds this. Before the account is opened, the app has you download a PDF backup of your phrase and keys. Keep it offline. Step by step: [Create an Account](../08-guides/create-an-account.md).
 
-The loaned stake is enough to publish several artworks a day, and since hardfork 30 it is enough for your votes to count: a full vote moves rewards from 2.5 Pixa Power, though a new account's vote alone is far too small to lift a post over the minimum payout ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+The loaned stake is enough to publish several artworks a day, and since hardfork 30 it is enough for your votes to count: a full vote moves rewards from about 1.67 Pixa Power since hardfork 31, though a new account's vote alone is far too small to lift a post over the minimum payout ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ## What makes it different
 
@@ -67,8 +67,8 @@ The loaned stake is enough to publish several artworks a day, and since hardfork
 
 ## What is not here yet
 
-- **Buying and selling artworks.** Since hardfork 31 (2026-12-21) an author can mint a post as an NFT in numbered copies and sell them at a fixed price ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). The app mints and sells them since December 2026.
-- **Payout choices.** You cannot yet decline rewards or take them entirely as Pixa Power. Every post uses the default split. The chain supports both options; the app does not set them yet.
+- **Auctions and bids.** Since hardfork 31 (2026-12-21) you can mint your artworks as NFTs, sell them and buy others' in the app, but only at the owner's fixed price ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md)). The chain has no auctions and no offers from buyers.
+- **Payout choices.** You cannot yet decline rewards or take them entirely as Pixa Power. Every post uses the default split, and the app gives 10% of the author's part to an account of the project ([details](../02-social-layer/posting-and-rewards.md#options-the-chain-offers)). The chain supports both options; the app does not set them yet.
 - **Tipping** is not a separate feature; you can send a transfer from the other person's wallet page.
 - **Past prices.** The wallet values your tokens at PIXA's current market price and has no earlier ones, so its tax reports value every transaction at the price of the day you export them ([Wallet Basics](../08-guides/wallet-basics.md#history-and-taxes)).
 

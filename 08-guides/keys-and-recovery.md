@@ -1,6 +1,6 @@
 # Keys and Recovery
 
-> **Status: Live.** Account recovery on the chain works since hardfork 30 (2026-10-07) for owner-key changes made after it, and the app has no screen to run one. Described from the app's code of 2026-10-04. Last checked 2026-10-08.
+> **Status: Live.** Account recovery on the chain works since hardfork 30 (2026-10-07) for owner-key changes made after it, and the app has no screen to run one. Described from the app's code of 2026-10-04, and how long the app keeps your keys from the code of 2026-12-30. Last checked 2026-10-08, that part on 2026-12-30.
 
 Your account is controlled by keys that only you hold. No one at Pixagram can reset them. This guide shows where your keys come from, which one does what, how the app keeps them, and what to do when one is lost or seen by someone else. The terms are defined under [Keys](../21-reference/glossary.md#keys) in the Glossary.
 
@@ -34,8 +34,8 @@ Transfer memos sent from the app are not encrypted. Everyone can read them.
 
 | How you log in | How long the keys stay | How they are protected |
 |---|---|---|
-| **LOG IN** | 48 hours, in this browser | Encrypted with a key that cannot leave this browser; no password |
-| **Advanced mode.** → **Set a vault password** | From 12 hours to 5 days, as you choose under **Session Timeout** | Also locked with your vault password, which the app asks for again after the **Password Timeout**: 15 minutes to 2 hours |
+| **LOG IN** | 7 days without activity, 30 days at most, in this browser | Encrypted with a key that cannot leave this browser; no password |
+| **Advanced mode.** → **Set a vault password** | From 3 to 14 days without activity, as you choose under **Session Timeout** | Also locked with your vault password, which the app asks for again after the **Password Timeout**: 15 minutes to 2 hours |
 | **Advanced mode.**, with **Keep credentials alive across sessions** unticked | Until you close or reload the tab | Kept in the tab's memory only |
 
 - **The vault password** must be at least 8 characters long, and the app refuses weak or common ones. When it asks for it again, it calls it your PIN.

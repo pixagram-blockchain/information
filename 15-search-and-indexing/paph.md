@@ -8,7 +8,7 @@ PAPH is Pixagram's perceptual hash for pixel art: a fixed-size fingerprint of an
 
 A cryptographic hash such as `pixahash` changes completely when one pixel changes; it answers "are these bytes identical?". A perceptual hash answers "is this the same picture?", so that a copy of an artwork can be recognised even after the copier flipped it, inverted its colours or scaled it up. PAPH is built for pixel art specifically: small images, flat colours, hard edges and repetition, which defeat the perceptual hashes made for photographs.
 
-The intended use, stated in the repository and on pixa.org, is plagiarism detection before an artwork is published or sold. That use is **not implemented**: the app does not import the library ([Search](../14-product/search.md#what-cannot-be-found)), and the pixa.org library page's sentence "used for plagiarism detection before an image becomes an NFT" describes an intention, not a running system.
+The intended use, stated in the repository and on pixa.org, is plagiarism detection before an artwork is published or sold. That use is **not implemented**: the app does not import the library ([Search](../14-product/search.md#what-cannot-be-found)), and the sentence on pixa.org's former library page, "used for plagiarism detection before an image becomes an NFT", described an intention, not a running system. The app of 2026-12-30 does look for copies after publication: an artwork's details show the result under **Originality**, from the operator's search service, which uses another package, `@pixagram/paph-x`.
 
 ## What it computes
 
@@ -74,11 +74,11 @@ compare(a, b, { profile: profileDecode(bytes) });   // with a fitted calibration
 | The library, its specification, tests and golden vectors | Published |
 | A production calibration | Not done; the profile is provisional |
 | Use in the app at publication time | Not implemented. The app bundles `@pixagram/pixahash` for content hashing only ([Search](../14-product/search.md#what-cannot-be-found)) |
-| Use in the operator's search service | Not visible from the app; the service's code is not published |
-| An index of fingerprints for every artwork on chain, and a similarity search over it | Not built. No code or specification exists; the planned pages of this section stay planned until it does ([Search and indexing](README.md)) |
+| Use in the operator's search service | Not this package: the service looks for copies with `@pixagram/paph-x`, and the app shows the result under **Originality**. The service's code is not published |
+| An index of fingerprints for every artwork on chain, and a similarity search over it | None is published. The operator's search service checks the artworks it has indexed for copies, but there is no public code or specification, so the planned pages of this section stay planned ([Search and indexing](README.md)) |
 | A chain rule that reads or stores fingerprints | None, and none planned; the chain stores posts, not judgements about them ([Data Model](../11-protocol-reference/data-model.md#application-only-what-the-pixagram-app-defines)) |
 
-What this means for an artist today: nothing stops a copy of an artwork from being published as a new post, and nothing marks it. Provenance comes from the chain's order of events, the original being in an earlier block, and from the community's eyes ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)). A program that wanted to detect copies could do it now with this library and the public API: hash every artwork from `bridge.get_ranked_posts` as it appears, keep the Tier 1 fingerprints, and `screen` new ones against them.
+What this means for an artist today: nothing stops a copy of an artwork from being published as a new post, and nothing on the chain marks it. The app shows what the operator's search service has found, under **Originality** in the artwork's details. Provenance comes from the chain's order of events, the original being in an earlier block, and from the community's eyes ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)). A program that wanted to detect copies could do it now with this library and the public API: hash every artwork from `bridge.get_ranked_posts` as it appears, keep the Tier 1 fingerprints, and `screen` new ones against them.
 
 ## Discrepancies in the repository
 
@@ -88,7 +88,7 @@ Recorded so that nobody is surprised by them; none affects the computed bytes.
 - The specification's verdict lattice says `Distinct`; the code and README say `Unrelated`.
 - `index.d.ts` declares the asset-risk levels `LOW | ELEVATED | HIGH`; the code emits `POSSIBLE` for the middle one.
 - The CHANGELOG stops at 5.3.0 (2026-08-28); the published 5.3.1 has no entry.
-- pixa.org's library page lists version 5.3.0 and describes production use that does not exist.
+- pixa.org's former library page listed version 5.3.0 and described production use that did not exist; its address now leads to [SDKs and Libraries](../09-developers/sdks-and-libraries.md#other-pixagram-packages).
 
 ## Inherited → changed
 

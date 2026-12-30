@@ -31,7 +31,7 @@ And its method:
 | **Sidechains** | Steem Engine, launched on 2019-02-07 by @aggroed, @yabapmatt and @harpagon. Its own software validates `custom_json` operations posted to Steem. | Hive Engine, running on Hive since 2020-03-25 | None |
 | **Smart contracts** | None on the chain itself; Steem Engine ran them on its sidechain | None on the chain itself, as of Hive 1.28.7 | None |
 | **People issuing their own currencies** | Smart Media Tokens: announced on 2017-09-28, postponed on 2019-03-11, never activated | Tokens on Hive Engine | None |
-| **"No fees"** | Most operations carry no fee. Resource Credits replaced bandwidth limits with hardfork 20 (2018-09-25). | Same | Same. Opening an account, creating a proposal and converting PIXA to PXS each cost a fee. <!-- retired-ok --> |
+| **"No fees"** | Most operations carry no fee. Resource Credits replaced bandwidth limits with hardfork 20 (2018-09-25). | Same | Same. Opening an account, creating a proposal, converting PIXA to PXS and, since hardfork 31, minting an NFT each cost a fee. <!-- retired-ok --> |
 
 ## What the record shows
 

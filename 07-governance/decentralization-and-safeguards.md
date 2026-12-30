@@ -19,20 +19,20 @@ A chain is as decentralized as the stake that elects its witnesses and funds its
 | Accounts voting for the DPF's funding threshold | 3, one of them with stake | 10 |
 | Witnesses scheduled | 8 | 21 |
 
-1. Down from 85% on 2026-10-05, because the operator's working account `pixa` matured on 2026-10-05 and does not vote; it holds about 40% of the stake that can vote and is powering down ([below](#what-should-change-the-figures)).
+1. Down from 85% on 2026-10-05, because the operator's working account `pixa` matured on 2026-10-05 and did not vote; it held about 40% of the stake that could vote. It has voted since 2026-12-14 ([below](#where-the-concentration-comes-from)).
 2. Hardfork 30 lowered the vote dust threshold from 2,500 to 2.5 Pixa Power on 2026-10-07; before it, 21 accounts cleared the line ([Voting and Curation](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 ## Where the concentration comes from
 
-The chain is five weeks old, and nearly all of its stake still comes from the genesis allocations ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md#where-the-stake-is-now)):
+On 2026-10-08 the chain was five weeks old, and nearly all of its stake still came from the genesis allocations ([Genesis and Distribution](../04-tokens-and-economy/genesis-and-distribution.md#where-the-stake-is-now)). The points below are from that day, unless they give another date:
 
 - **The largest holders received allocations.** All nine of the largest holders outside the allocation accounts received their stake from `pixa.rex` or `pixa.team`. Accounts that never received allocation stake hold 0.33% of all stake.
 - **The voters came from the team allocation.** The three largest witness voters hold 99.5% of the stake that voted for witnesses. They received it from `pixa.team` on 2026-09-04. The two voters without stake, `tine` and `eddiespino`, hold only delegated stake, which carries no governance weight.
-- **One holder has a voice it does not use.** On 2026-10-05 at 18:12 UTC, 10,884,615 VESTS finished their 30-day wait, 10,384,615 of them belonging to `pixa`, the operator's working account. `pixa` holds about 40% of the stake that can vote and casts no governance vote. Its share falls each week as it powers down, 1,153,846 VESTS at a time from 2026-10-10, to nothing by about 2026-12-05.
+- **The operator's account did not vote until December.** On 2026-10-05 at 18:12 UTC, 10,884,615 VESTS finished their 30-day wait, 10,384,615 of them belonging to `pixa`, the operator's working account. On 2026-10-08 it held about 40% of the stake that could vote and cast no governance vote. It cancelled its power-down on 2026-10-09 and still held the 10,384,615 VESTS on 2026-12-30, about a quarter of the stake outside the two allocation accounts. On 2026-12-14 it voted for ten witnesses. On 2026-12-29 it began to power down 7,788,461 VESTS, in 13 weekly steps of 599,112 from 2027-01-05.
 
-**Who runs the witnesses.** Witnesses do not have to say who operates them, and two may sign with the same key: on 2026-11-03 two witnesses that produce blocks, one elected and one taking the timeshare slot in turn, had registered the same block-signing key ([Consensus and Block Production](../11-protocol-reference/consensus-and-block-production.md#the-schedule-on-2026-11-03)). On 2026-10-08, three of the eight scheduled witnesses gave a pixagram.com address as their website, and five gave the address of the public API node each runs ([Architecture](../18-infrastructure/architecture.md#the-six-public-nodes)). One of them, `rex`, is the account the app uses to open new accounts.
+**Who runs the witnesses.** Witnesses do not have to say who operates them, and two may sign with the same key: on 2026-11-03 two witnesses that produce blocks, one elected and one taking the timeshare slot in turn, had registered the same block-signing key ([Consensus and Block Production](../11-protocol-reference/consensus-and-block-production.md#the-schedule-on-2026-11-03)). On 2026-10-08, three of the eight scheduled witnesses gave a pixagram.com address as their website, and five gave the address of the public API node each runs ([Architecture](../18-infrastructure/architecture.md#the-public-nodes)). One of them, `rex`, is the account the app uses to open new accounts.
 
-**What this means.** The protocol keeps the powers apart. The allocations cannot vote, the fund has no keys, and the rules change only through the witnesses. Today, though, a small group of accounts that received the team allocation stands behind each of these powers. Those accounts elect every witness, set the DPF's funding threshold and cast most of the votes that move rewards. The separation exists in the code; it does not yet exist in practice.
+**What this means.** The protocol keeps the powers apart. The allocations cannot vote, the fund has no keys, and the rules change only through the witnesses. On 2026-10-08, though, a small group of accounts that received the team allocation stood behind each of these powers. Those accounts elected every witness, set the DPF's funding threshold and cast most of the votes that move rewards. Since 2026-12-14 the operator's account `pixa` votes too: its ten witnesses were all among the eleven with the most votes on 2026-12-30. The separation exists in the code; it does not yet exist in practice.
 
 ## Safeguards in the protocol
 
@@ -61,10 +61,10 @@ The chain is five weeks old, and nearly all of its stake still comes from the ge
 
 | Change | Effect | Enforced by the protocol? |
 |---|---|---|
-| `pixa` finishes powering down, about 2026-12-05 | Its stake becomes liquid PIXA, to be distributed | The schedule, yes; the distribution, no |
+| `pixa` powers down 7,788,461 VESTS, from 2027-01-05 to about 2027-03-30 | That stake becomes liquid PIXA, to be distributed | The weekly steps, yes, unless `pixa` cancels them, as it did on 2026-10-09; the distribution, no |
 | `pixa.rex` distributes its remaining 59,500,000 VESTS within 9 to 11 years of the TGE | Stake reaches more accounts | No |
-| Issuance pays authors and curators about 18,900 PIXA a day | Stake reaches people who publish. Curation follows stake, so it does not spread stake by itself. Since hardfork 30, accounts above 2.5 Pixa Power take part. | Yes |
-| Witness pay, 15% of new PIXA since hardfork 30 | Adds to the stake of the eight witness accounts | Yes |
+| Issuance pays authors and curators about 30,700 PIXA a day (2026-12-30; about 18,900 in October) | Stake reaches people who publish. Curation follows stake, so it does not spread stake by itself. Since hardfork 31, accounts above about 1.67 Pixa Power take part (2.5 from hardfork 30 until then). | Yes |
+| Witness pay, 15% of new PIXA since hardfork 30 | Adds to the stake of the witness accounts, 21 of them scheduled on 2026-12-30 | Yes |
 | More witnesses join | Block production spreads; a new witness needs approval from 1% of all stake to be scheduled ([Witnesses and DPoS](witnesses-and-dpos.md#how-witnesses-are-elected)) | — |
 
 This page is updated as the figures move.
@@ -81,7 +81,7 @@ ALLOCATIONS = {"pixa.rex", "pixa.team"}
 
 def rpc(method, params):
     body = json.dumps({"jsonrpc": "2.0", "method": method, "params": params, "id": 1}).encode()
-    request = urllib.request.Request(NODE, body, {"Content-Type": "application/json"})
+    request = urllib.request.Request(NODE, body, {"Content-Type": "application/json", "User-Agent": "pixa-figures"})
     return json.load(urllib.request.urlopen(request))["result"]
 
 def vests(text):

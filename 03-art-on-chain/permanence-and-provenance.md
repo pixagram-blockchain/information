@@ -10,7 +10,7 @@ Two promises are often made for art on a blockchain: that it lasts, and that it 
 
 **What irreversible means.** Within a few seconds a block becomes irreversible: enough witnesses have confirmed it that it will never be replaced ([Chain Parameters](../21-reference/chain-parameters.md#blocks-and-witnesses)). From then on, its contents never change.
 
-**Edits and deletions leave past blocks unchanged.**
+**Edits and deletions leave past blocks unchanged.** A post minted as an NFT, which is possible since hardfork 31 (2026-12-21), can no longer be edited or deleted ([NFTs and Marketplace](../17-marketplace/nfts-and-marketplace.md#minting)).
 
 | You do | The chain records | What remains |
 |---|---|---|
@@ -51,7 +51,7 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
 **What provenance does not prove:**
 
 - **That the publisher made the work.** Anyone can publish a copy of someone else's image. The chain proves who posted first on this chain, not who created the work.
-- **That the work is original.** The app does not check for copies yet. The project has published a perceptual-hash library for detecting near-identical pixel art, but nothing uses it so far.
+- **That the work is original.** The app does not check for copies before an artwork is published. Afterwards an artwork's details show, under **Originality**, the copies that the operator's search service has found among the artworks it has indexed. That is a hint, not a proof ([PAPH](../15-search-and-indexing/paph.md)).
 - **Anything about other chains or the wider web.** An image posted earlier elsewhere has its own history there.
 
 ## Licence
@@ -95,7 +95,7 @@ The record also holds:
 | What the chain records for an image | Usually a link | The image itself |
 | Proof of who posted first | Yes, for the post's text | Yes, for the post and the artwork's bytes |
 | Licence record | None by default | PIXA NFT LICENSE 1.0 in every artwork's metadata |
-| Originality checks | None | None yet |
+| Originality checks | None | None on the chain; the app shows copies that the operator's search service has found |
 
 ## Sources
 

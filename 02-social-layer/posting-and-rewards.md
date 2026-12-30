@@ -79,7 +79,7 @@ The chain's limits are on [Chain Parameters](../21-reference/chain-parameters.md
 
 The app adds its own limits for artworks:
 
-- a title of at most 24 characters
+- a title of at most 36 characters, or 24 when you edit the post later
 - an optional description of at most 1,024 characters
 - 1 to 5 tags of at least 3 characters each
 

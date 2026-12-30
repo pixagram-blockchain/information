@@ -13,7 +13,7 @@ Nothing here is financial, investment or legal advice. PIXA, Pixa Power and PXS 
 | Figure | What it means |
 |---|---|
 | **3 seconds** | per block |
-| **Few fees** | Most operations draw on Resource Credits, which recharge from your stake. Opening an account, creating a proposal and converting PIXA to PXS cost a fee. |
+| **Few fees** | Most operations draw on Resource Credits, which recharge from your stake. Opening an account, creating a proposal, converting PIXA to PXS and minting an NFT cost a fee. |
 | **In the block** | Each artwork is stored inside its post, not linked from elsewhere. |
 | **Proof-of-Brain** | Stake-weighted votes decide which authors and curators are paid. |
 | **No passive yield** | Holding PIXA, Pixa Power or PXS earns nothing by itself. Publishing, curating and producing blocks do. |

@@ -1,6 +1,6 @@
 # Chain Parameters
 
-> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); 1.30.1 is a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911; note 1, on the feed software, on 2026-12-16. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), changed the voting bar and the author reward curve and added NFTs: its values are in [From hardfork 31](#from-hardfork-31) and replace those of the tables above it. Nodes run 1.31.1. Hardfork 32, set for 2026-12-31 12:00 UTC, changes the limits of conversions, PXS printing and proposal pay, and adds the witnesses' two lists: its values are in [From hardfork 32](#from-hardfork-32) and replace those of the tables above it once it has started. It needs release 1.32.1.
+> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); 1.30.1 is a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911; the live median and the issuance rate on 2026-12-30, at block 3,359,842; note 1, on the feed software, on 2026-12-16. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), changed the voting bar and the author reward curve and added NFTs: its values are in [From hardfork 31](#from-hardfork-31) and replace those of the tables above it. It needs release 1.31.1 or later. Hardfork 32, set for 2026-12-31 12:00 UTC, changes the limits of conversions, PXS printing and proposal pay, and adds the witnesses' two lists: its values are in [From hardfork 32](#from-hardfork-32) and replace those of the tables above it once it has started. It needs release 1.32.1.
 
 This page is the reference for every protocol number in these pages. Other pages may quote a number when it helps the reader, but they link here, and this page wins if the two disagree. When the chain changes, it is corrected here first.
 
@@ -14,7 +14,7 @@ Each row gives the value in upstream Hive, the value on the Pixa chain, the kind
 | State | Computed by the chain as it runs. | Continuously. Read it live with the calls in [Reading live values](#reading-live-values). |
 | Software | A setting of a node, a service or an app. Consensus does not enforce it. | When that software's operator changes it. |
 
-The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchain/pixacore`, the 1.29.0 release, for every rule hardfork 30 left unchanged, and at tag [`v1.30.0`][pixa-130] for the rules it changed. Paths are relative to `libraries/`, and `config.hpp` means `protocol/include/hive/protocol/config.hpp`. Hive values come from hived 1.28.7, the release Pixa is built on ([upstream `config.hpp`][hive-config]), or from the live Hive chain where marked. The live Pixa nodes report revision `d986a23`, the last commit of the hardfork-30 branch before the release was tagged.
+The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchain/pixacore`, the 1.29.0 release, for every rule hardfork 30 left unchanged, and at tag [`v1.30.0`][pixa-130] for the rules it changed. Paths are relative to `libraries/`, and `config.hpp` means `protocol/include/hive/protocol/config.hpp`. Hive values come from hived 1.28.7, the release Pixa is built on ([upstream `config.hpp`][hive-config]), or from the live Hive chain where marked. On 2026-10-08 the live Pixa nodes reported revision `d986a23`, the last commit of the hardfork-30 branch before the release was tagged; `database_api.get_version` says what a node runs now.
 
 ## Network identity
 
@@ -147,7 +147,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 | Reward-fund reset | — | **at most 2.75 × 10¹³** ⁴ | Consensus | [config.hpp:273-294][cfg-294] |
 
 1. Since hardfork 28, the cost is a share of the full mana bar, whatever is left: 50 full-strength votes empty a full bar, and a vote's strength does not shrink as mana runs down.
-2. Every vote loses this amount. On Pixa 1 VESTS ≈ 1 PIXA, against about 1,608 VESTS per HP on Hive, so Hive's 50,000,000 meant a full-strength vote needed more than 2,500 Pixa Power to count at all; hardfork 30 divided it by 1,000, and a full-strength vote now counts from **more than 2.5 Pixa Power**. On Hive the threshold is about 1.6 HP. Before hardfork 30 the deduction was Hive's ([hive_evaluator_social.cpp:710-711][soc-710]).
+2. Every vote loses this amount. On Pixa 1 VESTS ≈ 1 PIXA, against about 1,608 VESTS per HP on Hive, so Hive's 50,000,000 meant a full-strength vote needed more than 2,500 Pixa Power to count at all; hardfork 30 divided it by 1,000, and a full-strength vote counted from more than 2.5 Pixa Power. Since hardfork 31, where it spends 3% of the bar instead of 2%, it counts from **about 1.67 Pixa Power**. On Hive the threshold is about 1.6 HP. Before hardfork 30 the deduction was Hive's ([hive_evaluator_social.cpp:710-711][soc-710]).
 3. Earlier votes earn more than later votes of equal weight.
 4. Hardfork 29 lowered the reward fund's `recent_claims` to at most this value ([database_hardfork.cpp:525-561][hf-525]). The value inherited from Hive had made early payouts too small to pay.
 5. Changes at hardfork 31 ([From hardfork 31](#from-hardfork-31)).
@@ -177,7 +177,7 @@ The constants are Hive's ([config.hpp:260-262][cfg-260], [database.cpp:1732-1737
 
 | Parameter | Hive 1.28.7 | Pixa 1.30.0 | Kind | Source |
 |---|---|---|---|---|
-| Rate today | 5.36% | **9.75%** | State | formula, at the live block |
+| Rate at the live block | 5.36% in October 2026 | **9.65%** on 2026-12-30; 9.75% on 2026-10-08 | State | formula, at the live block |
 | Floor of 0.95% reached | block 220,750,000 | same, **about 2047** | Consensus | formula |
 | Base | supply + non-treasury debt token at the median ¹ | same | Consensus | [database.cpp:1740-1752][db-1740] |
 | Split: content / stake / fund / witnesses | 65 / 15 / 10 / 10% | **70 / 0 / 15 / 15%** | Consensus | [config.hpp:267-268][cfg-267], [database_hardfork.cpp:430-432][hf-430] |
@@ -196,7 +196,7 @@ The constants are Hive's ([config.hpp:260-262][cfg-260], [database.cpp:1732-1737
 - **DPF:** about 0.140 PIXA, which is 0.0027 PXS at the median; paid as 0.002 or 0.003 PXS a block so that the blocks together receive the exact share.
 - **Witnesses:** about 0.141 PIXA, paid as Pixa Power to the block's producer, who also takes the split's rounding remainder (`producer_reward` 0.140999 VESTS a block after hardfork 30, against 0.328999 before).
 
-The chain issues the nominal amount, about **9.75% a year** at today's block height. Before hardfork 30 it issued about 1.16 times that, about 11.3%, because of the witness weighting and despite the DPF's rounding loss ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md)).
+The chain issues the nominal amount, about **9.65% a year** at the block height of 2026-12-30. Before hardfork 30 it issued about 1.16 times that, about 11.3%, because of the witness weighting and despite the DPF's rounding loss ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md)).
 
 ## Pixa Supra (PXS) and the price feed
 
@@ -210,7 +210,7 @@ PXS promises no price. It has no peg, cannot be redeemed for money and pays no i
 | Feed lifetime | 7 days | 7 days | Consensus | [config.hpp:195][cfg-195] |
 | Median in force | last 84 samples (3.5 days) | same | Consensus | [config.hpp:194][cfg-194] |
 | Genesis median | none | **102 PIXA per PXS** | Genesis | [database_init.cpp:433-441][init-433] |
-| Live median | — | 51.000 PIXA per PXS ³ | State | `get_current_median_history_price` |
+| Live median | — | 1,638.753 PIXA per PXS on 2026-12-30; 51.000 on 2026-11-03 ³ | State | `get_current_median_history_price` |
 | Interest | savings only; witness median, 10% live | **0, liquid or in savings, enforced** ⁴ | Consensus | [hive_operations.cpp:329-336][ops-329] |
 | Printing stops at debt ratio | 20% | 20%; **15%, reduced from 10%,** from hardfork 32 ⁵ | Consensus | [config.hpp:369-370][cfg-369] |
 | Haircut starts at debt ratio | 30% | 30% ⁶ | Consensus | [config.hpp:372][cfg-372] |
@@ -220,19 +220,19 @@ PXS promises no price. It has no peg, cannot be redeemed for money and pays no i
 
 1. The feed software sets what a feed means. `bigmac-feed` v1.6.0, which the `pixa-node-witness` repository ships, prices one Big Mac in the local currency of the witness's country, at the pick-up price in Pixa's own price file or at a price the witness declares, and divides it by PIXA's fair value on its markets converted into that currency, so no currency is privileged ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-a-feed-states), [Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). The feed software is not part of consensus.
 2. The chain takes no sample in an hour when too few witnesses have a current feed; the median in force then stays as it was. `get_config` still prints `HIVE_MIN_FEEDS: 7`; the runtime check differs.
-3. On 2026-11-03, at block 1,722,911; 51.833 on 2026-10-08. See the note below.
+3. On 2026-12-30, at block 3,359,842. This is the figure conversions use, already held down by the haircut (`current_median_history`); the median of the samples was 1,736.465 (`market_median_history`). It was 51.000 on 2026-11-03 and 51.833 on 2026-10-08. See the note below.
 4. Witnesses cannot publish any other value ([hive_operations.hpp:432][opsh-432]).
 5. The debt ratio is the value of the PXS outside the treasury as a share of that PXS plus all PIXA. Until hardfork 32 there is one step: under 20%, part of each author reward is paid in PXS, and from 20% that part is paid in PIXA ([database.cpp:2943-2964][db-2943]). From hardfork 32 the part is paid in PXS up to 10%, less of it between 10% and 15%, and none from 15% ([below](#from-hardfork-32)).
 6. Above 30%, one PXS converts to at most **3P ÷ 7S PIXA**, where P is the PIXA supply and S the PXS outside the treasury ([database.cpp:2500-2528][db-2500]).
 7. Refused at a debt ratio of 20%, or if it would pass 20% ([hive_evaluator_transfer.cpp:579-580][tr-579]). From hardfork 32: refused at 15%, or if it would reach 15%.
 
-**The live median still rests on the placeholder.** On 2026-10-08 every witness published 6.22 USD (a US Big Mac) ÷ 0.12 USD, an agreed placeholder price for PIXA. PIXA has traded on one market since 2026-10-15, and on 2026-11-03 the 21 scheduled witnesses published ten different feeds, from 31.731 to 70.792 PIXA per PXS: fourteen read the market, each with its own country's Big Mac, and seven still published the placeholder values 51.833 or 51.000. The seven sat in the middle of the feeds, so the hour's sample was 51.833, and 76 of the 84 samples behind the median of 51.000 were placeholder values ([what the feeds read](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
+**The live median has left the placeholder.** On 2026-10-08 every witness published 6.22 USD (a US Big Mac) ÷ 0.12 USD, an agreed placeholder price for PIXA. On 2026-11-03 seven of the 21 scheduled witnesses still did, and the median was 51.000. Since then the feeds follow what the witnesses read on PIXA's markets. On 2026-12-30 the feeds in force ran from 3,907.878 to 13,353.205 PIXA per PXS, and the median of the 84 samples was 1,736.465 and rising. At that median the debt ratio is above 30%, so the chain uses the lower 1,638.753 for conversions ([what the feeds read](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)).
 
 **The same thresholds as collateral ratios.** Let R be the value of all PIXA divided by the value of the PXS outside the treasury, both at the median feed. The debt ratio d and R are linked by R = 1/d − 1. This gives:
 
 - PXS printing stops at R ≤ **4×**, in one step. From [hardfork 32](#from-hardfork-32) it is in full down to R = **9×** and stops at **5.67×**.
 - The haircut starts at R < **2.33×**. Below that, a PXS settles for the factor **min(1, 3R ÷ 7)** of its feed value.
-- On 2026-10-08, R was about 1,145×: 100,780,034 PIXA against 1,699 PXS outside the treasury, at 51.833. On 2026-11-03, about 155×: 100,931,814 PIXA against 12,771 PXS, at 51.000.
+- On 2026-10-08, R was about 1,145×: 100,780,034 PIXA against 1,699 PXS outside the treasury, at 51.833. On 2026-11-03, about 155×: 100,931,814 PIXA against 12,771 PXS, at 51.000. On 2026-12-30, at block 3,359,842, about 2.2×: 115,761,340 PIXA against 30,283 PXS, at 1,736.465, so the haircut applied.
 - The protocol has no upper threshold.
 
 The PXS design notes describe a corridor of "roughly 3× to 10×"; the numbers on this page are the ones the chain enforces ([the two compared](../05-pixa-supra/haircut-corridor-and-settlement.md#corridor-and-thresholds-design-and-chain)).
@@ -307,7 +307,7 @@ Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardf
 
 ## From hardfork 32
 
-Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Nothing in this section is in force before it starts. From then on, where a value below differs from a table above, the one below holds. PXS promises no price; the values below limit how it is created and converted. The source of each value is `config.hpp` of release 1.32.1, where the names begin with `PIXA_HF32_` or `PIXA_PXS_`.
+Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Nothing in this section is in force before it starts. From then on, where a value below differs from a table above, the one below holds. PXS promises no price; the values below limit how it is created and converted. The source of each value is [`config.hpp`](https://github.com/pixagram-blockchain/pixacore/blob/ac13debb/libraries/protocol/include/hive/protocol/config.hpp) of release 1.32.1 at commit `ac13deb`, where the names begin with `PIXA_HF32_` or `PIXA_PXS_`.
 
 ### Conversions, printing and the fund
 
@@ -375,7 +375,7 @@ rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","
 | "Deflationary" | PIXA is issued in every block ([Issuance](#issuance)). The burns today are the account creation fee, the PIXA used up by PIXA → PXS conversions (5% fee included), and anything sent to `null`. |
 | "17.5% of inflation to the DPF" | 15% nominal; since hardfork 30 paid exactly, before it reduced by rounding ([Issuance](#issuance)). |
 | "PXS is pegged" | Nothing defends a PXS price. Witnesses report a Big Mac reference, and conversions settle at the median within the [haircut](#pixa-supra-pxs-and-the-price-feed). |
-| "Zero fees" | Most operations carry no fee and consume Resource Credits instead. Three cost a fee: opening an account (or a ticket claimed with Resource Credits), creating a DPF proposal, and converting PIXA to PXS. |
+| "Zero fees" | Most operations carry no fee and consume Resource Credits instead. Four cost a fee: opening an account (or a ticket claimed with Resource Credits), creating a DPF proposal, converting PIXA to PXS, and minting an NFT (1.000 PXS per copy, since hardfork 31). |
 
 [pixa-commit]: https://github.com/pixagram-blockchain/pixacore/tree/48f75a28840c24e5a5b42ccb4f94dc8668ecb443
 [hive-config]: https://github.com/openhive-network/hive/blob/1.28.7/libraries/protocol/include/hive/protocol/config.hpp

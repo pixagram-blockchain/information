@@ -14,11 +14,11 @@ On your profile, click the wallet icon: in the sidebar on a computer, or in the 
 | Power | `/wallet/power` | Your Pixa Power, your delegations in and out, and your power-down |
 | Pixa | `/wallet/pixa` | Your PIXA, pending conversions, market offers, savings and recurring transfers |
 | Supra | `/wallet/supra` | Your PXS, with the same sections |
-| History | `/wallet/history` | Your last 1,000 transactions, and **Claim Reward** |
+| History | `/wallet/history` | Your transactions, the last 1,000 first and older ones as you scroll, and **Claim Reward** |
 
 The app writes PIXA as PXA and Pixa Power as PXP.
 
-**About the amounts in your currency.** They are estimates, not offers. The wallet takes PIXA's price from [Pixa Markets](https://pixa.markets): the average price paid over the last day of trading, on every market it follows. It values Pixa Power at the same price, and one PXS at that price times the median feed at which the chain converts PXS ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). "Priced at …", on the Pixa and Supra tabs, shows the price in use. On a day without a trade, it comes from Pixa Markets' own estimate. When Pixa Markets does not answer, the wallet keeps the last price it read, or a fixed 0.025 USD if it has read none yet, and does not say so. The rate to your currency comes from Frankfurter, and you choose the currency in Settings.
+**About the amounts in your currency.** They are estimates, not offers. The wallet takes PIXA's price from [Pixa Markets](https://pixa.markets): the average price paid over the last day of trading, on every market it follows. It values Pixa Power at the same price, and one PXS at that price times the median feed at which the chain converts PXS ([Chain Parameters](../21-reference/chain-parameters.md#pixa-supra-pxs-and-the-price-feed)). "Priced at …", on the Pixa and Supra tabs, shows the price in use. On a day without a trade, it comes from Pixa Markets' own estimate. When Pixa Markets does not answer, the wallet keeps the last price it read. If it has read none yet, it shows a dash instead of an amount and says that there is no price right now, and it makes no tax report. The rate to your currency comes from Frankfurter, and you choose the currency in Settings.
 
 ## Send tokens
 
@@ -71,7 +71,7 @@ The chain converts, at the witnesses' median feed, reduced by a haircut when col
 
 **From hardfork 32** both directions depend on your Pixa Power ([Hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power)). Until then they do not:
 
-- **A weekly limit.** In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. What you used comes back after 7 to 8 days. If you power up the PIXA you received, your limit grows at once.
+- **A weekly limit.** In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. What you used comes back after 7 to 8 days. If you power up the PIXA you received, your limit grows at once. The convert dialog shows how much you can still convert and when the rest comes back.
 - **PXS to PIXA has a ceiling.** You never receive more PIXA than your PXS were worth when you asked. If PIXA fell in the meantime, part of your PXS comes back instead.
 - **PIXA to PXS needs cover.** Your own Pixa Power has to stay worth more than all the PXS you hold.
 
@@ -111,7 +111,7 @@ On the History tab, click **Claim Reward**. It moves your pending author and cur
 
 - **The wallet and its tabs:** [`PixaWalletDialog.js`][wallet]; the addresses, [`Profile.js:293-313`][profile] and [`constants.js:30`][const-30].
 - **Actions:** sending, [`PixaWalletSendDialog.js`][send]; delegating, [`PixaWalletDelegateDialog.js`][delegate]; savings, [`PixaWalletSavingsDialog.js`][savings]; conversions, at commit `0744a75` (2026-12-28), [`PixaWalletSwapDialog.js`][swap], what they send, [`PixaWalletDialog.js:3041-3136`][convert-send], and taking an offer back, [`PixaWalletDialog.js:3534-3561`][offer-cancel]; the operations and their keys, [`pixaproxyapi.js:5842-6103`][api-5842] and [`pixaproxyapi.js:6651-6786`][api-6651].
-- **Values in your currency,** at commit `0744a75` (2026-12-28): where PIXA's price is read and what each figure means, [`pixaproxyapi.js:4796-4831`][api-4796]; what replaces it, [`pixaproxyapi.js:4932-4982`][api-4932], and the fixed 0.025 USD, [`pixaproxyapi.js:4744-4752`][api-4744]; the value of PXS from the median feed, [`pixaproxyapi.js:5047-5083`][api-5047]; the exchange rate, [`pixaproxyapi.js:5147-5177`][api-5147]; the one price of the tax export, [`PixaWalletTaxesDialog.js:238-274`][taxes-238].
+- **Values in your currency,** at commit `0744a75` (2026-12-28): where PIXA's price is read and what each figure means, [`pixaproxyapi.js:4796-4831`][api-4796]; what replaces it, [`pixaproxyapi.js:4932-4982`][api-4932], and the fixed 0.025 USD the app used at that commit and has since dropped, [`pixaproxyapi.js:4744-4752`][api-4744]; the value of PXS from the median feed, [`pixaproxyapi.js:5047-5083`][api-5047]; the exchange rate, [`pixaproxyapi.js:5147-5177`][api-5147]; the one price of the tax export, [`PixaWalletTaxesDialog.js:238-274`][taxes-238].
 - **Taxes:** [`PixaWalletTaxesDialog.js`][taxes].
 - **English text:** [`en.js:1655-2045`][en-1655]; the convert dialog's, at `0744a75`, [`en.js:3404-3446`][en-3404].
 - **Chain:** power-down, delegation return and the 30-day wait, [Chain Parameters](../21-reference/chain-parameters.md#pixa-power-staking); conversions, [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#sources); PXS printing on 2026-12-28, `pxs_print_rate` in `condenser_api.get_dynamic_global_properties`.

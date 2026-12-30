@@ -14,13 +14,13 @@ No. The app opens your account after you verify a phone number, and the operator
 No. Posting and voting spend [Resource Credits](../04-tokens-and-economy/resource-credits.md), not fees. New accounts receive enough to publish several artworks a day.
 
 **Why does my vote show no value?**
-Since hardfork 30 (2026-10-07) every full vote from more than 2.5 Pixa Power moves rewards; before, the chain's dust deduction cancelled every vote below 2,500 Pixa Power. A small account's vote still shows no value on its own, because a post pays nothing under 0.020 PXS, about 1 PIXA: it takes about 1,000 Pixa Power behind a post, in one vote or several, to reach that ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
+Since hardfork 31 (2026-12-21) every full vote from more than about 1.7 Pixa Power adds to a post's rewards; until hardfork 30 (2026-10-07) the chain's dust deduction cancelled every vote below 2,500 Pixa Power. A small account's vote still shows no value on its own, because a post pays nothing under 0.020 PXS. On 2026-12-30 that was about 33 PIXA, and it took about 45,000 Pixa Power behind a post, in one vote or several, to reach it ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 
 **When are rewards paid?**
 Seven days after a post is published. The rewards then wait in your wallet until you claim them ([Posting and Rewards](../02-social-layer/posting-and-rewards.md)).
 
 **Can I decline rewards, or take them all as Pixa Power?**
-The chain allows both, but the app does not offer either yet. Every post uses the default split.
+The chain allows both, but the app does not offer either yet. Every post uses the default split, and the app gives 10% of the author's part to an account of the project ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#options-the-chain-offers)).
 
 ## Art and data
 

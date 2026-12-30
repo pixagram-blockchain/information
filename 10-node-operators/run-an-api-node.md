@@ -156,6 +156,7 @@ docker compose restart jussi              # if bridge.* calls return 502
 ```
 
 - **After a reboot** every long-running service starts again by itself (`restart: unless-stopped`). `init_permissions` and `pixamind_setup` stay stopped; they run once.
+- **After a hard stop,** such as a power loss or a killed Docker, `pixacore` can restart again and again with `Inconsistency in last irreversible block`. One replay repairs it: `docker compose stop pixacore`, then `HIVED_EXTRA_ARGS="--force-replay --exit-before-sync" docker compose run --rm --no-deps pixacore`, then `docker compose up -d`.
 - **Keep `.env` and the data directories out of git.** The repository's `.gitignore` covers them; the data directories hold your peer list and logs.
 - **If `Permission denied` appears at start,** run the stack's own ownership fix again: `docker compose run --rm init_permissions`. Do not `chown` all of `./pixagram-haf` yourself: PostgreSQL's data in `pixagram-haf/haf_db_store` must keep its own owner, and the fix leaves it alone.
 
@@ -191,10 +192,10 @@ docker compose up -d
 
 - **Paste it as one block.** With `&&` a line runs only if the one before it worked. So if an image can't be downloaded, the old stack keeps serving and nothing has changed. Try again later.
 - **At the end `docker compose ps` has to show the services as `Up`.** Ctrl+C or a lost SSH connection during the replay leaves the stack off, or `pixacore` restarting. Then paste the block again.
-- **The social API is away for about a quarter of an hour,** until Pixamind has caught up. If your node serves an application, bring the new stack up on a second machine first, or point the application to another node until then.
+- **The chain calls are away for about two minutes, the social API for about a quarter of an hour,** until Pixamind has caught up. On a four-core machine the node followed the head again after 86 to 111 seconds, and the posts were back after 9 to 11 minutes. If your node serves an application, bring the new stack up on a second machine first, or point the application to another node until then.
 - **A node whose service is still called `haf`** gets the new name with the same commands. The [section below](#the-service-haf-becomes-paf) is then done too.
 - **The `rm -rf` line keeps** `pixagram-haf/haf_postgresql_conf.d/`, and the block log in `pixagram/` is not touched.
-- **If `grep` still shows 1.31.1 after a clean `git pull`,** and `git diff docker-compose.yml` shows no change of yours, the new images are not in the repository yet. Nothing has changed on your node: run `git pull` again later, and in time for 2026-12-31 12:00 UTC.
+- **If `grep` shows nothing after a clean `git pull`,** and `git diff docker-compose.yml` shows no change of yours, your clone does not follow the repository: `git status` has to name the branch `main`, and `git remote -v` has to show `pixagram-blockchain/pixa-node-api` or its earlier name, `pixagram-node`. The new images have been in the repository since December 2026. Nothing has changed on your node: correct the clone and paste the block again.
 - **If `git pull` refuses, or you put the 1.31.1 images back by hand before,** look at `git diff docker-compose.yml`. Move settings of yours, for example ports bound to 127.0.0.1, to `docker-compose.override.yml` ([Close the local ports](#close-the-local-ports)). Then run `git checkout docker-compose.yml` and `git pull` again. If git names `pixagram/config.ini`, keep a copy, run `git checkout pixagram/config.ini`, pull, and put your change back in.
 - **A node that already runs 1.32.1,** because you set the images by hand, needs neither the replay nor the `rm -rf`: after the pull, run `docker compose down --remove-orphans` and `docker compose up -d`.
 
@@ -241,7 +242,7 @@ Then run the three calls of [Check that it serves](#check-that-it-serves). Clien
 
 ### The service `haf` becomes `paf`
 
-Pixagram's HAF is named [PAF](../21-reference/glossary.md#paf) since December 2026, and the service follows its repository: `haf` is `paf`, and its container `haf_container` is `paf_container`. The image, the data directory, the database and the ports stay as they are, so nothing is replayed or synced again. A node already on 1.31.1 takes the new name like this, as long as `grep image: docker-compose.yml` still shows 1.31.1 after the pull. **If it shows 1.32.1, stop here** and use [the upgrade to 1.32.1](#upgrade-to-1321-for-hardfork-32) instead: the new images refuse the old state files, and that upgrade brings the new name as well.
+Pixagram's HAF is named [PAF](../21-reference/glossary.md#paf) since December 2026, and the service follows its repository: `haf` is `paf`, and its container `haf_container` is `paf_container`. This is the record of that change, made in December 2026 on nodes that stayed on 1.31.1: the image, the data directory, the database and the ports stayed as they were, so nothing was replayed or synced again. **Don't run the commands below today.** `git pull` now brings 1.32.1, and its images refuse the old state files. Use [the upgrade to 1.32.1](#upgrade-to-1321-for-hardfork-32) instead: it brings the new name as well.
 
 ```bash
 git pull                                   # the compose file with the service under its new name
@@ -260,7 +261,7 @@ docker compose up -d
 
 ## Get listed
 
-Once both checks pass, ask the maintainers to add your node to the app's node list ([`DEFAULT_NODES`](https://github.com/pixagram-blockchain/pixagram-ui-dev/blob/ca1d15762b52ec08f33c69ca9afa34bb78c0df52/src/js/utils/constants.js#L94)), and name it on your witness page if you run one. A node in a region the others do not cover, such as Africa or South Asia on 2026-10-05, helps users there most.
+Once both checks pass, ask the maintainers to add your node to the app's node list ([`DEFAULT_NODES`](https://github.com/pixagram-blockchain/pixagram-blockchain.github.io/blob/8632d5d/src/js/utils/constants.js#L116)), and name it on your witness page if you run one. A node in a region the others do not cover, such as Africa or South Asia on 2026-10-05, helps users there most.
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # JSON-RPC Surface
 
-> **Status: Live.** Six public nodes running hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Since hardfork 31 (2026-12-21) nodes serve Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). Hardfork 32 (2026-12-31) needs release 1.32.1, which adds four methods ([From release 1.32](#from-release-132)). On 2026-12-28 `api.pixagram.com` ran 1.31.1.
+> **Status: Live.** The tables describe hived 1.30.0, Hivemind at commit `5765e21` and the gateway at commit `4a271e8`; what later releases changed is said where it applies. Methods and limits were checked on `api.pixagram.com` on 2026-10-08. Since hardfork 31 (2026-12-21) nodes serve Pixamind in Hivemind's place, with further namespaces ([From release 1.31.1](#from-release-1311)). Hardfork 32 (2026-12-31) needs release 1.32.1, which adds four methods ([From release 1.32](#from-release-132)). To see which release a node runs, call `database_api.get_version`.
 
 The Pixa chain's API is Hive's JSON-RPC over HTTPS, so Hive's method documentation at [developers.hive.io](https://developers.hive.io/) applies with PIXA for HIVE and PXS for HBD. This page records what the public nodes actually serve: the endpoints, the namespaces and methods, how a call is routed, batches, limits, errors, the field renames, and what is not served. [Differences from Hive](../09-developers/differences-from-hive.md) explains the differences for a programmer; [Developer Quickstart](../09-developers/developer-quickstart.md) shows first calls.
 
@@ -14,8 +14,9 @@ The Pixa chain's API is Hive's JSON-RPC over HTTPS, so Hive's method documentati
 | `https://blockforge.lol` | the witness `blockforge` | |
 | `https://boitata.quest` | the witness `boitata` | |
 | `https://pixa-dubai.xyz` | the witness `nodeprime` | |
+| `https://whaleapi.net` | the witness `whale` | In the app's node list on 2026-12-30; not part of the checks of October 2026 |
 
-All six run the same stack ([Architecture](../18-infrastructure/architecture.md)) and serve the same chain; a program may use any and should fall back to another on failure, as the app does ([Account Settings](../14-product/account-settings.md#endpoint)). Each answers `GET /health` with `{"status":"ok"}` from the gateway, which says nothing about whether hived behind it is in sync; for that, compare `head_block_number` from `get_dynamic_global_properties` with the clock.
+The first six run the same stack ([Architecture](../18-infrastructure/architecture.md)), and all serve the same chain; a program may use any and should fall back to another on failure, as the app does ([Account Settings](../14-product/account-settings.md#endpoint)). Each answers `GET /health` with `{"status":"ok"}` from the gateway, which says nothing about whether hived behind it is in sync; for that, compare `head_block_number` from `get_dynamic_global_properties` with the clock.
 
 Every call is an HTTPS `POST` to the root path with a JSON-RPC 2.0 body:
 
@@ -28,14 +29,14 @@ curl -s https://api.pixagram.com -H 'Content-Type: application/json' \
 
 ## Namespaces and methods
 
-The gateway in front of each node routes a call by its method name to one of two programs ([Routing](#routing)). `jsonrpc.get_methods` lists hived's 139 methods; Hivemind has no equivalent call, so its 66 are listed here from its code.
+The gateway in front of each node routes a call by its method name to one of two programs ([Routing](#routing)). `jsonrpc.get_methods` lists hived's methods: 139 on release 1.30, 145 on 1.31.1 and four more on 1.32.1. Hivemind has no equivalent call, so its 66 are listed here from its code.
 
 ### Served by hived (139 methods)
 
 | Namespace | Methods | What for |
 |---|---|---|
 | `condenser_api` | 62 | The legacy, array-parameter API most libraries use: accounts, witnesses, blocks, broadcast, conversions, delegations, proposals, market, Resource Credits. 23 further `condenser_api` names are routed to Hivemind (below). |
-| `database_api` | 51 | The same state with object parameters and the HF26 operation form: `find_*` by key, `list_*` by index, `get_config`, `get_hardfork_properties`, `verify_authority`, `verify_signatures` |
+| `database_api` | 51 on release 1.30, 57 on 1.31.1, 61 on 1.32.1 | The same state with object parameters and the HF26 operation form: `find_*` by key, `list_*` by index, `get_config`, `get_hardfork_properties`, `verify_authority`, `verify_signatures` |
 | `account_history_api` | 4 | `get_account_history`, `get_ops_in_block`, `get_transaction`, `enum_virtual_ops`; irreversible blocks only |
 | `block_api` | 3 | `get_block`, `get_block_header`, `get_block_range` |
 | `rc_api` | 7 | `find_rc_accounts`, `list_rc_accounts`, `list_rc_direct_delegations`, `get_resource_params`, `get_resource_pool`, `get_rc_stats`, `get_rc_operation_stats` |
@@ -59,15 +60,15 @@ curl -s https://api.pixagram.com -H 'Content-Type: application/json' \
 | Namespace | Methods | What for |
 |---|---|---|
 | `bridge` | 25 | The app's API: `get_ranked_posts`, `get_account_posts`, `get_account_posts_by_tag`, `get_post`, `get_post_header`, `get_discussion`, `normalize_post`, `get_profile`, `get_profiles`, `get_relationship_between_accounts`, `get_follow_list`, `does_user_follow_any_lists`, `account_notifications`, `post_notifications`, `unread_notifications`, `get_community`, `get_community_context`, `list_communities`, `list_pop_communities`, `list_community_roles`, `list_subscribers`, `list_all_subscriptions`, `get_trending_topics`, `get_payout_stats`, `list_muted_reasons_enum` |
-| `condenser_api` (23 names routed by the gateway) | 21 working | `get_content`, `get_content_replies`, `get_discussions_by_trending`, `_by_hot`, `_by_created`, `_by_blog`, `_by_feed`, `_by_comments`, `_by_author_before_date`, `get_replies_by_last_update`, `get_post_discussions_by_payout`, `get_comment_discussions_by_payout`, `get_followers`, `get_following`, `get_follow_count`, `get_blog`, `get_blog_entries`, `get_reblogged_by`, `get_active_votes`, `get_trending_tags`, `get_account_reputations`. The other two routed names, `get_discussions_by_promoted` and `get_account_votes`, fail ([What is not served](#what-is-not-served)). |
+| `condenser_api` (23 names routed by the gateway) | 21 working | `get_content`, `get_content_replies`, `get_discussions_by_trending`, `_by_hot`, `_by_created`, `_by_blog`, `_by_feed`, `_by_comments`, `_by_author_before_date`, `get_replies_by_last_update`, `get_post_discussions_by_payout`, `get_comment_discussions_by_payout`, `get_followers`, `get_following`, `get_follow_count`, `get_blog`, `get_blog_entries`, `get_reblogged_by`, `get_active_votes`, `get_trending_tags`, `get_account_reputations`. Of the other two routed names, `get_account_votes` fails ([What is not served](#what-is-not-served)), and `get_discussions_by_promoted` failed on Hivemind and answers from release 1.31.1. |
 | `follow_api` | 7 | `get_followers`, `get_following`, `get_follow_count`, `get_blog`, `get_blog_entries`, `get_reblogged_by`, `get_account_reputations` |
 | `tags_api` | 11 | `get_discussion`, `get_content_replies` and the `get_discussions_by_*` and `_discussions_by_payout` family |
 
-Hivemind also implements `database_api.find_comments`, `find_votes` and `list_votes`, `hive.get_info`, `hive.db_head_state` and a `search-api.find_text`, but the public nodes' gateway does not route any of them to it ([What is not served](#what-is-not-served)). Its dispatcher also names `condenser_api.get_state` and `get_account_votes`, only to answer that they are not supported.
+Hivemind also implements `database_api.find_comments`, `find_votes` and `list_votes`, `hive.get_info`, `hive.db_head_state` and a `search-api.find_text`, but the gateway routes only the three `database_api` methods to the indexer, and only from release 1.31.1 ([What is not served](#what-is-not-served)). Its dispatcher also names `condenser_api.get_state` and `get_account_votes`, only to answer that they are not supported.
 
 ## From release 1.31.1
 
-A node set up from the `pixa-node-api` repository at release 1.31.1 runs Pixamind 1.0.0 where the tables above say Hivemind. Pixamind serves Hivemind's 66 methods with the same parameters and results, and the gateway routes further calls to it. What follows was read from the gateway's configuration and from Pixamind's code, and the calls marked ✓ were answered through the gateway by the repository's stack check on 2026-12-12. No public node ran it on that day: `api.pixagram.com` answered `Could not find API pixamind_api`.
+A node set up from the `pixa-node-api` repository at release 1.31.1 runs Pixamind 1.0.0 where the tables above say Hivemind. Pixamind serves Hivemind's 66 methods with the same parameters and results, and the gateway routes further calls to it. What follows was read from the gateway's configuration and from Pixamind's code, and the calls marked ✓ were answered through the gateway by the repository's stack check on 2026-12-12. No public node ran it on that day; `api.pixagram.com` has run it since December 2026. `pixamind_api.get_info` says which version of Pixamind a node runs.
 
 | Namespace | Methods | What for |
 |---|---|---|
@@ -112,7 +113,7 @@ curl -s https://api.example.com -H 'Content-Type: application/json' \
 
 ## From release 1.32
 
-Release 1.32.1, the node for [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31), adds four methods to `database_api`. The gateway sends that namespace to hived.
+Release 1.32.1, the node for [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31), adds four methods to `database_api`. The gateway sends them to hived.
 
 | Method | Parameters | Returns |
 |---|---|---|
@@ -126,19 +127,21 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","method":"database_api.find_account_restrictions","params":{"accounts":["your-account"]},"id":1}'
 ```
 
-An empty `restrictions` means that no counting witness names the account. Until hardfork 32 starts, `get_blacklist_witnesses` lists no witnesses and every list is empty. `database_api.find_accounts` gains five fields and `find_witnesses` two ([Data Model](../11-protocol-reference/data-model.md#from-release-132)). `condenser_api` does not serve them.
+A node that still runs 1.31.1 answers `Could not find method find_account_restrictions`. An empty `restrictions` means that no counting witness names the account. Until hardfork 32 starts, `get_blacklist_witnesses` lists no witnesses and every list is empty. `database_api.find_accounts` gains five fields and `find_witnesses` two ([Data Model](../11-protocol-reference/data-model.md#from-release-132)). `condenser_api` does not serve them.
+
+Pixamind 1.1.0, the indexer that goes with release 1.32.1, adds two methods: `pixamind_api.get_account_restrictions` (`accounts`, at most 100 names) and `pixamind_api.list_restrictions` (`blacklist`, `start`, `limit` up to 1,000). They say which accounts are restricted and since when, not which witnesses name them. `bridge.account_notifications` gets three more types: `nft_sold`, `nft_royalty` and `nft_transfer`.
 
 ## Routing
 
 The gateway reads the `method` of each request ([`nginx.conf:18-51, 160-200`][nginx]):
 
 1. The 23 `condenser_api` names above go to Hivemind.
-2. Any method whose namespace is `bridge`, `follow_api` or `tags_api` goes to Hivemind.
+2. Any method whose namespace is `bridge`, `follow_api` or `tags_api` goes to Hivemind. From release 1.31.1 the five `pixamind_*` namespaces and `database_api.find_comments`, `find_votes` and `list_votes` go to the indexer too.
 3. Everything else goes to hived, after the gateway renames 19 Pixa field names in the body to Hive's ([Field renames](#field-renames)).
 
 Two consequences of how it reads the body:
 
-- **Two routed names fail.** `condenser_api.get_discussions_by_promoted` is on the gateway's Hivemind list but this Hivemind has no promoted sort, and `condenser_api.get_account_votes` is routed to Hivemind, which answers that it is no longer supported. `condenser_api.get_state`, which Hive front ends once used, is not on the list and reaches hived, which does not have it either.
+- **One routed name fails.** `condenser_api.get_account_votes` goes to the indexer, which answers that it is no longer supported. `condenser_api.get_discussions_by_promoted` failed on Hivemind and answers from release 1.31.1. `condenser_api.get_state`, which Hive front ends once used, is not on the list and reaches hived, which does not have it either.
 - **A body larger than the gateway's buffer, about 10 KiB, is not read.** It goes to hived unrouted and unrenamed. A large `bridge` call therefore fails with `Could not find API bridge`, and a large broadcast keeps the bytes you signed, which is why the rename defect does not affect big artworks ([Differences from Hive](../09-developers/differences-from-hive.md#known-issue-renames-inside-text)).
 
 ## Batches
@@ -186,9 +189,9 @@ Both programs answer a failed call with a JSON-RPC error object. Their shapes di
 | hived, a rule or check failed during the call | `-32003` | The assertion text, which is the message quoted on [Operations Reference](../11-protocol-reference/operations-reference.md) and [Transaction Lifecycle](../11-protocol-reference/transaction-lifecycle.md) | an object with `code`, `name`, `message` and a `stack` of frames |
 | hived, parameters that do not parse | `-32002` | `Parse Error` | the same shape |
 | hived, no `params` member | `-32001` | `A member "params" does not exist` | |
-| hived, unknown method or namespace | `-32601` | `Could not find method <name>` or `Could not find API <namespace>` | |
+| hived, unknown method or namespace | `-32002` | `Could not find method <name>` or `Could not find API <namespace>` | |
 | hived, malformed request | `-32600` | `jsonrpc value is not "2.0"`, `A member "method" does not exist`, or a bad `id` | |
-| hived, body that is not JSON | `-32700` | `Parse Error` | |
+| hived, body that is not JSON | `-32000` | `Parse Error` | |
 | hived, busy | `-32003` | `Unable to acquire database lock`, which a client should retry | |
 | hived, other server error | `-32000` | `Array is invalid`, `Unknown error - parsing rpc message failed` | |
 | Hivemind | `-32602`, `-32601`, `-32000` | `Invalid parameters`, `Method not found`, or the error text | Often a plain string |
@@ -197,7 +200,7 @@ Two more differences: hived returns `id` as sent, Hivemind returns it as a strin
 
 ## Field renames
 
-In responses from hived, the gateway renames 28 Hive field names to Pixa's; in requests to hived, 19 of them the other way ([the table](../09-developers/differences-from-hive.md#field-renames)). Hivemind's responses are not renamed, and neither program's **operation** or **method** names change: `database_api.find_hbd_conversion_requests` keeps its name, `author_reward` keeps `hbd_payout`, and `get_config` prints `HIVE_` constants. The renames apply to the whole body, including text, and only to bodies under about 10 KiB; a program that must see the bytes hived stores reads from its own node.
+In responses from hived, the gateway renames 28 Hive field names to Pixa's; in requests to hived, 19 of them the other way ([the table](../09-developers/differences-from-hive.md#field-renames)). The indexer's responses pass through the same renames. No **operation** or **method** name changes: `database_api.find_hbd_conversion_requests` still answers, from release 1.31 also as `find_pxs_conversion_requests`, and `get_config` prints `HIVE_` constants. From release 1.31 the node itself writes Pixa's field names in operations, so `author_reward` has `pxs_payout` ([the list](../09-developers/differences-from-hive.md#from-release-131)). The renames apply to the whole body, including text, and only to bodies under about 10 KiB; a program that must see the bytes hived stores reads from its own node.
 
 ## What is not served
 
@@ -207,8 +210,8 @@ In responses from hived, the gateway renames 28 Hive field names to Pixa's; in r
 | `wallet_bridge_api` | Not loaded on the public nodes, so `cli_wallet` cannot connect to them ([CLI Wallet](../10-node-operators/cli-wallet.md)) | Your own node, or a library |
 | `transaction_status_api` | Not loaded | `database_api.is_known_transaction`, then `condenser_api.get_transaction` once irreversible ([Transaction Lifecycle](../11-protocol-reference/transaction-lifecycle.md#8-irreversible)) |
 | PAF and PAFAH | Installed behind Hivemind but not routed; `account_history_api` is hived's own plugin | hived's `account_history_api` |
-| Hivemind's `database_api.find_comments`, `find_votes`, `list_votes`, `hive.*`, `search-api.find_text` | Routed to hived, which does not have them | `bridge.get_post`, `bridge.get_discussion`, `condenser_api.get_active_votes` |
-| `condenser_api.get_discussions_by_promoted`, `get_account_votes`, `get_state` | The first has no sort behind it, the second Hivemind refuses as no longer supported, the third reaches hived, which lacks it | `bridge.get_ranked_posts` (there is no promoted sort, [Feed and Discovery](../14-product/feed-and-discovery.md#the-four-sorts)); `account_history_api` for an account's votes |
+| The indexer's `hive.*` and `search-api.find_text` | Routed to hived, which does not have them. `database_api.find_comments`, `find_votes` and `list_votes` were in the same case up to 1.30.1 and are served from release 1.31.1 | `pixamind_api.get_info`, `bridge.get_post`, `bridge.get_discussion` |
+| `condenser_api.get_account_votes`, `get_state` | The indexer refuses the first as no longer supported; the second reaches hived, which lacks it | `account_history_api` for an account's votes; `bridge.get_ranked_posts` for a list of posts |
 | A search API | The app's search calls a separate service run by the operator, with no published API ([Search](../14-product/search.md)) | `condenser_api.lookup_accounts`, `bridge.list_communities`, `bridge.get_trending_topics` |
 | OpenAPI document | hived ships one in its source; no node serves it | [developers.hive.io](https://developers.hive.io/) and `jsonrpc.get_signature` |
 | A test network | None is public | A local node with `--chain-id` of your own ([Run a Node](../10-node-operators/run-a-node.md)) |
@@ -218,7 +221,7 @@ In responses from hived, the gateway renames 28 Hive field names to Pixa's; in r
 Three things a program must know when it reads social data from the public nodes:
 
 - **Reputation is empty.** The tracker that computes it for Hivemind does not run on the public nodes, so `condenser_api.get_account_reputations` as routed to Hivemind returns 0 for every account, and `bridge.get_profile`, `bridge.get_account_posts` and `bridge.get_ranked_posts` return 25, the bottom of Hivemind's display scale, for everyone. hived's `reputation_api.get_account_reputations` has the real figures ([Data Model](../11-protocol-reference/data-model.md#derived-paf-and-hivemind)).
-- **Vote `rshares` are a million times the chain's** for votes cast before block 905,693 and equal to the chain's after ([Differences from Hive](../09-developers/differences-from-hive.md#hivemind)).
+- **Vote `rshares` were scaled up to release 1.30.1.** Hivemind gave votes cast before block 905,693 a million times the chain's value. A node synced with Pixamind gives the chain's value for every vote ([Differences from Hive](../09-developers/differences-from-hive.md#hivemind)).
 - **Posts are Hivemind's copies.** hived serves no post text, and the gateway sends `get_content` and `get_active_votes` to Hivemind, although hived could answer the second from its own state ([Data Model](../11-protocol-reference/data-model.md#derived-the-hived-state)).
 
 ## Compared with Hive
@@ -230,7 +233,7 @@ Three things a program must know when it reads social data from the public nodes
 | `bridge` result limit | 100 on most nodes | 20 |
 | Hivemind reputation | computed | not computed on the public nodes: 0 or 25 for everyone |
 | Account history | HAfAH on most nodes | hived's `account_history_rocksdb` plugin |
-| Field names | Hive's | Pixa's through the gateway, Hive's from hived |
+| Field names | Hive's | Pixa's through the gateway; from hived directly, Hive's up to 1.30.1 and Pixa's from release 1.31 |
 
 ## Sources
 

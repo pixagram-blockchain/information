@@ -1,6 +1,6 @@
 # SDKs and Libraries
 
-> **Status: Live.** Versions read from the npm registry on 2026-10-05. Behaviour tested on that date with `@pixagram/dpixa` 1.5.4 and `@hiveio/dhive` 1.3.2 against `api.pixagram.com`. `@pixagram/dpixa` 1.7.0, for hardfork 31, was published on 2026-12-11; what was checked of it on 2026-12-12 is in [dpixa 1.7.0](#dpixa-170).
+> **Status: Live.** Versions read from the npm registry on 2026-10-05. Behaviour tested on that date with `@pixagram/dpixa` 1.5.4 and `@hiveio/dhive` 1.3.2 against `api.pixagram.com`. `@pixagram/dpixa` 1.7.0, for hardfork 31, was published on 2026-12-11; what was checked of it on 2026-12-12 is in [dpixa 1.7.0](#dpixa-170). The newest version is 1.10.0, on npm since 2026-12-30, for hardfork 32 ([below](#for-hardfork-32)).
 
 This page lists the libraries and tools for building on the Pixa chain, says which of them can sign which operations, and records the quirks of the current versions with a workaround for each. It ends with a test you can run on any library before you trust it with a key.
 
@@ -90,8 +90,8 @@ Nothing else on this page was run again with 1.7.0: the examples and the quirks 
 [Hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) adds no operation that users sign, so a library that signs today goes on signing. It changes three things a program may rely on:
 
 - **Two virtual operations,** 95 and 96. A library that refuses unknown virtual operations in blocks or in an account's history has to know them ([Operations Reference](../11-protocol-reference/operations-reference.md#from-hardfork-32)).
-- **Four keys of `witness_set_properties`,** for the witnesses' lists. `@pixagram/dpixa` publishes and reads the lists from version 1.10.0. An older version, or a library without a serializer for these keys, cannot publish one; `cli_wallet` of 1.32.1 can ([CLI Wallet](../10-node-operators/cli-wallet.md#the-witness-lists-from-release-1321)).
-- **New reads** in `database_api`. Any library that can send a raw JSON-RPC call reaches them.
+- **Four keys of `witness_set_properties`,** for the witnesses' lists. `@pixagram/dpixa` publishes and reads the lists from version 1.10.0, on npm since 2026-12-30 (`npm install @pixagram/dpixa@1.10.0`). An older version, or a library without a serializer for these keys, cannot publish one; `cli_wallet` of 1.32.1 can ([CLI Wallet](../10-node-operators/cli-wallet.md#the-witness-lists-from-release-1321)).
+- **New reads** in `database_api`. Any library that can send a raw JSON-RPC call reaches them; `@pixagram/dpixa` 1.10.0 has `client.database.getConversionPower(name)` and `client.blacklist`. They need a node on release 1.32.1; `database_api.get_version` says what a node runs.
 
 ### Quirks in 1.5.4
 
@@ -193,8 +193,8 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 
 | Package | Version | What it does | Licence |
 |---|---|---|---|
-| `dpixa` | 1.5.4 on 2026-10-05; 1.7.0 on 2026-12-11; 1.10.0 for hardfork 32 | The chain client ([above](#dpixa)) | BSD-3-Clause-No-Military-License |
-| `lacerta-db` | 0.16.0 | On-device database on IndexedDB, with indexes and encryption | MIT |
+| `dpixa` | 1.5.4 on 2026-10-05; 1.7.0 on 2026-12-11; 1.10.0 on 2026-12-30, for hardfork 32 | The chain client ([above](#dpixa)) | BSD-3-Clause-No-Military-License |
+| `lacerta-db` | 0.16.0 on 2026-10-05; 0.18.0 on 2026-12-30 | On-device database on IndexedDB, with indexes and encryption | MIT |
 | `turboserial` | 0.5.2 | Binary serialization of JavaScript values, including typed arrays, `BigInt`, `Map`, `Set` and circular references | MIT |
 | `turbobase64` | 1.0.1 | Base64 encoding and decoding | MIT |
 | `pixahash` | 0.1.0 | A fast non-cryptographic hash in WebAssembly | MIT |
@@ -206,9 +206,11 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 | `nsfw` | 0.1.4 | NSFW image classification in the browser | Apache-2.0 |
 | `nsfw-lite` | 0.5.6 | A smaller NSFW classifier, tuned for pixel art | Apache-2.0 |
 | `toxicity` | 1.0.1 | Toxicity classification of text, offline | See the package's model licence |
-| `paph-js` | 5.3.0 | PAPH, a perceptual hash for pixel art, to tell a copy from a coincidence | MIT |
+| `paph-js` | 5.3.1 | PAPH, a perceptual hash for pixel art, to tell a copy from a coincidence | MIT |
 | `paph3` | 3.0.1 | The previous version of PAPH | MIT |
 | `pixa-vault` | 1.0.4 | Key storage with Argon2id, ChaCha20-Poly1305 and BLAKE3, in WebAssembly | MIT |
+| `heic` | 0.1.1 | Detects HEIC and HEIF files and decodes them in the browser, in WebAssembly | AGPL-3.0-only |
+| `eve` | 0.1.0 | A small NSFW image classifier for the browser, with resizing suited to pixel art | Apache-2.0 |
 
 ## Tools
 
@@ -224,6 +226,6 @@ The Pixagram app is built from these packages, published under the `@pixagram` s
 - **dpixa 1.7.0** on [npm](https://www.npmjs.com/package/@pixagram/dpixa), published 2026-12-11 22:24 UTC; its [README](https://github.com/pixagram-blockchain/pixaclient/blob/962e3af/README.md) in `pixagram-blockchain/pixaclient` at commit `962e3af`. Installed and loaded on 2026-12-12; the methods of `client.nft` were listed from the installed package and not called.
 
 - **dpixa** 1.5.4 on [npm](https://www.npmjs.com/package/@pixagram/dpixa); source at commit [`fddb47d`](https://github.com/pixagram-blockchain/pixaclient/tree/fddb47d677bf6b2364c1a7bcaba704208432071c): options in [`src/client.ts:131-180`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/client.ts#L131-L180); testnet in [`src/client.ts:288-300`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/client.ts#L288-L300) and [`src/parameters.ts`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/parameters.ts); amounts in [`src/chain/asset.ts:86-98`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/chain/asset.ts#L86-L98); broadcast in [`src/helpers/broadcast.ts:312-363`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/helpers/broadcast.ts#L312-L363); witness properties in [`src/utils.ts:207-271`](https://github.com/pixagram-blockchain/pixaclient/blob/fddb47d677bf6b2364c1a7bcaba704208432071c/src/utils.ts#L207-L271).
-- **Package versions and licences:** `https://registry.npmjs.org/@pixagram/<name>/latest`, read on 2026-10-05. Descriptions from the developer site, [pixa.org](https://pixa.org/library.html).
+- **Package versions and licences:** `https://registry.npmjs.org/@pixagram/<name>/latest`, read on 2026-10-05; `dpixa` 1.10.0, `lacerta-db` 0.18.0, `paph-js` 5.3.1, `heic` and `eve` on 2026-12-30. The descriptions of October come from pixa.org's former library page, whose address now leads here.
 - **dhive** [1.3.2](https://www.npmjs.com/package/@hiveio/dhive), tested on 2026-10-05.
 - **witness-status** at commit [`a376149`](https://github.com/pixagram-blockchain/witness-status/tree/a376149c1c04e97d1b2391d4394699c6dc8c202c): exit codes in its [README](https://github.com/pixagram-blockchain/witness-status/blob/a376149c1c04e97d1b2391d4394699c6dc8c202c/README.md).

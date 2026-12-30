@@ -55,10 +55,10 @@ An open search is part of the page address, so it can be shared and comes back w
 | Tags outside the 100 trending ones | The app matches only that list; any tag can still be opened by typing it | `/trending/<tag>` |
 | Artworks marked NSFW | Excluded by the app on every request | Feeds, with the NSFW setting on ([Account Settings](account-settings.md#content)) |
 | Posts and artworks the service has not indexed yet | The service indexes on its own schedule; the app does not know how far behind it is | Feeds |
-| Anything by visual similarity | The published perceptual hash, PAPH, is not used by the app or the service ([PAPH](../15-search-and-indexing/paph.md)) | — |
+| A picture, as the search term | The search box takes only text. Copies and similar artworks that the service has found are shown in an artwork's details instead ([PAPH](../15-search-and-indexing/paph.md)) | An artwork's details, under **Originality** |
 | A search API for other programs | The service has no published interface or terms; it may change without notice | The chain's own calls above |
 
-The app bundles `@pixagram/pixahash`, but for a different purpose: hashing an artwork's content when it is stored on the device ([`png-db.js:1`][pngdb]). No perceptual or similarity search runs anywhere in the app.
+The app bundles `@pixagram/pixahash`, but for a different purpose: hashing an artwork's content when it is stored on the device ([`png-db.js:1`][pngdb]). The app itself runs no perceptual or similarity search. Since December 2026 it shows, in an artwork's details, the copies and the similar artworks that the operator's search service has found.
 
 ## What the chain, the indexer, the service and the app each decide
 

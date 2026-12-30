@@ -141,7 +141,7 @@ rpc condenser_api.get_accounts '[["pixa.rex","pixa.team","pixa.omnibus","steem.d
 rpc database_api.list_proposals '{"start":[""],"limit":50,"order":"by_creator","order_direction":"ascending","status":"active"}'
 ```
 
-The public endpoint returns `pxs_balance`. A node queried directly returns `hbd_balance`.
+The public endpoint returns `pxs_balance`, and so does a node of release 1.31 or later when you ask it directly. Up to 1.30.1 a node returned `hbd_balance`.
 
 ## Notes for developers
 

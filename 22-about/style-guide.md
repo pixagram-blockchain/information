@@ -101,7 +101,7 @@ These appear in older posts, articles and documentation. Do not reuse them. When
 | pixagram.dev as an API endpoint | `api.pixagram.com` or another public node | It no longer serves an API. |
 | Pixa Operations S.A. | Pixa Rex S.A. | Pixa Rex S.A. replaced it as operator. |
 | Links to the repositories `witness` and `pixagram-node` of `pixagram-blockchain` | `pixa-node-witness`, `pixa-node-api` | The two setups were renamed in December 2026. GitHub redirects the earlier links, but only until another repository takes the name. |
-| Links to the repository `haf` of `pixagram-blockchain`; HAF and HAfAH as the names of what Pixa's nodes run | `paf`; PAF and PAFAH | The framework was named PAF and its repository `paf` in December 2026, and HAfAH was forked as `pafah`. GitHub redirects the earlier links, but only until another repository takes the name; a tag or a commit keeps its name and changes only the repository's. The image `pixarex/haf:1.31.1` keeps its name. |
+| Links to the repository `haf` of `pixagram-blockchain`; HAF and HAfAH as the names of what Pixa's nodes run | `paf`; PAF and PAFAH | The framework was named PAF and its repository `paf` in December 2026, and HAfAH was forked as `pafah`. GitHub redirects the earlier links, but only until another repository takes the name; a tag or a commit keeps its name and changes only the repository's. The image `pixarex/haf:1.31.1` keeps its name; from release 1.32.1 the image is `pixarex/paf`. |
 | Links to the repositories `pixagram`, `hivemind` and `dpixa` of `pixagram-blockchain` | `pixacore`, `pixamind`, `pixaclient` | The code moved in 2026-11. The new repositories hold the earlier commits, so a permalink keeps its commit and changes only the repository's name. |
 | `pixa.ico`, "ICO pool", "ICO" | `pixa.rex`; "token generation event (TGE)" | The account name never shipped, and "ICO" presents tokens as an investment offering. |
 | Pixagram AG | Pixagram SA | The company presents itself publicly as Pixagram SA. |
@@ -113,7 +113,7 @@ These appear in older posts, articles and documentation. Do not reuse them. When
 | "300,000 TPS", "10,000 TPS" | "capacity is bounded by block size; no benchmark has been published" | Nothing has measured these figures. |
 | "72 kB posts", "128 KiB transaction limit" | link to [Transaction and block size](../21-reference/chain-parameters.md#transaction-and-block-size) | Neither limit exists. |
 | "base64 PNG and WebP posts", "fully on-chain, no hashes" (about everything) | "Artworks are stored in the post itself as lossless WebP. Images inside blog posts are links to files hosted elsewhere; the editor uploads them to Arweave." | Blog images are links. |
-| "zero fees", "no fees" | "Most operations carry no fee. Opening an account, creating a proposal and converting PIXA to PXS each cost one." | Three operations do charge a fee. |
+| "zero fees", "no fees" | "Most operations carry no fee. Opening an account, creating a proposal, converting PIXA to PXS and minting an NFT each cost one." | Four operations do charge a fee. |
 | "deflationary" | issuance and burn figures | PIXA is issued in every block. |
 | "21 witnesses required", or "21 witnesses" as a current fact | "up to 21 elected, 1 required; *N* active today" | One witness is enough to run the chain, and the live count changes: 8 on 2026-10-08, 21 on 2026-11-03. |
 | "250k PXS" or "250,000 PXS" for the fund's seed | 245,098.039 PXS, or about 245,098 PXS | The seed is 25,000,000 PIXA ÷ 102, the genesis feed. |

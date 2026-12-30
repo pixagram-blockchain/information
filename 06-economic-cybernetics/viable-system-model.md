@@ -30,7 +30,7 @@ The model rests on Ashby's law of requisite variety: a regulator must be able to
 | 1 · Operations | The Atlas: PIXA and Pixa Power, the activity that bears the load | `current_supply`; publishing, curating and producing blocks. Buying and selling artworks as NFTs since hardfork 31 (2026-12-21). | Exact for the base. The activity behind it is young. |
 | 2 · Coordination | The 13-week power-down; the block cadence and the median window damp clashing reports | 13 weekly instalments, 3-second blocks, the 84-sample median, the 3.5-day conversion delay | Exact |
 | 3 · Control | The haircut over a corridor; the audit is the chain's continuous reading of the collateral ratio | The print stop at a debt ratio of 20% (from hardfork 32 printing shrinks from 10% and stops at 15%), and the haircut above 30%. The chain recomputes the debt ratio every block for printing and every hour for the haircut. | Exact in mechanism. The corridor is not in the code. |
-| 4 · Intelligence | The Oracle reads the real-goods environment and reports which way to lean | The witnesses' feeds. Since mid-October most read PIXA's market and their own countries' Big Macs; on 2026-11-03 the median still rested on the placeholder that seven publish. | A signal in the feeds, not yet in the median |
+| 4 · Intelligence | The Oracle reads the real-goods environment and reports which way to lean | The witnesses' feeds. Since mid-October most read PIXA's market and their own countries' Big Macs; on 2026-11-03 the median still rested on a placeholder, and by 2026-12-16 on feeds that read a market. | A signal, which reaches the median within about two days |
 | 5 · Policy | Binding witness consensus holds the identity: PXS measures purchasing power, not a fiat number | The Big Mac reference lives in the feed software and the documentation. The code still names the unit HBD and accepts any feed. Rules change by hardfork. | Weakest: the identity is a convention, not a rule |
 | Algedonic alert | The haircut switching on at the corridor's edge | Each hour the haircut applies, the chain records a `system_warning` operation | Exact in mechanism: the chain emits the alarm itself, though below 7/3 rather than at the design's 3 |
 
@@ -63,7 +63,7 @@ The audit channel, 3\*, is public. The chain recomputes the debt ratio in every 
 
 ### 4 · Intelligence: the Oracle
 
-System 4 looks outward and ahead. On chain, it looks outward through the witnesses' feeds. Until mid-October it saw a constant: every feed divided by the same placeholder, so the system had no reading of PIXA's market. Since then most feeds read PIXA's one market and the Big Mac of their witness's country, so the channel carries a signal. The median, which is what the regulator acts on, still rested on placeholder values on 2026-11-03 ([what it reads today](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). Nothing on chain looks ahead. Anticipation happens off chain, in people: witnesses who change their software, and developers who propose hardforks.
+System 4 looks outward and ahead. On chain, it looks outward through the witnesses' feeds. Until mid-October it saw a constant: every feed divided by the same placeholder, so the system had no reading of PIXA's market. Since then most feeds read PIXA's markets, one at first and, with `bigmac-feed` since v1.5.0, two, and the Big Mac of their witness's country, so the channel carries a signal. The median, which is what the regulator acts on, still rested on placeholder values on 2026-11-03 and had left them by 2026-12-16 ([what it reads today](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today)). Nothing on chain looks ahead. Anticipation happens off chain, in people: witnesses who change their software, and developers who propose hardforks.
 
 ### 5 · Policy
 
@@ -93,9 +93,9 @@ The network in turn sits inside larger systems: the markets PIXA may trade on, t
 
 ## What the mapping shows, and what it cannot
 
-**It shows** what each mechanism is for. The haircut is a control function, not a guarantee. The medians are coordination. The feed is a sensor, and today a sensor that reads nothing.
+**It shows** what each mechanism is for. The haircut is a control function, not a guarantee. The medians are coordination. The feed is a sensor, and since December its median carries what the witnesses read on PIXA's markets.
 
-**It locates the gaps.** Intelligence has no signal yet, policy rests on few hands, and the base is mostly undistributed.
+**It locates the gaps.** Intelligence has a signal, but a young one and from thin markets; policy rests on few hands, and the base is mostly undistributed.
 
 **It cannot prove viability.** Beer's model lists the functions a viable system needs; having them does not make a system survive. A mapping like this one can be drawn for almost any organisation. Its value lies in the gaps it reveals, not in the fit it claims.
 

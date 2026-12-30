@@ -9,13 +9,13 @@ The Decentralized Pixa Fund (DPF) is the community's treasury. It is held by `pi
 | Source | Since genesis, to 2026-10-05 15:00 UTC |
 |---|---|
 | Seed at genesis | 245,098.039 PXS |
-| Share of issuance: 15% nominal, converted to PXS in every block | 1,778.751 PXS; 57.6 PXS a day then, about 78 since hardfork 30 |
+| Share of issuance: 15% nominal, converted to PXS in every block | 1,778.751 PXS; 57.6 PXS a day then, about 78 after hardfork 30, about 3.7 on 2026-12-30 |
 | Proposal fees, which are paid into the fund | 3,661.000 PXS from three proposals |
 | PIXA sent to the fund, converted to PXS at once | none so far |
 | Paid out to proposals | −1,232.827 PXS |
 | **Balance** | **249,304.963 PXS** |
 
-**What the fund actually receives from issuance.** The fund's share is converted to PXS at the median feed. Until hardfork 30 each block's share was rounded down to 0.001 PXS: at 51.833 PIXA per PXS the fund received 0.002 of the 0.0027 PXS due, about 74% of its nominal share, and a median above about 140 PIXA per PXS would have rounded it to nothing. Since 2026-10-07 consecutive blocks pay the exact share between them, 0.002 or 0.003 PXS each, about 78 PXS a day ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md#where-new-tokens-go)). Hourly proposal payments stopped losing their rounding the same way; before, a proposal paying less than 0.024 PXS a day received nothing.
+**What the fund actually receives from issuance.** The fund's share is converted to PXS at the median feed. Until hardfork 30 each block's share was rounded down to 0.001 PXS: at 51.833 PIXA per PXS the fund received 0.002 of the 0.0027 PXS due, about 74% of its nominal share, and a median above about 140 PIXA per PXS would have rounded it to nothing. Since 2026-10-07 consecutive blocks pay the exact share between them: at the feed of that time 0.002 or 0.003 PXS each, about 78 PXS a day. The higher the median, the fewer PXS the share makes: on 2026-12-30, at a median of about 1,700 PIXA per PXS, it was 0.155 PXS an hour, about 3.7 PXS a day ([Supply, Inflation and Yield](../04-tokens-and-economy/supply-inflation-and-yield.md#where-new-tokens-go)). Hourly proposal payments stopped losing their rounding the same way; before, a proposal paying less than 0.024 PXS a day received nothing.
 
 ## How it pays
 
@@ -73,7 +73,7 @@ The fund cannot be spent any other way. No person, company or foundation holds i
 ## What to keep in mind
 
 - **Few voters.** On 2026-10-05, four accounts voted for the funded proposal, and a single account set the threshold ([Decentralization and Safeguards](decentralization-and-safeguards.md)).
-- **The fund pays in PXS.** PXS promises no price. From hardfork 32 a recipient can convert, in any 7 days, only PXS worth 5% of its Pixa Power. A recipient who converts PXS receives PIXA at the median feed in force 3.5 days later, less any haircut. From hardfork 32 that is never more PIXA than the PXS were worth at the request, and PXS not needed for it come back. On 2026-11-03 that median still rested on a placeholder price for PIXA ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today), [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)). PXS paid out of the fund also counts in the debt ratio, which the fund's own PXS does not ([why it matters](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands)).
+- **The fund pays in PXS.** PXS promises no price. From hardfork 32 a recipient can convert, in any 7 days, only PXS worth 5% of its Pixa Power. A recipient who converts PXS receives PIXA at the median feed in force 3.5 days later, less any haircut. From hardfork 32 that is never more PIXA than the PXS were worth at the request, and PXS not needed for it come back. On 2026-11-03 that median still rested on a placeholder price for PIXA; by 2026-12-16 it had left it ([Oracle and Price Feed](../05-pixa-supra/oracle-and-price-feed.md#what-it-reads-today), [Haircut, Corridor and Settlement](../05-pixa-supra/haircut-corridor-and-settlement.md#converting-pxs-into-pixa)). PXS paid out of the fund also counts in the debt ratio, which the fund's own PXS does not ([why it matters](../05-pixa-supra/haircut-corridor-and-settlement.md#where-the-network-stands)).
 - **A proposal is a public promise, not a contract.** The chain pays a proposal while it ranks above the threshold. It does not check that the work is done. Stakeholders can withdraw their votes at any hour.
 
 ## Inherited → changed

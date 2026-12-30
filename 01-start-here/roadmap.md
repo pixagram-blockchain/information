@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Status:** Live items run on mainnet today. Hardfork 32 is planned, and set for 2026-12-31 12:00 UTC. Last updated 2026-12-29.
+> **Status:** Live items run on mainnet today. Hardfork 32 is planned, and set for 2026-12-31 12:00 UTC. Last updated 2026-12-30.
 
 This page lists what exists, what is committed with a date, and what is only proposed. It replaces the dates in earlier articles, such as a pre-alpha "by May 2025", which have passed. It makes no statement about prices, exchanges or listings.
 
@@ -16,7 +16,7 @@ This page lists what exists, what is committed with a date, and what is only pro
 | Author rewards | 2026-12-21 | Hardfork 31. A vote is worth more the more votes its post has, up to a ceiling ([Proof-of-Brain](../02-social-layer/proof-of-brain.md#from-hardfork-31)) |
 | Wallet | 2026-09-04 | Transfers, staking, delegation, PIXA ↔ PXS conversion, savings, tax reports |
 | Governance | 2026-09-04 | Witness elections and the Decentralized Pixa Fund; the return proposal has been in place since 2026-09-24 |
-| Communities | 2026-09-12 | 12 communities, including the official Proposals, Governance and Development portals; blog posts within them |
+| Communities | 2026-09-12 | 34 communities on 2026-12-30, including the official Proposals, Governance and Development portals; blog posts within them |
 | Accounts | 2026-09 | Free sign-up after phone verification, funded by a DPF proposal through 2026-12-31 |
 | Account recovery | 2026-10-07 | The chain records owner-key history since hardfork 30, so a stolen owner key can be reversed through a recovery partner; the app has no screen for it yet ([Keys and Recovery](../08-guides/keys-and-recovery.md#if-your-keys-are-stolen)) |
 
@@ -52,5 +52,5 @@ Items move from *Proposed* to *Planned* only with a date, and from *Planned* to 
 - Hardfork 32: release 1.32.1 of `pixagram-blockchain/pixacore`.
 - Chain milestones: `condenser_api.get_ops_in_block` for blocks 1 and 402,205; [Chain Parameters](../21-reference/chain-parameters.md).
 - First reward payout after hardfork 29: the `author_reward` operation at 2026-09-18 12:05:30 UTC (account history).
-- Communities: `bridge.list_communities`, read on 2026-10-05.
+- Communities: `bridge.list_communities`, read on 2026-12-30.
 - Account funding: DPF proposal 1 (`database_api.list_proposals`).

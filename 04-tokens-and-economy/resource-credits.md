@@ -14,7 +14,7 @@ Resource Credits replace the fee with an allowance. Your stake entitles you to a
 
 - **Size of the stock.** Your maximum is about **1,000,000 credits per Pixa Power** you can use: your own, plus any lent to you, minus any you have lent out and this week's power-down instalment. Every account also has a small bonus: the account creation fee in force when it was opened, valued in VESTS, even if it was opened with a ticket.
 - **Recharge.** Credits recharge at **20% of the maximum per day**, so an empty account is full again after 5 days.
-- **Spending.** An operation that costs more credits than you hold is rejected by the node you send it to. Credits are checked by each node, not by consensus.
+- **Spending.** An operation that costs more credits than you hold is rejected by the node you send it to. Since hardfork 31 (2026-12-21) this is a rule of consensus: a block that holds a transaction its account cannot pay for is invalid. Before, each node only declined to pass such a transaction on.
 - **Delegation.** You can lend credits to other accounts with a `custom_json` operation (id `rc`, action `delegate_rc`), up to 100 accounts at a time. You can lend only your own credits. On 2026-10-05 one such delegation existed.
 
 ## How operations are priced
@@ -67,11 +67,12 @@ Opening an account costs either the account creation fee (20.000 PIXA on 2026-10
 
 ## Fees that remain
 
-Three operations still carry a fee on top of credits, each to deter abuse:
+Four operations carry a fee on top of credits:
 
 - opening an account
 - creating a DPF proposal
 - converting PIXA into PXS
+- minting an NFT, since hardfork 31
 
 The fees are listed in [Chain Parameters](../21-reference/chain-parameters.md#figures-you-may-meet-elsewhere).
 
@@ -79,7 +80,7 @@ The fees are listed in [Chain Parameters](../21-reference/chain-parameters.md#fi
 
 | | Steem / Hive | Pixa |
 |---|---|---|
-| Model | Resource Credits since Steem's hardfork 20 (2018) | same, unchanged code |
+| Model | Resource Credits since Steem's hardfork 20 (2018) | same; since hardfork 30 large custom payloads cost more, and since hardfork 31 credits are part of consensus |
 | Credits per staked token | about 1,608 million per Hive Power on Hive | about 1 million per Pixa Power |
 | Credit delegation | Since Hive's hardfork 26 | same |
 | Recharge | 5 days | 5 days |

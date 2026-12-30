@@ -36,7 +36,7 @@ flowchart LR
 | **Price feed** | A program each witness runs to publish the PIXA price of one Big Mac every hour ([Become a Witness](../10-node-operators/become-a-witness.md#5-publish-the-price-feed)). | Its output is input to consensus; the program is not |
 | **Clients** | The Pixagram app and any other program. They sign transactions locally and send them over HTTPS. | No |
 
-Six public API nodes run this stack: `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest` and `pixa-dubai.xyz`. They serve the same chain and answered identically on 2026-10-05 ([Architecture](../18-infrastructure/architecture.md) says who runs each).
+Seven public API nodes serve the chain this way: `api.pixagram.com`, `pixarex.net`, `merlion.surf`, `blockforge.lol`, `boitata.quest`, `pixa-dubai.xyz` and, new in December 2026, `whaleapi.net`. They serve the same chain; the first six answered identically on 2026-10-05 ([Architecture](../18-infrastructure/architecture.md) says who runs each).
 
 ## The chain: blocks, transactions, operations
 
@@ -68,7 +68,7 @@ Plugins decide what a node indexes and which API calls it answers. A witness nod
 
 1. The client sends an HTTPS `POST` with a JSON-RPC body, for example `{"method":"condenser_api.get_accounts", …}`.
 2. Caddy terminates TLS and passes the request to Jussi.
-3. Jussi reads the method name. `bridge`, `follow_api` and `tags_api` calls, and 23 named `condenser_api` calls such as `get_content` and `get_discussions_by_created`, go to Hivemind. Everything else goes to hived, after Jussi renames Pixa field names in the request to Hive's.
+3. Jussi reads the method name. `bridge`, `follow_api` and `tags_api` calls, and 23 named `condenser_api` calls such as `get_content` and `get_discussions_by_created`, go to Hivemind. From release 1.31.1 the `pixamind_*` namespaces and `database_api.find_comments`, `find_votes` and `list_votes` go to the indexer too. Everything else goes to hived, after Jussi renames Pixa field names in the request to Hive's.
 4. On the way back, Jussi renames Hive field names to Pixa's, such as `hbd_balance` to `pxs_balance`, and Caddy compresses the response.
 
 ## How a write travels
@@ -98,7 +98,7 @@ Anything marked *No* can be rebuilt or replaced without the chain changing. An a
 | Node software | hived (Hive), steemd (Steem) | hived, forked from Hive's 1.28.7; 1.30.1 merged Hive's 1.28.8 ([Protocol Upgrades](../07-governance/protocol-upgrades.md#1301-a-release-without-a-hardfork)). From 1.31.0 its repository is `pixagram-blockchain/pixacore` |
 | Social indexer | Hivemind; on Hive, built on HAF | the same, built on PAF, Pixagram's fork of HAF, up to 1.30.1; Pixamind, its fork, from 1.31.1 |
 | Gateway called Jussi | a Python service that routes calls | an OpenResty (nginx and Lua) configuration that routes calls and renames fields |
-| Field names in API responses | `hbd_balance`, `reward_hive` … on Hive | `pxs_balance`, `reward_pixa` … through the gateway; Hive's names from hived directly |
+| Field names in API responses | `hbd_balance`, `reward_hive` … on Hive | `pxs_balance`, `reward_pixa` … through the gateway; from hived directly, Hive's names up to 1.30.1 and Pixa's from release 1.31 |
 
 ## Sources
 
