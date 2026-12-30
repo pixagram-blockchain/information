@@ -190,6 +190,7 @@ docker compose up -d
 ```
 
 - **Paste it as one block.** With `&&` a line runs only if the one before it worked. So if an image can't be downloaded, the old stack keeps serving and nothing has changed. Try again later.
+- **At the end `docker compose ps` has to show the services as `Up`.** Ctrl+C or a lost SSH connection during the replay leaves the stack off, or `pixacore` restarting. Then paste the block again.
 - **The social API is away for about a quarter of an hour,** until Pixamind has caught up. If your node serves an application, bring the new stack up on a second machine first, or point the application to another node until then.
 - **A node whose service is still called `haf`** gets the new name with the same commands. The [section below](#the-service-haf-becomes-paf) is then done too.
 - **The `rm -rf` line keeps** `pixagram-haf/haf_postgresql_conf.d/`, and the block log in `pixagram/` is not touched.
