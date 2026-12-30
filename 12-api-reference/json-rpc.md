@@ -13,10 +13,9 @@ The Pixa chain's API is Hive's JSON-RPC over HTTPS, so Hive's method documentati
 | `https://merlion.surf` | the witness `merlion` | |
 | `https://blockforge.lol` | the witness `blockforge` | |
 | `https://boitata.quest` | the witness `boitata` | |
-| `https://pixa-dubai.xyz` | the witness `nodeprime` | |
 | `https://whaleapi.net` | the witness `whale` | In the app's node list on 2026-12-30; not part of the checks of October 2026 |
 
-The first six run the same stack ([Architecture](../18-infrastructure/architecture.md)), and all serve the same chain; a program may use any and should fall back to another on failure, as the app does ([Account Settings](../14-product/account-settings.md#endpoint)). Each answers `GET /health` with `{"status":"ok"}` from the gateway, which says nothing about whether hived behind it is in sync; for that, compare `head_block_number` from `get_dynamic_global_properties` with the clock.
+The first five run the same stack ([Architecture](../18-infrastructure/architecture.md)), and all serve the same chain; a program may use any and should fall back to another on failure, as the app does ([Account Settings](../14-product/account-settings.md#endpoint)). Each answers `GET /health` with `{"status":"ok"}` from the gateway, which says nothing about whether hived behind it is in sync; for that, compare `head_block_number` from `get_dynamic_global_properties` with the clock.
 
 Every call is an HTTPS `POST` to the root path with a JSON-RPC 2.0 body:
 

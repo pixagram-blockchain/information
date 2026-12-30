@@ -6,7 +6,7 @@ This page takes you from nothing to reading the chain, saving an artwork and sig
 
 ## Before you start
 
-- **Endpoints.** Seven public API nodes serve the same chain: `https://api.pixagram.com`, `https://pixarex.net`, `https://merlion.surf`, `https://blockforge.lol`, `https://boitata.quest`, `https://pixa-dubai.xyz` and `https://whaleapi.net`. All accept browser requests from any origin.
+- **Endpoints.** Six public API nodes serve the same chain: `https://api.pixagram.com`, `https://pixarex.net`, `https://merlion.surf`, `https://blockforge.lol`, `https://boitata.quest` and `https://whaleapi.net`. All accept browser requests from any origin.
 - **There is no testnet.** Every transaction you broadcast is real and stays in the chain forever ([Permanence and Provenance](../03-art-on-chain/permanence-and-provenance.md)). Test with a small account.
 - **Use the weakest key that works.** The posting key votes, posts and follows; the active key moves funds; the owner key is never needed by code ([Keys](../21-reference/glossary.md#keys)). Pass keys through environment variables. Never write one into a file or a repository. The examples use placeholders such as `5K...`.
 - **Requests are limited to about 1 MiB** by the public nodes ([Chain Parameters](../21-reference/chain-parameters.md#transaction-and-block-size)).
