@@ -1,19 +1,19 @@
 # Haircut, Corridor and Settlement
 
-> **Status: Live.** PXS promises no price. The haircut starts above a debt ratio of 30%, as on Hive. PXS printing stops at 20%; from hardfork 32 (2026-12-31 12:00 UTC) it shrinks from 10% and stops at 15%, and conversions have weekly limits ([below](#from-hardfork-32)). The corridor of about 3× to 10× in the PXS design notes is not in the code. Neither limit was near on 2026-10-06, at block 917,250, when the collateral ratio was about 804×, nor on 2026-11-03, at block 1,723,044, when it was about 155×; both were measured at a median that rested on a placeholder price. On 2026-12-28, at block 3,319,774 and a median read from the markets, it was about 3×, a debt ratio of about 25%: printing was stopped, and the haircut did not apply. On 2026-12-30, at block 3,359,816, it was about 2.2×, a debt ratio of about 31%, and the haircut applied.
+> **Status: Live.** PXS promises no price. The haircut starts above a debt ratio of 30%, as on Hive. Since hardfork 32 (block 3,388,634, 2026-12-31 12:00 UTC) PXS printing shrinks from 10% and stops at 15%, and conversions have weekly limits ([below](#from-hardfork-32)); before it, printing stopped at 20%. The corridor of about 3× to 10× in the PXS design notes is not in the code. Neither limit was near on 2026-10-06, at block 917,250, when the collateral ratio was about 804×, nor on 2026-11-03, at block 1,723,044, when it was about 155×; both were measured at a median that rested on a placeholder price. On 2026-12-28, at block 3,319,774 and a median read from the markets, it was about 3×, a debt ratio of about 25%: printing was stopped, and the haircut did not apply. On 2026-12-30, at block 3,359,816, it was about 2.2×, a debt ratio of about 31%, and the haircut applied.
 
 PXS promises no price. What the protocol has instead is a procedure: how a PXS converts into PIXA, and how much less it delivers when the PXS outside the treasury grows large against all PIXA. That reduction is the haircut. This page sets out the procedure in both directions, derives the haircut from the code, compares the design's corridor with the chain's thresholds, and shows how far the network stands from each.
 
 ## From hardfork 32
 
-Hardfork 32 is set for 2026-12-31 12:00 UTC and changes four rules on this page ([Hardfork 32](../07-governance/hardfork-32.md)). Until it applies, the earlier rules hold. The sections below give both.
+Hardfork 32 has been active since block 3,388,634 (2026-12-31 12:00 UTC) and changed four rules on this page ([Hardfork 32](../07-governance/hardfork-32.md)). The sections below also give the earlier rules.
 
 - **PXS → PIXA has a weekly limit and a ceiling.** In any 7 days an account converts PXS worth at most 5% of its Pixa Power. The conversion still settles at the median 3.5 days later, but it never pays more PIXA than the PXS were worth when it was asked for. PXS that are not needed for that amount come back.
 - **PIXA → PXS has a weekly limit and a cover.** In any 7 days an account creates PXS worth at most 10% of its Pixa Power, and its own Pixa Power has to stay worth more than the PXS it holds. The chain refuses the conversion at a debt ratio of 15%, or if it would reach 15%.
 - **Printing shrinks instead of switching off.** Up to a debt ratio of 10% (*R* = 9) the print rate is 100%. From there it falls in a straight line, (15% − *d*) ÷ 5%, and is zero from 15% (*R* = 5.67).
 - **Proposal pay follows the print rate.** It is cut by the same share, and what is not paid stays in the fund.
 
-A PXS → PIXA conversion that is still waiting at the hardfork pays no PIXA. Its PXS stay locked until its 3.5 days are over, and then come back whole ([Hardfork 32](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)).
+A PXS → PIXA conversion that was waiting at the hardfork pays no PIXA. Its PXS stay locked until its 3.5 days are over, and then come back whole, the last of them by 2027-01-04 00:00 UTC ([Hardfork 32](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)).
 
 The haircut and its threshold stay as they are.
 
@@ -56,7 +56,7 @@ The treasury's PXS counts in neither ratio. The chain leaves it out of the debt 
 1. **At once.** You lock an amount of PIXA as collateral. The chain converts half of it into PXS at whichever of the last 84 hourly samples gives the fewest PXS, less a 5% fee, and pays you the PXS immediately.
 2. **3.5 days later.** The chain works out what your PXS cost at the market median then, plus the 5% fee. It burns that much PIXA and returns the rest of the collateral. The market median is the median without any haircut.
 
-Until hardfork 32 the chain refuses the conversion while printing is stopped, or if the new PXS would take the debt ratio past 20% ([hive_evaluator_transfer.cpp:551][tr-551], [579-580][tr-579]). From hardfork 32 it refuses it from a debt ratio of 15%, or if the new PXS would take the ratio to 15%. It then also refuses what exceeds the account's weekly limit, 10% of its Pixa Power, or would leave the account with PXS worth as much as its own Pixa Power or more.
+Until hardfork 32 the chain refused the conversion while printing was stopped, or if the new PXS would have taken the debt ratio past 20% ([hive_evaluator_transfer.cpp:551][tr-551], [579-580][tr-579]). Since hardfork 32 it refuses it from a debt ratio of 15%, or if the new PXS would take the ratio to 15%. It now also refuses what exceeds the account's weekly limit, 10% of its Pixa Power, or would leave the account with PXS worth as much as its own Pixa Power or more.
 
 If the market median at settlement is more than twice the sample used at the start, meaning PIXA has lost more than half its value against a Big Mac, the collateral no longer covers the cost: the chain keeps all of it and records a warning ([database_conversion.cpp:95-102][conv-95]).
 
@@ -64,14 +64,14 @@ If the market median at settlement is more than twice the sample used at the sta
 
 ## When printing stops
 
-**Until hardfork 32 it is a step.** While the debt ratio is under 20%, the chain prints PXS: authors receive the PXS half of their rewards in PXS ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#who-receives-what)). At 20% or above, *R* = 4 or less, it stops. That half is then paid in PIXA, and new PIXA → PXS conversions are refused ([database.cpp:2943-2964][db-2943], [965-1009][db-965]). Hive's hardfork 26 placed the start and the end of the reduction both at 20%, so the print rate is either 100% or 0.
+**Until hardfork 32 it was a step.** While the debt ratio was under 20%, the chain printed PXS: authors received the PXS half of their rewards in PXS ([Posting and Rewards](../02-social-layer/posting-and-rewards.md#who-receives-what)). At 20% or above, *R* = 4 or less, it stopped. That half was then paid in PIXA, and new PIXA → PXS conversions were refused ([database.cpp:2943-2964][db-2943], [965-1009][db-965]). Hive's hardfork 26 placed the start and the end of the reduction both at 20%, so the print rate was either 100% or 0.
 
-**From hardfork 32 it is a slope.** Up to a debt ratio of 10% the chain prints PXS in full. Between 10% and 15% it prints less, and the part of that half not paid in PXS is paid in PIXA. From 15% it prints none: the whole half is paid in PIXA, and new PIXA → PXS conversions are refused. The print rate between the two is (15% − *d*) ÷ 5%, so half at 12.5%. In collateral terms, printing shrinks when *R* falls below 9 and stops at 5.67.
+**Since hardfork 32 it is a slope.** Up to a debt ratio of 10% the chain prints PXS in full. Between 10% and 15% it prints less, and the part of that half not paid in PXS is paid in PIXA. From 15% it prints none: the whole half is paid in PIXA, and new PIXA → PXS conversions are refused. The print rate between the two is (15% − *d*) ÷ 5%, so half at 12.5%. In collateral terms, printing shrinks when *R* falls below 9 and stops at 5.67.
 
 Two rules concern the fund:
 
 - **The fund's share keeps arriving.** Each block's share for the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) is converted into PXS whatever the print rate ([database.cpp:1783-1787][db-1783]). It lands in the treasury, outside both ratios.
-- **The fund keeps paying until hardfork 32.** Approved proposals are paid in PXS from the treasury whatever the print rate ([dhf_processor.cpp:161-212][dhf-161]). Once paid out, that PXS counts in both ratios, so the PXS outside the treasury can keep growing while printing is stopped. From hardfork 32 their pay is cut by the print rate, so from a debt ratio of 15% no PXS leaves the treasury this way.
+- **The fund kept paying until hardfork 32.** Approved proposals were paid in PXS from the treasury whatever the print rate ([dhf_processor.cpp:161-212][dhf-161]). Once paid out, that PXS counts in both ratios, so the PXS outside the treasury could keep growing while printing was stopped. Since hardfork 32 their pay is cut by the print rate, so from a debt ratio of 15% no PXS leaves the treasury this way.
 
 ## The haircut
 
@@ -110,7 +110,7 @@ The PXS design notes describe three regimes of the collateral ratio, and a hairc
 Four differences matter:
 
 - **The lower edge.** The design's haircut starts below 3. The chain's starts below 7/3, about 2.33.
-- **The print stop.** Until hardfork 32 the chain stops paying authors in PXS and refuses new conversions into PXS at 4, inside what the design calls the viable corridor. From hardfork 32 it pays authors less in PXS below 9, and at 5.67 it does both, inside the design's target of 5 to 7. The design notes do not mention it.
+- **The print stop.** Until hardfork 32 the chain stopped paying authors in PXS and refused new conversions into PXS at 4, inside what the design calls the viable corridor. Since hardfork 32 it pays authors less in PXS below 9, and at 5.67 it does both, inside the design's target of 5 to 7. The design notes do not mention it.
 - **The upper edge.** The chain has none. Every threshold is a constant compiled into hived, which changes only by a hardfork, at any ratio ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
 - **Thirty per cent of what.** The design says "the Supra's weight" must never exceed "~30% of the Atlas's strength", and calls this "exactly equivalent" to a ratio of 3. Thirty per cent of the Atlas is *R* = 3.33. The chain's 30% is a share of the combined value, *R* = 2.33.
 

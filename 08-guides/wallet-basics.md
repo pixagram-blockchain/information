@@ -67,9 +67,9 @@ The chain converts, at the witnesses' median feed, reduced by a haircut when col
 
 "Receive" shows an estimate. For PIXA to PXS, it is the PXS that arrives at once, without the collateral that comes back. For PXS to PIXA, it is what the median would pay now; the amount is fixed only when the conversion settles.
 
-**A conversion of PXS into PIXA that is still waiting at hardfork 32 pays no PIXA.** The hardfork is set for 2026-12-31 12:00 UTC, and a conversion takes 3.5 days, so this concerns every one asked for after 2026-12-28 00:00 UTC and before the hardfork. Its PXS stay locked until its 3.5 days are over. Then they come back to your balance whole, and you can ask again ([details](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)).
+**A conversion of PXS into PIXA that was still waiting at hardfork 32 pays no PIXA.** The hardfork started on 2026-12-31 at 12:00 UTC, and a conversion takes 3.5 days, so this concerns every one asked for after 2026-12-28 00:00 UTC and before the hardfork. Its PXS stay locked until its 3.5 days are over. Then they come back to your balance whole, and you can ask again ([details](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)).
 
-**From hardfork 32** both directions depend on your Pixa Power ([Hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power)). Until then they do not:
+**Since hardfork 32** (2026-12-31) both directions depend on your Pixa Power ([Hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power)):
 
 - **A weekly limit.** In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. What you used comes back after 7 to 8 days. If you power up the PIXA you received, your limit grows at once. The convert dialog shows how much you can still convert and when the rest comes back.
 - **PXS to PIXA has a ceiling.** You never receive more PIXA than your PXS were worth when you asked. If PIXA fell in the meantime, part of your PXS comes back instead.

@@ -1,6 +1,6 @@
 # Protocol Upgrades
 
-> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.31.1, or 1.32.1 once upgraded; `database_api.get_version` says which version a node runs. Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](hardfork-32.md)). Last checked 2026-12-29.
+> **Status: Live.** Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC); hardfork 30 since block 949,330 (2026-10-07) and hardfork 29 since block 402,205 (2026-09-18). Nodes run 1.32.1; `database_api.get_version` says which version a node runs. Hardfork 32 has been active since block 3,388,634 (2026-12-31 12:00 UTC) and needs release 1.32.1 ([Hardfork 32](hardfork-32.md)). Last checked 2026-12-29.
 
 Some of the Pixa chain's rules can change without new software, because witnesses set them by vote. Others are compiled into the node software and change only through a hardfork. This page explains the three kinds of change, how a hardfork activates, what hardforks 29 to 32 change, and who takes part.
 
@@ -79,7 +79,7 @@ Tagged on 2026-10-15 as "Bastion Anchor" (commit `7191f18`), 1.30.1 merges upstr
 
 ## Hardfork 32
 
-Release 1.32.1 names hardfork 32 for 2026-12-31 12:00 UTC. It starts then if at least 17 of the 21 scheduled witnesses run that release, and otherwise as soon as the seventeenth does. It does not start earlier, because the release votes for no other time. Every node needs release 1.32.1 before it: a node on 1.31.1 stops at the hardfork.
+Release 1.32.1 names hardfork 32 for 2026-12-31 12:00 UTC. It applied at block 3,388,634 (2026-12-31 12:00 UTC). Every node needs release 1.32.1: a node on 1.31.1 stopped at the hardfork.
 
 **What it changes.** Conversions between PIXA and PXS are limited by the Pixa Power an account holds. The PXS part of author rewards, and the pay of proposals, shrink from a debt ratio of 10% and end at 15%, where new PIXA → PXS conversions are refused too. Witnesses get two lists, and an account that 17 of them name can no longer move value out, or no longer vote. [Hardfork 32](hardfork-32.md) has each of them, and what witnesses, node operators and applications have to do.
 
@@ -116,7 +116,7 @@ rpc condenser_api.get_witness_schedule '[]'        # hardfork_required_witnesses
 | | Steem / Hive | Pixa |
 |---|---|---|
 | Hardfork quorum | a fixed supermajority of 21 witnesses | a supermajority of the scheduled witnesses |
-| Hardforks applied | Hive: 28 by 2026 | 31: 1 to 28 at block 1, 29 at block 402,205, 30 at block 949,330, 31 at block 3,107,583; 32 is set for 2026-12-31 |
+| Hardforks applied | Hive: 28 by 2026 | 32: 1 to 28 at block 1, 29 at block 402,205, 30 at block 949,330, 31 at block 3,107,583, 32 at block 3,388,634 |
 | Signalling and activation | Versions and votes in block headers; activation at a fixed time | same |
 
 ## Sources

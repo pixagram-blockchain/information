@@ -55,7 +55,7 @@ You open an account in the app after verifying a phone number. Your keys are cre
 2. It derives the account's keys from that phrase.
 3. It sends only the *public* keys to the account service.
 
-The operator pays the account creation fee and lends the new account a small amount of Pixa Power, so it has Resource Credits from the first day. A proposal to the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) currently funds this. Before the account is opened, the app has you download a PDF backup of your phrase and keys. Keep it offline. Step by step: [Create an Account](../08-guides/create-an-account.md).
+The operator pays the account creation fee and lends the new account a small amount of Pixa Power, so it has Resource Credits from the first day. A proposal to the [Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md) funded this until 2026-12-31. Before the account is opened, the app has you download a PDF backup of your phrase and keys. Keep it offline. Step by step: [Create an Account](../08-guides/create-an-account.md).
 
 The loaned stake is enough to publish several artworks a day, and since hardfork 30 it is enough for your votes to count: a full vote moves rewards from about 1.67 Pixa Power since hardfork 31, though a new account's vote alone is far too small to lift a post over the minimum payout ([why](../02-social-layer/voting-and-curation.md#from-vote-to-rshares)).
 

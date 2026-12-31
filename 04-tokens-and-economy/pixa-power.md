@@ -11,7 +11,7 @@ Pixa Power (PXP) is PIXA that has been staked. It is the weight behind everythin
 | **Voting on posts** | Your voting mana equals your effective Pixa Power. Votes direct rewards and earn curation rewards ([Voting and Curation](../02-social-layer/voting-and-curation.md)). |
 | **Resource Credits** | About 1,000,000 credits per Pixa Power, recharging 20% a day ([Resource Credits](resource-credits.md)) |
 | **Governance** | Votes for witnesses and on DPF proposals, weighted by your own Pixa Power. Stake you power up, or receive from the allocation accounts, counts after 30 days. |
-| **Converting**, from [hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power) | In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. New Pixa Power counts at once. |
+| **Converting**, since [hardfork 32](../07-governance/hardfork-32.md#conversions-follow-pixa-power) | In any 7 days you can convert PXS worth 5% of your Pixa Power into PIXA, or create PXS worth 10% of it. New Pixa Power counts at once. |
 
 **What it does not give you.** Holding Pixa Power earns nothing by itself. Hive adds 15% of issuance to staked tokens; Pixa adds none. One VESTS has therefore stayed worth about one PIXA since genesis. Stake grows only through rewards, powering up, or transfers.
 

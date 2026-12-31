@@ -36,7 +36,7 @@ flowchart LR
 | PIXA → PXS | `collateralized_convert` | PXS at once; settles after 3.5 days | 5% fee; twice the value locked as collateral; refused if PXS would grow past its limit |
 | PIXA or PXS | savings | Withdrawals take 3 days | none; no interest |
 
-**From [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31)** both conversions follow your Pixa Power: in any 7 days, PXS worth 5% of it into PIXA, or 10% of it into PXS. Until then there is no limit per account. A PXS → PIXA conversion that still waits at the hardfork pays no PIXA, and its PXS come back when its 3.5 days are over ([details](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)). From the hardfork on PXS → PIXA never pays more PIXA than the PXS were worth when you asked. PIXA → PXS is refused from a debt ratio of 15%, and your own Pixa Power has to stay worth more than the PXS you hold.
+**Since [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31)** both conversions follow your Pixa Power: in any 7 days, PXS worth 5% of it into PIXA, or 10% of it into PXS. Before it there was no limit per account. A PXS → PIXA conversion that still waited at the hardfork pays no PIXA, and its PXS come back when its 3.5 days are over ([details](../07-governance/hardfork-32.md#conversions-that-wait-at-the-hardfork)). Since the hardfork PXS → PIXA never pays more PIXA than the PXS were worth when you asked. PIXA → PXS is refused from a debt ratio of 15%, and your own Pixa Power has to stay worth more than the PXS you hold.
 
 All of these values, with their sources, are on [Chain Parameters](../21-reference/chain-parameters.md).
 

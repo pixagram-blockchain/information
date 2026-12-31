@@ -148,7 +148,7 @@ Release 1.31.1 is the node for hardfork 31, active since block 3,107,583 (2026-1
 
 ## From release 1.32
 
-Release 1.32.1 is the node for [hardfork 32](../07-governance/hardfork-32.md), which is set for 2026-12-31 12:00 UTC. A node that runs it earlier answers the new methods and fields, and follows the old rules until the hardfork starts. No name of an existing field changes.
+Release 1.32.1 is the node for [hardfork 32](../07-governance/hardfork-32.md), which started on 2026-12-31 at 12:00 UTC. A node on an older release stopped there. No name of an existing field changes.
 
 | Rule | From hardfork 32 | What it means for code |
 |---|---|---|

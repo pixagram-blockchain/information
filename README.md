@@ -2,7 +2,7 @@
 
 **Proven tech. New canvas.** Pixagram is a social network for pixel art. It runs on the Pixa chain, a blockchain built from the code of Steem and Hive, and every artwork published there is written into the chain itself.
 
-> **Status: Live.** Mainnet has run since 2026-09-04. Hardfork 31 has been active since 2026-12-21: it added NFTs and changed the voting bar and the author reward curve ([Hardfork 31](07-governance/hardfork-31.md)). Hardfork 32 is set for 2026-12-31 12:00 UTC: it limits conversions between PIXA and PXS and lets 17 of the 21 witnesses restrict an account ([Hardfork 32](07-governance/hardfork-32.md)). Every node needs hived 1.32.1 before then. Titles in plain text in the contents below are planned pages, not yet written.
+> **Status: Live.** Mainnet has run since 2026-09-04. Hardfork 31 has been active since 2026-12-21: it added NFTs and changed the voting bar and the author reward curve ([Hardfork 31](07-governance/hardfork-31.md)). Hardfork 32 has been active since 2026-12-31: it limits conversions between PIXA and PXS and lets 17 of the 21 witnesses restrict an account ([Hardfork 32](07-governance/hardfork-32.md)). Every node needs hived 1.32.1. Titles in plain text in the contents below are planned pages, not yet written.
 
 This repository holds Pixagram's documentation: what the network is, how to use it, how to build on it, and the figures behind it. Every page is a Markdown file that you can read here on GitHub.
 
@@ -25,7 +25,7 @@ Every figure, with its source in the code, is on [Chain Parameters](21-reference
 
 - **New to Pixagram:** [What Is Pixagram](01-start-here/what-is-pixagram.md), then the [FAQ](01-start-here/faq.md).
 - **Tokens and rewards:** [Tokens at a Glance](04-tokens-and-economy/tokens-at-a-glance.md) and [Proof-of-Brain](02-social-layer/proof-of-brain.md). For PXS, [PXS at a Glance](05-pixa-supra/pxs-at-a-glance.md).
-- **The upgrade set for 2026-12-31:** [Hardfork 32](07-governance/hardfork-32.md), at 12:00 UTC: conversions, new PXS, the witnesses' two lists, and [what to do before it](07-governance/hardfork-32.md#what-to-do).
+- **The upgrade of 2026-12-31:** [Hardfork 32](07-governance/hardfork-32.md): conversions, new PXS, the witnesses' two lists, and [what to do](07-governance/hardfork-32.md#what-to-do).
 - **The upgrade of 2026-12-21:** [Hardfork 31](07-governance/hardfork-31.md): NFTs, the voting bar and author rewards.
 - **Governance:** [Witnesses and DPoS](07-governance/witnesses-and-dpos.md), and how far the network is decentralized today: [Decentralization and Safeguards](07-governance/decentralization-and-safeguards.md).
 - **Building an app:** [Developer Quickstart](09-developers/developer-quickstart.md) and [Differences from Hive](09-developers/differences-from-hive.md). The chain speaks Hive's JSON-RPC:

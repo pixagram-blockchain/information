@@ -1,10 +1,10 @@
 # Hardfork 32
 
-> **Status: Planned (2026-12-31).** Hardfork 32 is set for 2026-12-31 12:00 UTC. It starts then if at least 17 of the 21 scheduled witnesses run release 1.32.1, and otherwise as soon as the seventeenth does. Every node needs release 1.32.1 before it starts. Until it starts, nothing on this page is in force.
+> **Status: Live.** Hardfork 32 has been active since block 3,388,634 (2026-12-31 12:00 UTC). Every node needs release 1.32.1: a node on 1.31.1 has stopped, and the same upgrade brings it back.
 
 Hardfork 32 does two things in the same block. It ties conversions between PIXA and PXS to the Pixa Power an account holds, so that no one can turn a large amount into the other coin at once. And it gives the witnesses two lists: an account that 17 of them name can no longer move value out, or can no longer vote. This page says what changes, when, and [what each kind of reader has to do](#what-to-do). Keys, balances and Pixa Power are not touched.
 
-**If you convert PXS into PIXA before the hardfork:** a conversion takes 3.5 days, and one that still waits when the hardfork starts pays no PIXA. If the hardfork starts on 2026-12-31 at 12:00 UTC, this concerns every one asked for after 2026-12-28 00:00 UTC and before that hour. Its PXS stay locked and come back when the 3.5 days are over ([below](#conversions-that-wait-at-the-hardfork)).
+**If you asked for a PXS → PIXA conversion before the hardfork:** one that still waited when it started pays no PIXA. This concerns every one asked for after 2026-12-28 00:00 UTC and before 2026-12-31 12:00 UTC. Its PXS stay locked and come back 3.5 days after you asked, the last of them by 2027-01-04 00:00 UTC ([below](#conversions-that-wait-at-the-hardfork)).
 
 ## At a glance
 
@@ -28,7 +28,7 @@ Every value, with its source in the code, is on [Chain Parameters](../21-referen
 2. **The quorum is 17 of 21,** as for hardfork 31. With fewer, the hardfork waits and starts once the seventeenth witness has upgraded. Only witnesses that produced a block in the last 42 blocks are counted, and if fewer than 21 did, the quorum shrinks in proportion ([how](../11-protocol-reference/consensus-and-block-production.md#hardfork-activation)).
 3. **A node left on 1.31.1 stops at the hardfork.** It does not know hardfork 32 and refuses the first block that carries it. Blocks signed by a witness on an older version are refused from then on.
 
-Until the hardfork starts, a 1.32.1 node follows the old rules, so a node can move to it at any time before. It can also go back to 1.31.1 until then, and not after. A node that has stopped comes back with the same upgrade as any other: the new image and one replay ([Run a Node](../10-node-operators/run-a-node.md#upgrade-to-a-new-hived-version)).
+Until the hardfork started, a 1.32.1 node followed the old rules. A node can no longer go back to 1.31.1. A node that has stopped comes back with the same upgrade as any other: the new image and one replay ([Run a Node](../10-node-operators/run-a-node.md#upgrade-to-a-new-hived-version)).
 
 Check the state yourself:
 
@@ -44,16 +44,16 @@ The first call also shows whether the date will be kept: `next_hardfork` is 1.32
 
 ## Conversions that wait at the hardfork
 
-A PXS → PIXA conversion that still waits when hardfork 32 starts pays no PIXA. Its PXS do not come back at the hardfork. They stay locked until the normal date of the conversion, 3.5 days after it was asked for, and then come back whole, as PXS. The account can then ask again under the new rules.
+A PXS → PIXA conversion that still waited when hardfork 32 started pays no PIXA. Its PXS did not come back at the hardfork. They stay locked until the normal date of the conversion, 3.5 days after it was asked for, and then come back whole, as PXS. The account can then ask again under the new rules.
 
-- **Which conversions.** If the hardfork starts on 2026-12-31 at 12:00 UTC, every PXS → PIXA conversion asked for after 2026-12-28 00:00 UTC and before the hardfork. The last of these PXS come back by 2027-01-04 00:00 UTC. If the hardfork starts later, a conversion whose 3.5 days end before it is still paid in PIXA.
+- **Which conversions.** Every PXS → PIXA conversion asked for after 2026-12-28 00:00 UTC and before the hardfork on 2026-12-31 at 12:00 UTC. The last of these PXS come back by 2027-01-04 00:00 UTC.
 - **It cannot be cancelled.** Whoever needs PIXA sooner can sell PXS that are not locked on the internal market ([Wallet Basics](../08-guides/wallet-basics.md#market-conversion)).
 - **If the account is on the transfer blacklist by then,** the PXS come back all the same, and are restricted like everything else it holds.
 - **PIXA → PXS conversions** that wait finish as they began. Their PXS were paid at the start.
 
 ## Conversions follow Pixa Power
 
-PXS promises no price, and converting it creates PIXA. Until hardfork 32 the chain sets no limit on how much one account converts. When holders sell, PIXA's price falls, each PXS then converts into more PIXA, and the new PIXA is sold in turn. The limits exist to slow that loop.
+PXS promises no price, and converting it creates PIXA. Until hardfork 32 the chain set no limit on how much one account converts. When holders sell, PIXA's price falls, each PXS then converts into more PIXA, and the new PIXA is sold in turn. The limits exist to slow that loop.
 
 **The weekly power.** An account may convert, in any 7 days, PXS worth 5% of its Pixa Power, or create new PXS worth 10% of it, or a mix in which the way out of PXS counts double. An account with 10,000 Pixa Power can convert 500 PIXA worth of PXS in 7 days, or create 1,000 PIXA worth.
 
@@ -79,7 +79,7 @@ PXS promises no price, and converting it creates PIXA. Until hardfork 32 the cha
 
 The fund's share of issuance still arrives as PXS at any debt ratio. It lands in the treasury, which the debt ratio does not count.
 
-On 2026-12-28 the debt ratio was about 25%. At that ratio authors are paid in PIXA and new PIXA → PXS conversions are refused before the hardfork already. From the hardfork on, proposals are not paid either while the ratio stays at 15% or more.
+On 2026-12-28 the debt ratio was about 25%. At that ratio authors were paid in PIXA and new PIXA → PXS conversions were refused before the hardfork already. Since the hardfork, proposals are not paid either while the ratio stays at 15% or more.
 
 What authors do not receive in PXS they receive in PIXA, as before. What a proposal is not paid stays in the [Decentralized Pixa Fund](decentralized-pixa-fund.md) and is not paid later.
 
@@ -105,7 +105,7 @@ Each witness can publish two lists of accounts, signed with its block-signing ke
 
 ### What this changes about the chain
 
-Until hardfork 32 no rule of the chain lets anyone stop a single account. From hardfork 32, 17 witnesses together can. They can do it without a vote of the stakeholders, without giving a reason and without notice, and the restricted account has no appeal on the chain. The vote blacklist also takes away the account's vote on those same witnesses.
+Until hardfork 32 no rule of the chain let anyone stop a single account. Since hardfork 32, 17 witnesses together can. They can do it without a vote of the stakeholders, without giving a reason and without notice, and the restricted account has no appeal on the chain. The vote blacklist also takes away the account's vote on those same witnesses.
 
 What limits it: 17 different witnesses have to sign, each name and each witness is public, no one can take or spend the account's funds, and the other stakeholders can vote the witnesses out ([Decentralization and Safeguards](decentralization-and-safeguards.md)).
 
@@ -113,7 +113,7 @@ What limits it: 17 different witnesses have to sign, each name and each witness 
 
 | You | Before 2026-12-31 12:00 UTC | From the hardfork on |
 |---|---|---|
-| Use Pixagram or hold PIXA and PXS | Nothing to do for your account, keys and balances. Don't ask for a PXS → PIXA conversion now: if the hardfork starts on time, it pays no PIXA. | If a conversion of yours waited, its PXS come back 3.5 days after you asked for it. You can then ask again, within the weekly limit. |
+| Use Pixagram or hold PIXA and PXS | Nothing to do for your account, keys and balances. A PXS → PIXA conversion that still waited when the hardfork started pays no PIXA. | If a conversion of yours waited, its PXS come back 3.5 days after you asked for it. You can then ask again, within the weekly limit. |
 | Run a witness | Move to 1.32.1: a pull and one replay. Check that `running_version` shows 1.32.1. Keep the node running around 12:00 UTC, with the right time. Decide on your two lists ([Become a Witness](../10-node-operators/become-a-witness.md#upgrade-to-1321-for-hardfork-32)). | Publish your lists, if you name anyone. A list sent before the hardfork has no effect. If your node is still on 1.31.1, the same steps bring it back. |
 | Run a consensus or seed node | Move to 1.32.1 the same way ([Run a Node](../10-node-operators/run-a-node.md#upgrade-to-a-new-hived-version)). | A node still on 1.31.1 has stopped. The same steps bring it back. |
 | Run an exchange | Move your node to 1.32.1: the new image and one replay ([exchange guide](https://github.com/pixagram-blockchain/pixacore/blob/main/docker/exchange/README.md#upgrading)). Prepare your deposits: a withdrawal from savings can go back to its sender, so credit it from `fill_transfer_from_savings_operation`, and only if its `to` is your account. | If your node stopped, pause deposits and withdrawals until it follows the chain again. |

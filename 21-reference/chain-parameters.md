@@ -1,6 +1,6 @@
 # Chain Parameters
 
-> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); 1.30.1 is a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911; the live median and the issuance rate on 2026-12-30, at block 3,359,842; note 1, on the feed software, on 2026-12-16. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), changed the voting bar and the author reward curve and added NFTs: its values are in [From hardfork 31](#from-hardfork-31) and replace those of the tables above it. It needs release 1.31.1 or later. Hardfork 32, set for 2026-12-31 12:00 UTC, changes the limits of conversions, PXS printing and proposal pay, and adds the witnesses' two lists: its values are in [From hardfork 32](#from-hardfork-32) and replace those of the tables above it once it has started. It needs release 1.32.1.
+> **Status: Live.** This page describes hived 1.30.0 (hardfork 30, active since block 949,330 on 2026-10-07 12:00 UTC); 1.30.1 is a maintenance release with the same constants. Last checked against the code and the live chain on 2026-10-08, at block 977,074; the witness and price-feed rows on 2026-11-03, at block 1,722,911; the live median and the issuance rate on 2026-12-30, at block 3,359,842; note 1, on the feed software, on 2026-12-16. Hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC), changed the voting bar and the author reward curve and added NFTs: its values are in [From hardfork 31](#from-hardfork-31) and replace those of the tables above it. It needs release 1.31.1 or later. Hardfork 32, active since 2026-12-31 12:00 UTC, changed the limits of conversions, PXS printing and proposal pay, and added the witnesses' two lists: its values are in [From hardfork 32](#from-hardfork-32) and replace those of the tables above it. It needs release 1.32.1.
 
 This page is the reference for every protocol number in these pages. Other pages may quote a number when it helps the reader, but they link here, and this page wins if the two disagree. When the chain changes, it is corrected here first.
 
@@ -29,7 +29,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 | Legacy symbol bytes | `STEEM` · `SBD` | **`PIXA` · `PXS`** ⁴ | Consensus | [asset_symbol.hpp:41-56][sym-41] |
 | Genesis | 2016-03-24 16:00 UTC | **2026-09-04 12:00 UTC** ⁵ | Genesis | [config.hpp:155][cfg-155] |
 | Release | 1.28.7 | **1.31.1** ⁸; **1.32.1** for hardfork 32 ⁹; the tables describe 1.30.0 ⁷ | Software | [config.hpp:143][cfg-143] |
-| Hardforks | 28 | **31** ⁶ ⁸ ⁹ | Consensus | `get_hardfork_properties` |
+| Hardforks | 28 | **32** ⁶ ⁸ ⁹ | Consensus | `get_hardfork_properties` |
 
 1. The ASCII bytes of `pixagram`, zero-padded to 32 bytes.
 2. Pixa Supra. PXS promises no price; its rules are in [Pixa Supra (PXS) and the price feed](#pixa-supra-pxs-and-the-price-feed).
@@ -39,7 +39,7 @@ The Pixa code is cited at commit [`48f75a2`][pixa-commit] of `pixagram-blockchai
 6. Hardforks 1–28 all applied at block 1; hardfork 29 at block 402,205 (2026-09-18 12:00 UTC); hardfork 30 at block 949,330 (2026-10-07 12:00 UTC). What each changed is on [Protocol Upgrades](../07-governance/protocol-upgrades.md).
 7. 1.30.1, tagged on 2026-10-15, is a maintenance release without a hardfork: it merged upstream Hive 1.28.8, and every value in its `config.hpp` is that of 1.30.0 ([`v1.30.1`][pixa-1301]). On 2026-11-03 all 21 scheduled witnesses ran it (`get_witnesses_by_vote`).
 8. 1.31.1, tagged on 2026-12-12 in the repository's new home, `pixagram-blockchain/pixacore`, carries hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([`v1.31.1`][pixa-1311]). A 1.30.1 node stopped there ([Hardfork 31](../07-governance/hardfork-31.md#when-it-applies)).
-9. 1.32.1 carries hardfork 32, set for 2026-12-31 12:00 UTC. A 1.31.1 node stops at that hardfork ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)).
+9. 1.32.1 carries hardfork 32, active since 2026-12-31 12:00 UTC. A 1.31.1 node stopped there ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)).
 
 ## Genesis
 
@@ -307,7 +307,7 @@ Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardf
 
 ## From hardfork 32
 
-Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Nothing in this section is in force before it starts. From then on, where a value below differs from a table above, the one below holds. PXS promises no price; the values below limit how it is created and converted. The source of each value is [`config.hpp`](https://github.com/pixagram-blockchain/pixacore/blob/ac13debb/libraries/protocol/include/hive/protocol/config.hpp) of release 1.32.1 at commit `ac13deb`, where the names begin with `PIXA_HF32_` or `PIXA_PXS_`.
+Hardfork 32 has been active since 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Where a value below differs from a table above, the one below holds. PXS promises no price; the values below limit how it is created and converted. The source of each value is [`config.hpp`](https://github.com/pixagram-blockchain/pixacore/blob/ac13debb/libraries/protocol/include/hive/protocol/config.hpp) of release 1.32.1 at commit `ac13deb`, where the names begin with `PIXA_HF32_` or `PIXA_PXS_`.
 
 ### Conversions, printing and the fund
 

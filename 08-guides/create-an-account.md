@@ -1,6 +1,6 @@
 # Create an Account
 
-> **Status: Live.** Sign-up in the app is free after phone verification; a fund proposal pays the account fee until 2026-12-31. Described from the app's code of 2026-10-04, and the backup steps and the time you stay signed in from the code of 2026-12-30. Last checked 2026-10-06, those parts on 2026-12-30.
+> **Status: Live.** Sign-up in the app is free after phone verification; the operator pays the account fee, which a fund proposal covered until 2026-12-31. Described from the app's code of 2026-10-04, and the backup steps and the time you stay signed in from the code of 2026-12-30. Last checked 2026-10-06, those parts on 2026-12-30.
 
 This guide opens a Pixagram account at pixagram.com and signs you in. You need a phone that can receive an SMS and a safe place for one PDF file. What happens on the chain is explained in [What Is Pixagram](../01-start-here/what-is-pixagram.md#how-an-account-starts); what each key does, in [Keys and Recovery](keys-and-recovery.md).
 

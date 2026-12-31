@@ -69,7 +69,7 @@ The owner can give a copy to another account. Nothing is paid, so no royalty is 
 
 ### Restricted accounts, from hardfork 32
 
-From [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31) an account on the witnesses' transfer blacklist cannot mint, offer, buy or give a copy. Its open offers stay visible but cannot be bought until the restriction ends, and it can still withdraw them. Royalties are still paid to it.
+Since [hardfork 32](../07-governance/hardfork-32.md#the-two-witness-lists) (2026-12-31) an account on the witnesses' transfer blacklist cannot mint, offer, buy or give a copy. Its open offers stay visible but cannot be bought until the restriction ends, and it can still withdraw them. Royalties are still paid to it.
 
 ## What the chain does not do
 
