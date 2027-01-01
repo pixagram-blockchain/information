@@ -51,9 +51,9 @@ Several rules damp oscillation, each at the price of a slower response:
 
 ### 3 · Control, and its audit
 
-Control has two instruments on chain, and from [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31) three, where the design names one:
+Control has three instruments on chain, the third since [hardfork 32](../07-governance/hardfork-32.md) (2026-12-31), where the design names one:
 
-- **A gate.** Until hardfork 32 it closes in one step, at a debt ratio of 20%: author rewards stop creating PXS and new conversions into PXS are refused, while proposal pay continues. From hardfork 32 it closes gradually between 10% and 15% for the PXS part of author rewards, and for proposal pay with it. For conversions into PXS it closes at once, at 15%. The fund's share of issuance continues in both cases.
+- **A gate.** Until hardfork 32 it closed in one step, at a debt ratio of 20%: author rewards stopped creating PXS and new conversions into PXS were refused, while proposal pay continued. Since hardfork 32 it closes gradually between 10% and 15% for the PXS part of author rewards, and for proposal pay with it. For conversions into PXS it closes at once, at 15%. The fund's share of issuance continues in both cases.
 - **A rate.** Above 30%, the haircut lowers what each PXS converts into.
 - **A speed limit,** from hardfork 32. Each account converts at most a weekly share of its Pixa Power, whatever the debt ratio.
 

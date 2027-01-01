@@ -1,6 +1,6 @@
 # PXS at a Glance
 
-> **Status: Live.** PXS promises no price. It runs on the rules Hive applies to HBD, with interest fixed at zero and a price feed that refers to one Big Mac. From hardfork 32 (2026-12-31 12:00 UTC) conversions have weekly limits, and new PXS from author rewards and conversions stop at a debt ratio of 15% instead of 20% ([below](#from-hardfork-32)). The witnesses' feeds can read PIXA's market since 2026-10-16, and by 2026-12-16 the median followed them. On 2026-12-30 PXS printing was off and the haircut was in force ([where PXS stands](#where-pxs-stands)). Figures read at block 917,250 on 2026-10-06 and at block 1,723,044 on 2026-11-03.
+> **Status: Live.** PXS promises no price. It runs on the rules Hive applies to HBD, with interest fixed at zero and a price feed that refers to one Big Mac. Since hardfork 32 (block 3,388,634, 2026-12-31 12:00 UTC) conversions have weekly limits, and new PXS from author rewards and conversions stop at a debt ratio of 15% instead of 20% ([below](#from-hardfork-32)). The witnesses' feeds can read PIXA's market since 2026-10-16, and by 2026-12-16 the median followed them. On 2026-12-30 PXS printing was off and the haircut was in force ([where PXS stands](#where-pxs-stands)). Figures read at block 917,250 on 2026-10-06 and at block 1,723,044 on 2026-11-03.
 
 This page is the short version of the Pixa Supra pages: what PXS does not promise, what it is, what you can do with it, and where it stands today. The pages it links to go into each part.
 
@@ -38,8 +38,8 @@ flowchart TB
 
 | To | Operation | What happens |
 |---|---|---|
-| Turn PXS into PIXA | `convert` | 3.5 days later, the chain burns the PXS and pays PIXA at the median feed then in force, less any haircut. From hardfork 32 it never pays more PIXA than the PXS were worth at the request. No fee. |
-| Turn PIXA into PXS | `collateralized_convert` | You lock twice the value in PIXA and receive the PXS at once, less a 5% fee. After 3.5 days the chain burns the PIXA the PXS cost and returns the rest. Refused while the debt ratio is at its limit: 20%, and from hardfork 32 15%. |
+| Turn PXS into PIXA | `convert` | 3.5 days later, the chain burns the PXS and pays PIXA at the median feed then in force, less any haircut. It never pays more PIXA than the PXS were worth at the request, and in any 7 days an account converts PXS worth at most 5% of its Pixa Power. No fee. |
+| Turn PIXA into PXS | `collateralized_convert` | You lock twice the value in PIXA and receive the PXS at once, less a 5% fee. After 3.5 days the chain burns the PIXA the PXS cost and returns the rest. Refused from a debt ratio of 15%, above 10% of your Pixa Power in any 7 days, and if your own Pixa Power would no longer be worth more than the PXS you hold. |
 | Send it | `transfer`, `recurrent_transfer` | As with PIXA. |
 | Keep it in savings | `transfer_to_savings` | No interest. Withdrawals take 3 days. |
 | Pay a proposal fee | `create_proposal` | 10 PXS, plus 1 PXS for each day beyond 60; paid into the fund ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md#proposing)). |
@@ -49,7 +49,7 @@ The values, with their sources in the code, are on [Chain Parameters](../21-refe
 
 ### From hardfork 32
 
-Hardfork 32 is set for 2026-12-31 12:00 UTC. Until it applies, conversions have no limit per account. From then on:
+Hardfork 32 has been active since block 3,388,634 (2026-12-31 12:00 UTC). Before it, conversions had no limit per account. Since then:
 
 - **Converting needs Pixa Power.** In any 7 days an account can turn PXS worth 5% of its Pixa Power into PIXA, or create PXS worth 10% of it. Receiving, holding, sending and trading PXS need none.
 - **`convert` never pays more PIXA than the PXS were worth when it was asked for.** PXS that are not needed for that amount come back.

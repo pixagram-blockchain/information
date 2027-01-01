@@ -1,6 +1,6 @@
 # Consensus and Block Production
 
-> **Status: Live.** hived 1.30.1, under hardfork 30. On 2026-11-03 at block 1,722,917, 21 witnesses were scheduled out of 22 eligible, all running 1.30.1; every one of the last 128 slots had a block, and the last irreversible block was the head block. Last checked 2026-11-03. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md)); on 2026-12-28 the majority of the 21 scheduled witnesses ran 1.31.1. Hardfork 32 is set for 2026-12-31 12:00 UTC ([Hardfork 32](../07-governance/hardfork-32.md)).
+> **Status: Live.** hived 1.30.1, under hardfork 30. On 2026-11-03 at block 1,722,917, 21 witnesses were scheduled out of 22 eligible, all running 1.30.1; every one of the last 128 slots had a block, and the last irreversible block was the head block. Last checked 2026-11-03. Hardfork 31 has been active since block 3,107,583 (2026-12-21 12:00 UTC) ([Hardfork 31](../07-governance/hardfork-31.md)); on 2026-12-28 the majority of the 21 scheduled witnesses ran 1.31.1. Hardfork 32 has been active since block 3,388,634 (2026-12-31 12:00 UTC) ([Hardfork 32](../07-governance/hardfork-32.md)).
 
 This page specifies how the Pixa chain agrees on a single history: which witness may sign each 3-second slot, what a node checks before it accepts a block, how it chooses between competing blocks, when a block becomes irreversible, and how a hardfork is switched on. It is written for node operators and developers who need the rules as the code applies them. Elections, voters and pay are on [Witnesses and DPoS](../07-governance/witnesses-and-dpos.md), the constants on [Chain Parameters](../21-reference/chain-parameters.md#blocks-and-witnesses), and the path of a single transaction on [Transaction Lifecycle](transaction-lifecycle.md).
 
@@ -170,7 +170,7 @@ The governance side is on [Protocol Upgrades](../07-governance/protocol-upgrades
 
 **On 2026-11-03** no hardfork was pending: `next_hardfork` was 1.30.0, the current version (`database_api.get_hardfork_properties`). Of the 21 scheduled witnesses, 8 still carried their vote for 1.30.0 at 2026-10-07 12:00; the 13 registered after hardfork 30 carried the default vote, 0.0.0, which the tally ignores.
 
-**Hardfork 32** is set for 2026-12-31 12:00 UTC. It comes with release 1.32.1 and is Pixa's own ([Hardfork 32](../07-governance/hardfork-32.md)). Its quorum is found as above.
+**Hardfork 32** applied at block 3,388,634 (2026-12-31 12:00 UTC). It came with release 1.32.1 and is Pixa's own ([Hardfork 32](../07-governance/hardfork-32.md)). Its quorum was found as above.
 
 ## The witnesses' lists, from hardfork 32
 

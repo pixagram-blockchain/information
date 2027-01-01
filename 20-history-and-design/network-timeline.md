@@ -86,7 +86,7 @@ Times are UTC. Blocks come every 3 seconds, but a slot is missed now and then, s
 | 2026-12-30 | | The images for hardfork 32 are public: `pixarex/pixacore:1.32.1`, `pixarex/paf:1.32.1` and `pixarex/pixamind:1.1.0`. `@pixagram/dpixa` 1.10.0 is on npm | Docker Hub; npm |
 | 2026-12-30 09:56 | | pixagram.com is built with dpixa 1.10.0. The conversion limits in the wallet and the two lists on the witness page appear when hardfork 32 starts | pixagram.com, commit `8632d5d` |
 
-What hardfork 31 changed is on [Hardfork 31](../07-governance/hardfork-31.md). [Hardfork 32](../07-governance/hardfork-32.md) is set for 2026-12-31 12:00 UTC.
+What hardfork 31 changed is on [Hardfork 31](../07-governance/hardfork-31.md). What hardfork 32 changed, in force since 2026-12-31 12:00 UTC, is on [Hardfork 32](../07-governance/hardfork-32.md).
 
 ## Figures over time
 

@@ -129,13 +129,13 @@ A factor, at most 1, applied when PXS converts to PIXA. It is 1 while the [colla
 One numbered copy of an [NFT](#nft). An NFT has 1 to 10,000 of them, numbered from 1, each with one owner. These pages also say *copy*.
 
 ### Hardfork
-A protocol upgrade. It activates once enough of the scheduled witnesses run the new version and vote for it. Pixa's own began with 29 (2026-09-18), 30 (2026-10-07) and 31 (2026-12-21), and 32 is set for 2026-12-31 ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
+A protocol upgrade. It activates once enough of the scheduled witnesses run the new version and vote for it. Pixa's own began with 29 (2026-09-18), 30 (2026-10-07), 31 (2026-12-21) and 32 (2026-12-31) ([Protocol Upgrades](../07-governance/protocol-upgrades.md)).
 
 ### Hardfork 31
 The upgrade active since block 3,107,583 (2026-12-21 12:00 UTC): [NFTs](#nft), a costlier vote with a slower recharge, and an author reward curve that pays the most-voted posts more. It needs release 1.31 ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 ### Hardfork 32
-The upgrade set for 2026-12-31 12:00 UTC: conversions between PIXA and PXS follow the account's Pixa Power, new PXS end at a debt ratio of 15%, and witnesses get a [transfer blacklist](#transfer-blacklist) and a [vote blacklist](#vote-blacklist). It needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md)).
+The upgrade active since 2026-12-31 12:00 UTC: conversions between PIXA and PXS follow the account's Pixa Power, new PXS end at a debt ratio of 15%, and witnesses get a [transfer blacklist](#transfer-blacklist) and a [vote blacklist](#vote-blacklist). It needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md)).
 
 ### Hivemind
 The social indexer behind feeds, follows and communities on API nodes up to release 1.30.1. The `bridge.*`, `follow_api.*` and `tags_api.*` API methods are answered by it. From release 1.31.1 [Pixamind](#pixamind) takes its place and answers the same methods; pages checked before that release say Hivemind.

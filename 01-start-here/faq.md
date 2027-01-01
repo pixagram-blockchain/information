@@ -8,7 +8,7 @@
 A social network for pixel art on its own blockchain, the Pixa chain. Artworks are stored inside posts, and members' votes decide who is rewarded. See [What Is Pixagram](what-is-pixagram.md).
 
 **Does it cost anything to join?**
-No. The app opens your account after you verify a phone number, and the operator pays the account fee. A community-funded proposal covers that fee until 2026-12-31 ([Who Does What](who-does-what.md#who-pays-for-what-today)).
+No. The app opens your account after you verify a phone number, and the operator pays the account fee. A community-funded proposal covered that fee until 2026-12-31 ([Who Does What](who-does-what.md#who-pays-for-what-today)).
 
 **Do I need to buy tokens to post?**
 No. Posting and voting spend [Resource Credits](../04-tokens-and-economy/resource-credits.md), not fees. New accounts receive enough to publish several artworks a day.
@@ -43,7 +43,7 @@ Yes, since hardfork 31 (2026-12-21). The chain lets an author mint a post as an 
 Your account, keys and balances were not touched. Since 2026-12-21 a full vote uses 3% of your voting mana instead of 2% and the bar refills more slowly, so you sustain 5 full votes a day where you sustained 10; the most-voted posts are paid more and the others less; and posts can be minted as NFTs ([Hardfork 31](../07-governance/hardfork-31.md)).
 
 **What does hardfork 32 change for me?**
-Only conversions between PIXA and PXS, for most people. The hardfork is set for 2026-12-31 12:00 UTC. Until then there is no limit for an account. From then on the amount you can convert in 7 days follows your Pixa Power: PXS worth 5% of it into PIXA, or 10% of it into PXS. A conversion of PXS into PIXA that is still waiting at the hardfork pays no PIXA. Its PXS stay locked until the 3.5 days of the request are over, and then come back whole. The hardfork does not touch your keys, balances and posts ([Hardfork 32](../07-governance/hardfork-32.md)).
+Only conversions between PIXA and PXS, for most people. Since hardfork 32 (2026-12-31) the amount you can convert in 7 days follows your Pixa Power: PXS worth 5% of it into PIXA, or 10% of it into PXS. A conversion of PXS into PIXA that was still waiting at the hardfork pays no PIXA. Its PXS stay locked until the 3.5 days of the request are over, and then come back whole. The hardfork does not touch your keys, balances and posts ([Hardfork 32](../07-governance/hardfork-32.md)).
 
 ## Tokens
 
@@ -71,7 +71,7 @@ Your recovery phrase recreates them, together with the password you set with it,
 The witnesses whom stakeholders elect. Rule changes take effect only when enough witnesses run them ([Witnesses and DPoS](../07-governance/witnesses-and-dpos.md)).
 
 **Can my account be blocked?**
-From hardfork 32 (2026-12-31) yes, in two ways. If 17 of the 21 witnesses name an account on the same public list, it can no longer move value out, or it can no longer vote. No one can take its funds, and it can still post and receive. Your posts cannot be removed from the chain by anyone ([the two lists](../07-governance/hardfork-32.md#the-two-witness-lists)).
+Yes, since hardfork 32 (2026-12-31), in two ways. If 17 of the 21 witnesses name an account on the same public list, it can no longer move value out, or it can no longer vote. No one can take its funds, and it can still post and receive. Your posts cannot be removed from the chain by anyone ([the two lists](../07-governance/hardfork-32.md#the-two-witness-lists)).
 
 **Who controls the community fund?**
 Stakeholders, through proposal votes. The fund's account has no keys ([Decentralized Pixa Fund](../07-governance/decentralized-pixa-fund.md)).

@@ -105,7 +105,7 @@ Hive still produced blocks on 2026-11-03 and trades on major exchanges; that day
 | 2026-10-15 | Release 1.30.1 merges Hive's release 1.28.8. It changes no consensus rule in force on Pixa, so 1.30.0 and 1.30.1 nodes run side by side. |
 | 2026-11-03 | 21 witnesses are scheduled, the most a round allows: 20 elected and 1 in the shared slot. All 21 run 1.30.1. |
 | 2026-12-21 | Hardfork 31 applies at block 3,107,583: NFTs, a costlier vote, and a new author reward curve. |
-| 2026-12-31 | The date set for hardfork 32, 12:00 UTC: conversions follow Pixa Power, new PXS end at a debt ratio of 15%, and 17 witnesses can restrict an account ([Hardfork 32](../07-governance/hardfork-32.md)). |
+| 2026-12-31 12:00 | Hardfork 32 applies at block 3,388,634: conversions follow Pixa Power, new PXS end at a debt ratio of 15%, and 17 witnesses can restrict an account ([Hardfork 32](../07-governance/hardfork-32.md)). |
 
 **Pixa's hardfork numbers are its own.** Hardforks 29, 30 and 32 were written for Pixa. Hive's own hardfork 29, which ships in Hive 1.28.8, sits in Pixa's code as hardfork 31 ([merge notes](https://github.com/pixagram-blockchain/pixacore/blob/7191f1848957d2378691b2cff8a84a37e4c71ad9/doc/upstream-1.28.8-merge.md)). Release 1.31 scheduled that hardfork for 2026-12-21 12:00 UTC and added Pixa's own changes to it: NFTs, the voting bar and the author reward curve ([Hardfork 31](../07-governance/hardfork-31.md)).
 

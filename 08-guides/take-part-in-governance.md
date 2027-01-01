@@ -56,7 +56,7 @@ The fund pays proposals in order of their votes, as far as its daily budget goes
 
 ## Submit a proposal
 
-**Before you pay the fee:** from hardfork 32, set for 2026-12-31, the fund pays nothing while the chain's debt ratio is 15% or more. On 2026-12-30 it was about 30% ([Hardfork 32](../07-governance/hardfork-32.md#new-pxs-end-sooner)).
+**Before you pay the fee:** since hardfork 32 (2026-12-31) the fund pays nothing while the chain's debt ratio is 15% or more. On 2026-12-30 it was about 30% ([Hardfork 32](../07-governance/hardfork-32.md#new-pxs-end-sooner)).
 
 A proposal asks the fund for a daily amount of PXS between two dates. In the app, it is a post in the Proposals portal and a request on the chain, made one after the other.
 

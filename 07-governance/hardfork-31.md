@@ -29,7 +29,7 @@ Every value, with its source in the code, is on [Chain Parameters](../21-referen
 
 Until that block a 1.31 node followed the old rules, so a node could move to it at any time before.
 
-**Two releases carry it.** 1.31.0 was tagged on 2026-12-10. Its full build, the one the Docker image makes, did not compile, so it has binaries and no image. 1.31.1, tagged on 2026-12-12, is 1.31.0 with that build fixed and nothing else changed; both vote for the same hardfork. 1.31.1 follows the chain until [hardfork 32](hardfork-32.md) (2026-12-31 12:00 UTC), which needs 1.32.1.
+**Two releases carry it.** 1.31.0 was tagged on 2026-12-10. Its full build, the one the Docker image makes, did not compile, so it has binaries and no image. 1.31.1, tagged on 2026-12-12, is 1.31.0 with that build fixed and nothing else changed; both vote for the same hardfork. 1.31.1 followed the chain until [hardfork 32](hardfork-32.md) (2026-12-31 12:00 UTC), which needs 1.32.1.
 
 **The name.** Until release 1.31.0, the NFTs, the voting bar and the reward curve were written as a separate hardfork 32. They were folded into hardfork 31 before either was scheduled, so a text from before 2026-12-10 that names hardfork 32 means this one. The number now belongs to a different upgrade, [Hardfork 32](hardfork-32.md) of release 1.32.1.
 

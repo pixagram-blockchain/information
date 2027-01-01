@@ -126,7 +126,7 @@ curl -s -X POST https://api.pixagram.com -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","method":"database_api.find_account_restrictions","params":{"accounts":["your-account"]},"id":1}'
 ```
 
-A node that still runs 1.31.1 answers `Could not find method find_account_restrictions`. An empty `restrictions` means that no counting witness names the account. Until hardfork 32 starts, `get_blacklist_witnesses` lists no witnesses and every list is empty. `database_api.find_accounts` gains five fields and `find_witnesses` two ([Data Model](../11-protocol-reference/data-model.md#from-release-132)). `condenser_api` does not serve them.
+A node that still runs 1.31.1 answers `Could not find method find_account_restrictions`. An empty `restrictions` means that no counting witness names the account. Every list was empty when hardfork 32 started, on 2026-12-31 at 12:00 UTC. `database_api.find_accounts` gains five fields and `find_witnesses` two ([Data Model](../11-protocol-reference/data-model.md#from-release-132)). `condenser_api` does not serve them.
 
 Pixamind 1.1.0, the indexer that goes with release 1.32.1, adds two methods: `pixamind_api.get_account_restrictions` (`accounts`, at most 100 names) and `pixamind_api.list_restrictions` (`blacklist`, `start`, `limit` up to 1,000). They say which accounts are restricted and since when, not which witnesses name them. `bridge.account_notifications` gets three more types: `nft_sold`, `nft_royalty` and `nft_transfer`.
 

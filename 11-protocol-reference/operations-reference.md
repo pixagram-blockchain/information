@@ -1,6 +1,6 @@
 # Operations Reference
 
-> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08, those of the internal market on 2026-12-28. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them since hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`. Release 1.32.1 adds the virtual operations 95 and 96, and hardfork 32, set for 2026-12-31 12:00 UTC, changes the rules of some operations ([From hardfork 32](#from-hardfork-32)).
+> **Status: Live.** hived 1.30.0: 50 operations (ids 0 to 49) and 43 virtual operations (50 to 92), the same list as Hive's. Rules unchanged since 1.29.0 cite commit `48f75a2`; rules hardfork 30 changed cite tag `v1.30.0`. Live values were read on 2026-10-08, those of the internal market on 2026-12-28. Release 1.31.1 turns operation 37 into `nft_operation` and adds the virtual operations 93 and 94; the chain accepts them since hardfork 31, active since block 3,107,583 (2026-12-21 12:00 UTC) ([NFTs](#nfts)). That section cites `pixacore` at tag `v1.31.1`. Release 1.32.1 adds the virtual operations 95 and 96, and hardfork 32, active since block 3,388,634 (2026-12-31 12:00 UTC), changed the rules of some operations ([From hardfork 32](#from-hardfork-32)).
 
 Every change to the Pixa chain is one of 50 operations, signed by an account and carried in a transaction ([Transaction Lifecycle](transaction-lifecycle.md)). Where PXS appears below, PXS promises no price: it is a unit the chain converts to PIXA at the witnesses' median feed, and nothing defends its value. This page lists them all: what each does, which key signs it, its fields and limits, what it changes, what it costs in Resource Credits, and where Pixa differs from Hive. It ends with the virtual operations the chain writes itself: 45 since hardfork 31, and two more from hardfork 32. Constants are quoted from [Chain Parameters](../21-reference/chain-parameters.md), which wins if they disagree.
 
@@ -262,7 +262,7 @@ The chain writes these itself when a rule applies. They have no signature and ca
 
 ## From hardfork 32
 
-Hardfork 32 is set for 2026-12-31 12:00 UTC and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). Until it starts, none of the rules in this section holds. It adds no operation that users sign, and the two virtual operations 95 and 96 in the table above. The numbers of all others stay.
+Hardfork 32 has been active since block 3,388,634 (2026-12-31 12:00 UTC) and needs release 1.32.1 ([Hardfork 32](../07-governance/hardfork-32.md#when-it-applies)). The rules in this section hold since that block; where they differ from a table above, the ones here count. It adds no operation that users sign, and the two virtual operations 95 and 96 in the table above. The numbers of all others stay.
 
 **Rules that change**
 
